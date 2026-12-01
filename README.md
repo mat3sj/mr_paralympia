@@ -98,3 +98,9 @@ předává Djangu.
    ```
    0 3 * * * cd /srv/mr_paralympia && docker compose exec -T db pg_dump -U paralympia paralympia | gzip > /srv/backups/paralympia-$(date +\%F).sql.gz
    ```
+
+## Ikona
+
+Favicon je emoji 💪 z [Noto Emoji](https://github.com/googlefonts/noto-emoji) od Googlu pod licencí
+[Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). Soubory v `static/icons` z něj vznikly
+převedením do ICO a PNG, ikona pro plochu iPhonu má navíc fialové pozadí postranního panelu.
