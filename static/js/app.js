@@ -1,0 +1,165 @@
+// "My day" (steppers and autosave) and hover cards on the board.
+const decimalSeparator = document.documentElement.lang === 'cs' ? ',' : '.';
+const parseNumber = (text) => Math.max(0, parseFloat(text.replace(',', '.')) || 0);
+const formatNumber = (number) => String(Math.round(number * 10) / 10).replace('.', decimalSeparator);
+
+document.addEventListener('click', (event) => {
+  const button = event.target.closest('[data-step]');
+  if (!button) return;
+  const input = button.parentElement.querySelector('input');
+  input.value = formatNumber(Math.max(0, parseNumber(input.value) + parseFloat(button.dataset.step)));
+  input.dispatchEvent(new Event('input', { bubbles: true }));
+});
+
+// Every change shows at once; the server hears about it in the background once the user pauses, one request at a
+// time, so ten taps on + cost one request instead of ten and nobody waits for an answer.
+(() => {
+  const form = document.querySelector('form[data-autosave]');
+  if (!form) return;
+  const SAVE_AFTER_MS = 1000;
+  const RETRY_AFTER_MS = 5000;
+  const LEAVE_AFTER_MS = 3000;
+  const sleep = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
+  const note = document.getElementById('day-sync');
+  let edits = 0;  // bumped by every change
+  let savedEdits = 0;  // the last change the server has
+  let timer = null;
+  let saving = null;
+  const isDirty = () => edits !== savedEdits;
+
+  // Mirrors the server's summary, which takes over again with its next answer.
+  function showChange() {
+    const card = document.getElementById('day-summary-card');
+    const minimum = parseFloat(card.dataset.minimum);
+    let total = 0;
+    for (const input of form.querySelectorAll('input[data-points-per-unit]')) {
+      const points = parseNumber(input.value) * parseFloat(input.dataset.pointsPerUnit);
+      input.closest('.exercise').querySelector('.points span').textContent = formatNumber(points);
+      total += points;
+    }
+    const isDone = total >= minimum;
+    document.getElementById('day-total').textContent = formatNumber(total);
+    const pill = document.getElementById('day-pill');
+    pill.className = `pill ${isDone ? 'ok' : card.dataset.missingClass}`;
+    pill.textContent = (isDone ? card.dataset.doneText : card.dataset.missingText)
+      .replace('{n}', formatNumber(Math.abs(total - minimum)));
+    const bar = document.getElementById('day-bar');
+    bar.classList.toggle('full', isDone);
+    bar.style.width = `${Math.min(Math.floor(total * 100 / minimum), 100)}%`;
+    const dot = document.querySelector('.chip.on .dot');
+    if (dot) dot.className = `dot${isDone ? ' ok' : 'isToday' in card.dataset ? ' today' : ''}`;
+  }
+
+  function showServerParts(html) {
+    const page = new DOMParser().parseFromString(html, 'text/html');
+    for (const part of page.querySelectorAll('[data-server-part]')) {
+      document.getElementById(part.id)?.replaceWith(part);
+    }
+  }
+
+  async function sendUntilSaved() {
+    while (isDirty()) {
+      const sending = edits;
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'X-Autosave': '1' },
+        });
+        // A redirect means the session is gone and the sign-in page came back.
+        if (!response.ok || response.redirected) throw new Error(`Autosave answered ${response.status}`);
+        const html = await response.text();
+        savedEdits = sending;
+        note.hidden = true;
+        // With newer changes on the way, this answer is already out of date and would only flicker.
+        if (!isDirty()) showServerParts(html);
+      } catch (error) {
+        note.hidden = false;
+        await sleep(RETRY_AFTER_MS);
+      }
+    }
+  }
+
+  function save() {
+    clearTimeout(timer);
+    saving ??= sendUntilSaved().finally(() => { saving = null; });
+    return saving;
+  }
+
+  form.addEventListener('input', () => {
+    edits += 1;
+    showChange();
+    clearTimeout(timer);
+    timer = setTimeout(save, SAVE_AFTER_MS);
+  });
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    save();
+  });
+
+  // A link waits for the save (a little, when offline); a closed tab or a phone switching apps hands it to the
+  // browser, which delivers it even after the page is gone.
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href]');
+    const opensHere = !link?.target && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey;
+    if (!link || !opensHere || event.defaultPrevented || !isDirty()) return;
+    event.preventDefault();
+    Promise.race([save(), sleep(LEAVE_AFTER_MS)]).then(() => { window.location.href = link.href; });
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden' && isDirty()) navigator.sendBeacon(form.action, new FormData(form));
+  });
+})();
+
+(() => {
+  const tip = document.getElementById('tip');
+  if (!tip) return;
+  let anchor = null;
+  // A tap also fires mouseover and focusin before click, so touch is handled by click alone.
+  let pointerType = 'mouse';
+  const target = (event) => event.target.closest('[data-tip]');
+
+  function hide() { tip.hidden = true; anchor = null; }
+  function show(element) {
+    tip.innerHTML = element.querySelector('template.tip-content').innerHTML;
+    tip.hidden = false;
+    anchor = element;
+    const rect = element.getBoundingClientRect();
+    const tipRect = tip.getBoundingClientRect();
+    let x = rect.left + rect.width / 2 - tipRect.width / 2;
+    let y = rect.bottom + 8;
+    if (y + tipRect.height > innerHeight - 8) y = rect.top - tipRect.height - 8;
+    x = Math.max(8, Math.min(x, innerWidth - tipRect.width - 8));
+    tip.style.left = x + 'px';
+    tip.style.top = Math.max(8, y) + 'px';
+  }
+
+  document.addEventListener('pointerdown', (event) => { pointerType = event.pointerType; }, { capture: true });
+  document.addEventListener('keydown', () => { pointerType = 'keyboard'; }, { capture: true });
+
+  document.addEventListener('mouseover', (event) => {
+    if (pointerType === 'touch') return;
+    const element = target(event);
+    if (element && element !== anchor) show(element);
+  });
+  document.addEventListener('mouseout', (event) => {
+    const element = target(event);
+    if (element && !element.contains(event.relatedTarget)) hide();
+  });
+  document.addEventListener('focusin', (event) => {
+    if (pointerType === 'touch') return;
+    const element = target(event);
+    if (element) show(element);
+  });
+  document.addEventListener('focusout', hide);
+  document.addEventListener('click', (event) => {
+    if (pointerType !== 'touch') return;
+    const element = target(event);
+    const isShown = element === anchor && !tip.hidden;
+    if (element && !isShown) show(element); else hide();
+  });
+  document.addEventListener('scroll', hide, { capture: true, passive: true });
+
+  const scroller = document.querySelector('.table-scroll');
+  if (scroller) scroller.scrollLeft = scroller.scrollWidth;
+})();

@@ -1,0 +1,48 @@
+# The droplet hosts more sites than this one, so a shared Caddy there owns ports 80 and 443,
+# gets the HTTPS certificates and forwards this site's requests to 127.0.0.1:8001 (see README).
+
+# Docker keeps container logs forever by default, which slowly fills a small droplet's disk.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    logging: *logging
+    env_file: .env
+    volumes:
+      - postgres:/var/lib/postgresql/data
+
+  web:
+    build: .
+    restart: unless-stopped
+    logging: *logging
+    env_file: .env
+    environment:
+      DJANGO_MEDIA_ROOT: /media
+    volumes:
+      - media:/media
+    depends_on:
+      - db
+
+  # Serves uploaded photos and passes everything else to Django.
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    logging: *logging
+    ports:
+      # Reachable only from the droplet itself: the internet comes in through the shared Caddy.
+      - "127.0.0.1:8001:80"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - media:/media:ro
+    depends_on:
+      - web
+
+volumes:
+  postgres:
+  media:

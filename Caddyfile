@@ -1,0 +1,19 @@
+# Plain HTTP inside the droplet. HTTPS is handled by the shared Caddy in front of every site (see README).
+{
+	auto_https off
+	servers {
+		# Pass on the shared Caddy's X-Forwarded-Proto: https, so Django knows the visitor used HTTPS.
+		trusted_proxies static private_ranges
+	}
+}
+
+:80 {
+	encode gzip
+	handle_path /media/* {
+		root * /media
+		file_server
+	}
+	handle {
+		reverse_proxy web:8000
+	}
+}

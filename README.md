@@ -11,11 +11,13 @@ Kdo zůstane poslední, je Mr. Paralympia.
 - Hráč se přihlásí do výzvy, zaplatí startovné přes QR Platbu a zapisovat může, až admin platbu potvrdí.
 - Denní minimum = `base_points + daily_increment × (den − 1)`. Během adaptace se nesplnění netrestá,
   potom je každý den pod minimem (i prázdný) strike. Den jde upravovat ještě `edit_days` dní,
-  třetí strike vyřadí hráče, až se jeho den zamkne.
+  třetí strike vyřadí hráče, až se jeho den zamkne. Dny, které se zamkly dřív, než admin potvrdil platbu,
+  se jako strike nepočítají.
 - Výzva končí, když zůstane jediný hráč. Když všichni zbývající vypadnou ve stejný den, dělí se o výhru.
 - Striky, vyřazení ani konec se neukládají, počítají se ze záznamů při každém zobrazení
   (`challenges/standings.py`).
-- Aktuální výzva je ta s nejpozdějším startem. Novou jde založit v Django adminu, až ta předchozí skončí.
+- Aktuální výzva je ta s nejpozdějším startem. Novou jde založit v Django adminu, až ta předchozí skončí
+  (nebo když po konci přihlašování nemá aspoň dva zaplacené hráče, takže skončit nemůže).
 - První výzvu (start 1. 1. 2027) zakládá datová migrace `challenges/migrations/0002_challenge_2027.py`.
 - Čeština je výchozí, angličtinu si uživatel přepne ručně. Jazyk prohlížeče se ignoruje.
 
@@ -35,7 +37,8 @@ python manage.py runserver
 ```
 
 Bez `POSTGRES_DB` běží na SQLite, bez `EMAIL_HOST_USER` se e-maily vypisují do konzole
-a bez `TURNSTILE_SECRET_KEY` se ochrana proti botům přeskočí.
+a bez obou klíčů `TURNSTILE_SITE_KEY` a `TURNSTILE_SECRET_KEY` se ochrana proti botům přeskočí
+(vyplněný jen jeden z nich aplikace odmítne).
 
 Po změně textů:
 
@@ -46,10 +49,13 @@ python manage.py compilemessages
 
 ## Nasazení na DigitalOcean
 
-1. Založ Droplet s Ubuntu (nejmenší stačí) a nainstaluj Docker podle
-   [návodu](https://docs.docker.com/engine/install/ubuntu/).
-2. U domény nastav A záznam na IP dropletu.
-3. Na dropletu:
+Droplet sdílí víc webů (třeba i Střediskový zpěvník), takže porty 80 a 443 drží jeden společný Caddy.
+Ten pro každou subdoménu sám získá a obnovuje HTTPS certifikát a požadavky pošle dál. Tahle aplikace
+poslouchá jen na `127.0.0.1:8001`, kde Caddy z `docker-compose.yml` servíruje nahrané fotky a zbytek
+předává Djangu.
+
+1. U domény nastav A záznam subdomény na IP dropletu.
+2. Na dropletu (s Dockerem):
 
    ```bash
    git clone https://github.com/mat3sj/mr_paralympia.git /srv/mr_paralympia
@@ -59,8 +65,34 @@ python manage.py compilemessages
    docker compose exec web python manage.py createsuperuser
    ```
 
-   Caddy si sám vyřídí HTTPS certifikát pro `DOMAIN`.
-4. Aktualizace: `git pull && docker compose up -d --build`.
+3. Společný Caddy stačí na dropletu založit jednou, v `/srv/edge`. `docker-compose.yml`:
+
+   ```yaml
+   services:
+     caddy:
+       image: caddy:2
+       restart: unless-stopped
+       network_mode: host   # aby viděl na 127.0.0.1:8001 a další weby
+       volumes:
+         - ./Caddyfile:/etc/caddy/Caddyfile:ro
+         - data:/data
+         - config:/config
+   volumes:
+     data:
+     config:
+   ```
+
+   a `Caddyfile` s blokem pro každý web:
+
+   ```
+   paralympia.example.cz {
+   	reverse_proxy 127.0.0.1:8001
+   }
+   ```
+
+   Spustí se přes `docker compose up -d`, po úpravě `Caddyfile` stačí `docker compose restart caddy`.
+4. Aktualizace: `git pull && docker compose up -d --build`. Když se změnil `Caddyfile` v repu,
+   ještě `docker compose restart caddy`.
 5. Záloha databáze každou noc (`crontab -e`):
 
    ```
