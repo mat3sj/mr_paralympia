@@ -91,9 +91,13 @@ předává Djangu.
    ```
 
    Spustí se přes `docker compose up -d`, po úpravě `Caddyfile` stačí `docker compose restart caddy`.
-4. Aktualizace: `git pull && docker compose up -d --build`. Když se změnil `Caddyfile` v repu,
+4. E-maily jdou přes Brevo na portu 2525, protože DigitalOcean blokuje obvyklé SMTP porty. V Brevu ověř
+   doménu odesílatele (DNS záznamy, které Brevo ukáže, včetně DMARC), vygeneruj SMTP klíč a do `.env` vyplň
+   `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD` a `EMAIL_FROM`. Zkouška:
+   `docker compose exec web python manage.py sendtestemail --admins`.
+5. Aktualizace: `git pull && docker compose up -d --build`. Když se změnil `Caddyfile` v repu,
    ještě `docker compose restart caddy`.
-5. Záloha databáze každou noc (`crontab -e`):
+6. Záloha databáze každou noc (`crontab -e`):
 
    ```
    0 3 * * * cd /srv/mr_paralympia && docker compose exec -T db pg_dump -U paralympia paralympia | gzip > /srv/backups/paralympia-$(date +\%F).sql.gz
