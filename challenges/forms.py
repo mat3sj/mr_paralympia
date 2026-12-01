@@ -26,7 +26,12 @@ class DayForm(forms.Form):
                 localize=True,
                 disabled=disabled,
                 initial=amount if exercise.unit == 'km' else int(amount),
-                widget=forms.TextInput(attrs={'inputmode': 'decimal', 'autocomplete': 'off'}),
+                widget=forms.TextInput(attrs={
+                    'inputmode': 'decimal',
+                    'autocomplete': 'off',
+                    # The page adds up the points itself while the autosave runs.
+                    'data-points-per-unit': str(exercise.points_per_unit),
+                }),
             )
 
     def field_for(self, exercise):

@@ -89,16 +89,17 @@ def day(request, date_text=''):
     scoreboard = build_scoreboard(challenge, today)
     date = requested_date(date_text, challenge, scoreboard)
     is_editable = scoreboard.is_editable(date)
-    is_htmx = bool(request.headers.get('HX-Request'))
+    # The autosave on "my day" asks for the panel back instead of a redirect.
+    is_autosave = request.headers.get('X-Autosave') == '1'
     form = DayForm(request.POST or None, standing=scoreboard.standing_of(participant), date=date, disabled=not is_editable)
     if request.method == 'POST' and is_editable and form.is_valid():
         form.save()
-        if not is_htmx:
+        if not is_autosave:
             return redirect('day', date_text=date.isoformat())
         scoreboard = build_scoreboard(challenge, today)
         form = DayForm(standing=scoreboard.standing_of(participant), date=date, disabled=False)
 
-    template = 'challenges/_day_panel.html' if is_htmx else 'challenges/day.html'
+    template = 'challenges/_day_panel.html' if is_autosave else 'challenges/day.html'
     return render(request, template, day_context(scoreboard, form))
 
 
@@ -125,6 +126,7 @@ def board(request):
                 {
                     'column': column,
                     'state': standing.day_state(column['date']),
+                    'healed_on': standing.strike_date_2_healed_on.get(column['date']),
                     'points': standing.points_on(column['date']),
                     'entries': standing.date_2_entries.get(column['date'], []),
                 }

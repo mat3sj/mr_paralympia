@@ -24,15 +24,17 @@ def sum_points(entries):
 
 @dataclasses.dataclass
 class Standing:
-    """One participant's results; a third strike eliminates only once its day is locked."""
+    """One participant's results; reaching the strike limit eliminates only once that day is locked."""
 
     challenge: object
     participant: object
     today: datetime.date
     date_2_entries: dict
     first_strike_date: datetime.date
-    strike_dates: list
-    third_strike_on: datetime.date | None
+    strike_dates: list  # every day below the minimum, healed or not
+    unhealed_strike_dates: list  # the strikes that count
+    strike_date_2_healed_on: dict
+    third_strike_on: datetime.date | None  # the day the strikes reached the limit
     is_out: bool
     is_winner: bool = False
 
@@ -48,7 +50,7 @@ class Standing:
 
     @property
     def strikes(self):
-        return len(self.strike_dates)
+        return len(self.unhealed_strike_dates)
 
     @property
     def strike_dots(self):
@@ -71,13 +73,15 @@ class Standing:
         return 'playing'
 
     def day_state(self, date):
-        """How a day looks on the board: ok, strike, adaptation, today or none."""
+        """How a day looks on the board: ok, strike, healed, adaptation, today or none."""
         if self.is_out and date > self.third_strike_on:
             return 'none'
         if date == self.today:
             return 'today'
         if self.has_minimum_on(date):
             return 'ok'
+        if date in self.strike_date_2_healed_on:
+            return 'healed'
         if date in self.strike_dates:
             return 'strike'
         joined_on = timezone.localdate(self.participant.created_at)
@@ -94,6 +98,29 @@ def first_strike_date_of(challenge, participant):
     return max(challenge.first_strike_date, first_editable_date)
 
 
+def replay_strikes(challenge, strike_dates, until):
+    """Counts strikes day by day up to `until`: the first day of a month heals the oldest, the limit eliminates.
+
+    The replay goes by the date of a strike, not by when it was logged. That settles the turn of a month: the last
+    days of a month stay editable a few days into the next one, and however they end up, they count before the new
+    month heals. Reaching the limit is final; healing in a later month does not undo it.
+    Returns the strikes that still count, the day the limit was reached, and the day each healed strike healed.
+    """
+    unhealed = []
+    strike_date_2_healed_on = {}
+    is_strike = set(strike_dates)
+    for date in date_range(min(strike_dates, default=until), until):
+        if date.day == 1:
+            healed = unhealed[:challenge.strikes_healed_per_month]
+            strike_date_2_healed_on.update(dict.fromkeys(healed, date))
+            del unhealed[:len(healed)]
+        if date in is_strike:
+            unhealed.append(date)
+            if len(unhealed) == challenge.strikes_to_eliminate:
+                return unhealed, date, strike_date_2_healed_on
+    return unhealed, None, strike_date_2_healed_on
+
+
 def build_standing(challenge, participant, date_2_entries, last_date, today):
     first_strike_date = first_strike_date_of(challenge, participant)
     strike_dates = [
@@ -101,12 +128,12 @@ def build_standing(challenge, participant, date_2_entries, last_date, today):
         for date in date_range(first_strike_date, last_date)
         if sum_points(date_2_entries.get(date, [])) < challenge.minimum_points(date)
     ]
-    third_strike_on = None
-    if len(strike_dates) >= challenge.strikes_to_eliminate:
-        third_strike_on = strike_dates[challenge.strikes_to_eliminate - 1]
+    # The day after the last played one (today) heals already when it starts a month.
+    unhealed_strike_dates, third_strike_on, strike_date_2_healed_on = \
+        replay_strikes(challenge, strike_dates, last_date + ONE_DAY)
     is_out = third_strike_on is not None and challenge.is_locked(third_strike_on, today)
     if is_out:
-        strike_dates = strike_dates[:challenge.strikes_to_eliminate]
+        strike_dates = [date for date in strike_dates if date <= third_strike_on]
     return Standing(
         challenge=challenge,
         participant=participant,
@@ -114,6 +141,8 @@ def build_standing(challenge, participant, date_2_entries, last_date, today):
         date_2_entries=date_2_entries,
         first_strike_date=first_strike_date,
         strike_dates=strike_dates,
+        unhealed_strike_dates=unhealed_strike_dates,
+        strike_date_2_healed_on=strike_date_2_healed_on,
         third_strike_on=third_strike_on,
         is_out=is_out,
     )

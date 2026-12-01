@@ -21,6 +21,7 @@
       <span><i style="background:var(--ok-bg);box-shadow:inset 0 0 0 1px var(--ok)"></i>{% trans "done" %}</span>
       <span><i style="background:var(--cell)"></i>{% trans "missed in adaptation (no strike)" %}</span>
       <span><i style="background:var(--danger-bg);box-shadow:inset 0 0 0 1px var(--danger)"></i>{% trans "strike" %}</span>
+      <span><i style="box-shadow:inset 0 0 0 1px var(--danger)"></i>{% trans "healed strike" %}</span>
       <span><i style="box-shadow:inset 0 0 0 2px var(--link)"></i>{% trans "today (still running)" %}</span>
     </div>
     <div class="table-scroll">
@@ -79,6 +80,8 @@
                         {% endif %}
                         {% if cell.state == 'strike' %}
                           <p class="hint note bad">{% if cell.column.is_locked %}{% trans "Strike, the day is locked." %}{% else %}{% blocktrans with date=cell.column.last_edit_date|date:"j. n. Y" %}Strike, can still be fixed until {{ date }}.{% endblocktrans %}{% endif %}</p>
+                        {% elif cell.state == 'healed' %}
+                          <p class="hint note">{% blocktrans with date=cell.healed_on|date:"j. n. Y" %}Strike, healed on {{ date }}.{% endblocktrans %}</p>
                         {% elif cell.state == 'adaptation' %}
                           <p class="hint note">{% trans "Adaptation period, no strike." %}</p>
                         {% elif cell.state == 'today' %}

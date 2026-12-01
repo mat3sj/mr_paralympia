@@ -1,8 +1,8 @@
 {% extends "layouts/app.html" %}
 {% load i18n %}
-{% block title %}{% trans "Join" %}{% endblock %}
-{% block heading %}# {% trans "join" %}{% endblock %}
-{% block subheading %}{% trans "Rules and entry fee" %}{% endblock %}
+{% block title %}{% trans "Rules" %}{% endblock %}
+{% block heading %}# {% trans "rules" %}{% endblock %}
+{% block subheading %}{{ challenge.name }}{% endblock %}
 {% block main %}
 {% if not challenge %}
   <div class="card banner"><b>{% trans "No challenge is set up yet." %}</b></div>

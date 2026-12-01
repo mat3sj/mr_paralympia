@@ -1,10 +1,11 @@
 {% load i18n %}
 {% comment %}
-  Autosave leaves the form in place (hx-swap="none"), so the inputs keep whatever the user changed while a save was
-  running. Only the parts marked hx-swap-oob (summary, points, errors, strikes) are replaced from the response.
+  "My day" saves itself (static/js/app.js): the page shows every change at once and posts the form in the background.
+  The inputs are never replaced, so typing is never interrupted. Only the parts marked data-server-part (summary,
+  points, errors, strikes) are taken from the server's answer, and only when no newer change waits to be saved.
 {% endcomment %}
 <div class="stack">
-  <div id="day-summary" class="stack" hx-swap-oob="true">
+  <div id="day-summary" class="stack" data-server-part>
     {% if scoreboard.finished_on %}
       <div class="card banner win">
         <b>{% trans "The challenge is over." %}</b>
@@ -22,28 +23,40 @@
       {% endfor %}
     </nav>
 
-    <div class="card summary">
+    {# The pill texts with {n} for the number, which the page fills in while the user changes the amounts. #}
+    {% blocktrans with surplus="{n}" asvar done_text %}Done, +{{ surplus }} pts{% endblocktrans %}
+    {% if date == today %}
+      {% blocktrans with missing="{n}" asvar missing_text %}{{ missing }} pts to go{% endblocktrans %}
+      {% firstof "warn" as missing_class %}
+    {% elif date < standing.first_strike_date %}
+      {% trans "Missed, adaptation (no strike)" as missing_text %}
+      {% firstof "neutral" as missing_class %}
+    {% else %}
+      {% blocktrans with missing="{n}" asvar missing_text %}Strike, {{ missing }} pts missing{% endblocktrans %}
+      {% firstof "bad" as missing_class %}
+    {% endif %}
+    <div id="day-summary-card" class="card summary" data-minimum="{{ minimum }}" data-done-text="{{ done_text }}"
+         data-missing-text="{{ missing_text }}" data-missing-class="{{ missing_class }}"{% if date == today %} data-is-today{% endif %}>
       <div class="summary-head">
         <div>
           <div class="hint">{% blocktrans with number=day_number %}Day {{ number }}{% endblocktrans %} · {{ date|date:"l j. n. Y" }}</div>
-          <div class="big num">{{ points|floatformat:"-1" }} <small>/ {{ minimum }} {% trans "pts" %}</small></div>
+          <div class="big num"><span id="day-total">{{ points|floatformat:"-1" }}</span> <small>/ {{ minimum }} {% trans "pts" %}</small></div>
         </div>
         {% if points >= minimum %}
-          <span class="pill ok">{% blocktrans with surplus=surplus|floatformat:"-1" %}Done, +{{ surplus }} pts{% endblocktrans %}</span>
+          <span id="day-pill" class="pill ok">{% blocktrans with surplus=surplus|floatformat:"-1" %}Done, +{{ surplus }} pts{% endblocktrans %}</span>
         {% elif date == today %}
-          <span class="pill warn">{% blocktrans with missing=missing|floatformat:"-1" %}{{ missing }} pts to go{% endblocktrans %}</span>
+          <span id="day-pill" class="pill warn">{% blocktrans with missing=missing|floatformat:"-1" %}{{ missing }} pts to go{% endblocktrans %}</span>
         {% elif date < standing.first_strike_date %}
-          <span class="pill neutral">{% trans "Missed, adaptation (no strike)" %}</span>
+          <span id="day-pill" class="pill neutral">{% trans "Missed, adaptation (no strike)" %}</span>
         {% else %}
-          <span class="pill bad">{% blocktrans with missing=missing|floatformat:"-1" %}Strike, {{ missing }} pts missing{% endblocktrans %}</span>
+          <span id="day-pill" class="pill bad">{% blocktrans with missing=missing|floatformat:"-1" %}Strike, {{ missing }} pts missing{% endblocktrans %}</span>
         {% endif %}
       </div>
-      <div class="bar"><i class="{% if points >= minimum %}full{% endif %}" style="width: {{ progress }}%"></i></div>
+      <div class="bar"><i id="day-bar" class="{% if points >= minimum %}full{% endif %}" style="width: {{ progress }}%"></i></div>
     </div>
   </div>
 
-  <form class="card{% if not is_editable %} locked-form{% endif %}" method="post" action="{% url 'day' date.isoformat %}"
-        hx-post="{% url 'day' date.isoformat %}" hx-trigger="change delay:400ms" hx-sync="this:queue last" hx-swap="none">
+  <form class="card{% if not is_editable %} locked-form{% endif %}" method="post" action="{% url 'day' date.isoformat %}"{% if is_editable %} data-autosave{% endif %}>
     {% csrf_token %}
     {% for row in rows %}
       <div class="exercise">
@@ -56,14 +69,15 @@
           {{ row.field }}
           <button type="button" data-step="{% if row.exercise.unit == 'km' %}0.5{% else %}5{% endif %}" aria-label="{% trans 'More' %}"{% if not is_editable %} disabled{% endif %}>+</button>
         </div>
-        <div id="day-points-{{ row.exercise.id }}" class="points num" hx-swap-oob="true">{{ row.points|floatformat:"-1" }}<small>{% trans "points" %}</small></div>
-        <div id="day-errors-{{ row.exercise.id }}" class="field-errors" hx-swap-oob="true">{{ row.field.errors }}</div>
+        <div id="day-points-{{ row.exercise.id }}" class="points num" data-server-part><span>{{ row.points|floatformat:"-1" }}</span><small>{% trans "points" %}</small></div>
+        <div id="day-errors-{{ row.exercise.id }}" class="field-errors" data-server-part>{{ row.field.errors }}</div>
       </div>
     {% endfor %}
     <noscript><div class="statusrow"><button class="btn primary" type="submit">{% trans "Save" %}</button></div></noscript>
   </form>
+  <p id="day-sync" class="hint sync-note" hidden>{% trans "Not saved yet, trying again…" %}</p>
 
-  <div id="day-status" class="stack" hx-swap-oob="true">
+  <div id="day-status" class="stack" data-server-part>
     <div class="card statusrow">
       <span>{% trans "Strikes" %}</span>
       <span class="strikes">{% for is_on in standing.strike_dots %}<i class="{% if is_on %}on{% endif %}"></i>{% endfor %}</span>
@@ -75,7 +89,9 @@
         {% elif standing.status == 'being_eliminated' %}
           {% trans "Third strike. Fill in a missed day before it locks, or you are out." %}
         {% elif standing.strikes %}
-          {% trans "Strike days:" %} {% for strike_date in standing.strike_dates %}{{ strike_date|date:"j. n." }}{% if not forloop.last %}, {% endif %}{% endfor %}
+          {% trans "Strike days:" %} {% for strike_date in standing.unhealed_strike_dates %}{{ strike_date|date:"j. n." }}{% if not forloop.last %}, {% endif %}{% endfor %}
+        {% elif standing.strike_date_2_healed_on %}
+          {% trans "All your strikes have healed." %}
         {% elif today < standing.first_strike_date %}
           {% blocktrans with date=standing.first_strike_date|date:"j. n. Y" %}Adaptation period: strikes count from {{ date }}.{% endblocktrans %}
         {% else %}

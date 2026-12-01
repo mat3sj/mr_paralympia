@@ -23,6 +23,7 @@ class Challenge(models.Model):
         default=3,
         validators=[MinValueValidator(1)],
     )
+    strikes_healed_per_month = models.PositiveIntegerField(_('strikes healed when a new month starts'), default=2)
     entry_fee = models.PositiveIntegerField(_('entry fee (CZK)'))
     bank_account = models.CharField(
         _('bank account'),
