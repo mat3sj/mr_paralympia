@@ -24,7 +24,9 @@ class UserAdmin(DjangoUserAdmin):
 
     @admin.action(description='Approve selected users')
     def approve(self, request, queryset):
-        for user in queryset.filter(is_approved=False):
+        users = list(queryset.filter(is_approved=False))
+        for user in users:
             user.is_approved = True
             user.save(update_fields=['is_approved'])
             send_approval_email(request, user)
+        self.message_user(request, f'Users approved: {len(users)}.')

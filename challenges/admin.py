@@ -43,6 +43,13 @@ class ParticipantAdmin(admin.ModelAdmin):
     list_display = ['user', 'challenge', 'has_paid', 'paid_at', 'created_at']
     list_filter = ['challenge', 'has_paid']
     list_select_related = ['user', 'challenge']
+    actions = ['mark_paid']
+
+    @admin.action(description='Mark selected participants as paid')
+    def mark_paid(self, request, queryset):
+        """Participants who already paid keep their paid_at: strikes are counted from it."""
+        count = queryset.filter(has_paid=False).update(has_paid=True, paid_at=timezone.now())
+        self.message_user(request, f'Participants marked as paid: {count}.')
 
 
 @admin.register(Entry)
