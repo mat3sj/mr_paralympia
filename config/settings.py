@@ -158,12 +158,18 @@ if bool(TURNSTILE_SITE_KEY) != bool(TURNSTILE_SECRET_KEY):
 # Bearer token of the sync API for Čárky (challenges/api.py). The API is off while it is empty.
 SYNC_TOKEN = env('SYNC_TOKEN')
 
-EMAIL_HOST = 'smtp.gmail.com'
-EMAIL_PORT = 587
+# Brevo on port 2525: DigitalOcean blocks the usual SMTP ports 25, 465 and 587. The login is not an address to send
+# from, so the sender is set apart, on a domain authenticated in Brevo.
+EMAIL_HOST = 'smtp-relay.brevo.com'
+EMAIL_PORT = 2525
 EMAIL_USE_TLS = True
+EMAIL_TIMEOUT = 10
 EMAIL_HOST_USER = env('EMAIL_HOST_USER')
 EMAIL_HOST_PASSWORD = env('EMAIL_HOST_PASSWORD')
-DEFAULT_FROM_EMAIL = f'Mr. Paralympia <{EMAIL_HOST_USER}>'
+EMAIL_FROM = env('EMAIL_FROM')
+if EMAIL_HOST_USER and not EMAIL_FROM:
+    raise ImproperlyConfigured('Set EMAIL_FROM, the address the emails come from.')
+DEFAULT_FROM_EMAIL = f'Mr. Paralympia <{EMAIL_FROM or "paralympia@localhost"}>'  # localhost while emails go to the console
 SERVER_EMAIL = DEFAULT_FROM_EMAIL
 ADMINS = [('Admin', email) for email in env('DJANGO_ADMIN_EMAILS').split(',') if email]
 if not EMAIL_HOST_USER:
