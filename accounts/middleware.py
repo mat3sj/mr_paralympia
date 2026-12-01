@@ -30,7 +30,7 @@ PATHS_ALLOWED_BEFORE_APPROVAL = (
     '/language/',
     '/admin/',
     settings.MEDIA_URL,
-    '/' + settings.STATIC_URL,
+    settings.STATIC_URL,
 )
 
 

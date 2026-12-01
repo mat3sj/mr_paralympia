@@ -1,6 +1,7 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as DjangoUserAdmin
 
+from accounts.emails import send_approval_email
 from accounts.models import User
 
 
@@ -23,4 +24,7 @@ class UserAdmin(DjangoUserAdmin):
 
     @admin.action(description='Approve selected users')
     def approve(self, request, queryset):
-        queryset.update(is_approved=True)
+        for user in queryset.filter(is_approved=False):
+            user.is_approved = True
+            user.save(update_fields=['is_approved'])
+            send_approval_email(request, user)

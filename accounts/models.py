@@ -1,5 +1,6 @@
 import secrets
 
+from allauth.account.models import EmailAddress
 from django.contrib.auth.models import AbstractUser, BaseUserManager
 from django.db import models
 from django.utils.translation import gettext_lazy as _
@@ -25,8 +26,9 @@ class UserManager(BaseUserManager):
         )
 
     def waiting_for_approval(self):
+        has_verified_email = EmailAddress.objects.filter(user=models.OuterRef('pk'), verified=True)
         return self \
-            .filter(is_approved=False, is_staff=False, is_active=True, emailaddress__verified=True) \
+            .filter(models.Exists(has_verified_email), is_approved=False, is_staff=False, is_active=True) \
             .order_by('date_joined')
 
 

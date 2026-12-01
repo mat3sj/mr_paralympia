@@ -14,6 +14,8 @@ document.addEventListener('click', (event) => {
   const tip = document.getElementById('tip');
   if (!tip) return;
   let anchor = null;
+  // A tap also fires mouseover and focusin before click, so touch is handled by click alone.
+  let pointerType = 'mouse';
   const target = (event) => event.target.closest('[data-tip]');
 
   function hide() { tip.hidden = true; anchor = null; }
@@ -31,7 +33,11 @@ document.addEventListener('click', (event) => {
     tip.style.top = Math.max(8, y) + 'px';
   }
 
+  document.addEventListener('pointerdown', (event) => { pointerType = event.pointerType; }, { capture: true });
+  document.addEventListener('keydown', () => { pointerType = 'keyboard'; }, { capture: true });
+
   document.addEventListener('mouseover', (event) => {
+    if (pointerType === 'touch') return;
     const element = target(event);
     if (element && element !== anchor) show(element);
   });
@@ -40,14 +46,16 @@ document.addEventListener('click', (event) => {
     if (element && !element.contains(event.relatedTarget)) hide();
   });
   document.addEventListener('focusin', (event) => {
+    if (pointerType === 'touch') return;
     const element = target(event);
     if (element) show(element);
   });
   document.addEventListener('focusout', hide);
   document.addEventListener('click', (event) => {
+    if (pointerType !== 'touch') return;
     const element = target(event);
-    if (!element) return;
-    if (anchor === element && !tip.hidden) hide(); else show(element);
+    const isShown = element === anchor && !tip.hidden;
+    if (element && !isShown) show(element); else hide();
   });
   document.addEventListener('scroll', hide, { capture: true, passive: true });
 

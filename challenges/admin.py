@@ -6,6 +6,13 @@ from challenges.models import Challenge, Entry, Exercise, Participant
 from challenges.standings import build_scoreboard
 
 
+def can_be_replaced(challenge, today):
+    """A challenge is over once it has winners, or when joining has closed with fewer than two paid participants."""
+    scoreboard = build_scoreboard(challenge, today)
+    can_never_finish = len(scoreboard.standings) < 2 and today > challenge.last_join_date
+    return scoreboard.finished_on is not None or can_never_finish
+
+
 class ChallengeForm(forms.ModelForm):
     class Meta:
         model = Challenge
@@ -14,7 +21,7 @@ class ChallengeForm(forms.ModelForm):
     def clean(self):
         cleaned_data = super().clean()
         current = Challenge.current()
-        if self.instance.pk is None and current and not build_scoreboard(current, timezone.localdate()).finished_on:
+        if self.instance.pk is None and current and not can_be_replaced(current, timezone.localdate()):
             raise forms.ValidationError(f'{current} is still running. Only one challenge can run at a time.')
         return cleaned_data
 

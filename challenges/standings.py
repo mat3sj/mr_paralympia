@@ -30,6 +30,7 @@ class Standing:
     participant: object
     today: datetime.date
     date_2_entries: dict
+    first_strike_date: datetime.date
     strike_dates: list
     third_strike_on: datetime.date | None
     is_out: bool
@@ -80,15 +81,24 @@ class Standing:
         if date in self.strike_dates:
             return 'strike'
         joined_on = timezone.localdate(self.participant.created_at)
-        if date < self.challenge.first_strike_date and (date in self.date_2_entries or date >= joined_on):
+        if date < self.first_strike_date and (date in self.date_2_entries or date >= joined_on):
             return 'adaptation'
         return 'none'
 
 
+def first_strike_date_of(challenge, participant):
+    """Days that locked before the participant could log (logging needs a confirmed payment) are no strikes."""
+    if participant.paid_at is None:
+        return challenge.first_strike_date
+    first_editable_date = timezone.localdate(participant.paid_at) - datetime.timedelta(days=challenge.edit_days)
+    return max(challenge.first_strike_date, first_editable_date)
+
+
 def build_standing(challenge, participant, date_2_entries, last_date, today):
+    first_strike_date = first_strike_date_of(challenge, participant)
     strike_dates = [
         date
-        for date in date_range(challenge.first_strike_date, last_date)
+        for date in date_range(first_strike_date, last_date)
         if sum_points(date_2_entries.get(date, [])) < challenge.minimum_points(date)
     ]
     third_strike_on = None
@@ -102,6 +112,7 @@ def build_standing(challenge, participant, date_2_entries, last_date, today):
         participant=participant,
         today=today,
         date_2_entries=date_2_entries,
+        first_strike_date=first_strike_date,
         strike_dates=strike_dates,
         third_strike_on=third_strike_on,
         is_out=is_out,
@@ -118,7 +129,12 @@ def find_end(standings):
         eliminated = [standing for standing in standings if standing.is_out and standing.third_strike_on == date]
         alive -= len(eliminated)
         if alive == 1:
-            return date, [standing.participant for standing in standings if not standing.is_out]
+            # The survivor may have been eliminated later too, after the end, which doesn't count.
+            return date, [
+                standing.participant
+                for standing in standings
+                if not standing.is_out or standing.third_strike_on > date
+            ]
         if alive == 0:
             return date, [standing.participant for standing in eliminated]
     return None, []

@@ -1,6 +1,7 @@
 import datetime
 
 from django.conf import settings
+from django.core.validators import MinValueValidator, RegexValidator
 from django.db import models
 from django.utils.translation import get_language
 from django.utils.translation import gettext_lazy as _
@@ -9,13 +10,26 @@ from django.utils.translation import gettext_lazy as _
 class Challenge(models.Model):
     name = models.CharField(_('name'), max_length=100)
     start_date = models.DateField(_('start date'))
-    first_day_minimum = models.PositiveIntegerField(_('minimum on the first day'), default=10)
+    first_day_minimum = models.PositiveIntegerField(
+        _('minimum on the first day'),
+        default=10,
+        validators=[MinValueValidator(1)],
+    )
     minimum_increment = models.PositiveIntegerField(_('daily increase of the minimum'), default=5)
     adaptation_days = models.PositiveIntegerField(_('adaptation days without strikes'), default=10)
     edit_days = models.PositiveIntegerField(_('days a record stays editable'), default=5)
-    strikes_to_eliminate = models.PositiveIntegerField(_('strikes that eliminate a participant'), default=3)
+    strikes_to_eliminate = models.PositiveIntegerField(
+        _('strikes that eliminate a participant'),
+        default=3,
+        validators=[MinValueValidator(1)],
+    )
     entry_fee = models.PositiveIntegerField(_('entry fee (CZK)'))
-    bank_account = models.CharField(_('bank account'), max_length=30, help_text='Czech format, e.g. 670100-2210457032/6210')
+    bank_account = models.CharField(
+        _('bank account'),
+        max_length=30,
+        help_text='Czech format, e.g. 670100-2210457032/6210',
+        validators=[RegexValidator(r'^(\d{1,6}-)?\d{2,10}/\d{4}$', 'Use the Czech format, e.g. 670100-2210457032/6210.')],
+    )
     rules_cs = models.TextField(_('rules in Czech'))
     rules_en = models.TextField(_('rules in English'))
     created_at = models.DateTimeField(auto_now_add=True)

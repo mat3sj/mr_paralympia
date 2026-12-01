@@ -1,5 +1,7 @@
+import http.client
 import io
 import json
+import logging
 import urllib.parse
 import urllib.request
 
@@ -14,16 +16,23 @@ from PIL import Image, ImageOps
 
 from accounts.models import User
 
+logger = logging.getLogger(__name__)
+
 TURNSTILE_VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify'
 
 
 def is_turnstile_token_valid(token):
+    """Fails closed: when Cloudflare can't be asked, the sign-up is refused with a form error."""
     payload = urllib.parse.urlencode({
         'secret': settings.TURNSTILE_SECRET_KEY,
         'response': token,
     }).encode()
-    with urllib.request.urlopen(TURNSTILE_VERIFY_URL, payload, timeout=10) as response:
-        return json.load(response)['success']
+    try:
+        with urllib.request.urlopen(TURNSTILE_VERIFY_URL, payload, timeout=10) as response:
+            return json.load(response)['success'] is True
+    except (OSError, http.client.HTTPException, ValueError, KeyError):
+        logger.exception('Turnstile verification failed')
+        return False
 
 
 class SignupForm(AllauthSignupForm):

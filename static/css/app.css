@@ -142,6 +142,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .exercise label span { font-size: 12px; color: var(--muted); }
 .exercise .points { text-align: right; font-weight: 900; }
 .exercise .points small { display: block; font-size: 11px; color: var(--muted); font-weight: 400; }
+.exercise .field-errors { grid-column: 1 / -1; }
+.exercise .field-errors:empty { display: none; }
 .stepper { display: flex; align-items: center; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
 .stepper button { width: 38px; height: 38px; border: 0; background: var(--surface-2); font-size: 18px; font-weight: 700; }
 .stepper input { width: 64px; height: 38px; border: 0; border-inline: 1px solid var(--border); text-align: center; font: inherit; font-weight: 700; background: var(--surface); color: var(--fg); -moz-appearance: textfield; }

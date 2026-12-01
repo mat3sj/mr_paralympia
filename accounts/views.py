@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.contrib import messages
+from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
 from django.utils.http import url_has_allowed_host_and_scheme
@@ -11,19 +12,21 @@ from accounts.forms import ProfileForm
 
 @login_required
 def profile(request):
-    form = ProfileForm(request.POST or None, request.FILES or None, instance=request.user)
+    # A copy, so a form that fails validation leaves request.user (avatar, layout) as it is saved.
+    user = get_user_model().objects.get(pk=request.user.pk)
+    form = ProfileForm(request.POST or None, request.FILES or None, instance=user)
     if request.method == 'POST' and form.is_valid():
-        form.save()
+        user = form.save()
         messages.success(request, _('Profile saved.'))
-        response = redirect('home' if request.user.is_approved else 'waiting_for_approval')
-        response.set_cookie(settings.LANGUAGE_COOKIE_NAME, request.user.language, max_age=365 * 24 * 3600)
+        response = redirect('home' if user.has_app_access else 'waiting_for_approval')
+        response.set_cookie(settings.LANGUAGE_COOKIE_NAME, user.language, max_age=365 * 24 * 3600)
         return response
     return render(request, 'accounts/profile.html', {'form': form})
 
 
 @login_required
 def waiting_for_approval(request):
-    if request.user.is_approved:
+    if request.user.is_approved or request.user.is_staff:
         return redirect('home')
     return render(request, 'accounts/waiting_for_approval.html')
 

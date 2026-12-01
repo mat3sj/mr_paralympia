@@ -149,8 +149,9 @@ def join(request):
     participant = challenge.participant_for(request.user)
     can_join = participant is None and timezone.localdate() <= challenge.last_join_date
     if request.method == 'POST' and can_join:
-        Participant.objects.create(challenge=challenge, user=request.user)
-        messages.success(request, _('You joined. Pay the entry fee; you can log exercise once an admin confirms it.'))
+        _participant, is_created = Participant.objects.get_or_create(challenge=challenge, user=request.user)
+        if is_created:
+            messages.success(request, _('You joined. Pay the entry fee; you can log exercise once an admin confirms it.'))
         return redirect('join')
     return render(request, 'challenges/join.html', {
         'challenge': challenge,

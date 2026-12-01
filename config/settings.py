@@ -1,6 +1,7 @@
 from pathlib import Path
 import os
 
+from django.core.exceptions import ImproperlyConfigured
 from django.utils.translation import gettext_lazy as _
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -148,9 +149,11 @@ SOCIALACCOUNT_PROVIDERS = {
     },
 }
 
-# Cloudflare Turnstile on sign-up. The check is skipped while the secret is empty (local development).
+# Cloudflare Turnstile on sign-up. The check is skipped while both keys are empty (local development).
 TURNSTILE_SITE_KEY = env('TURNSTILE_SITE_KEY')
 TURNSTILE_SECRET_KEY = env('TURNSTILE_SECRET_KEY')
+if bool(TURNSTILE_SITE_KEY) != bool(TURNSTILE_SECRET_KEY):
+    raise ImproperlyConfigured('Set both TURNSTILE_SITE_KEY and TURNSTILE_SECRET_KEY, or neither.')
 
 EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
