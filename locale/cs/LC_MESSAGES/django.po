@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 11:34+0100\n"
+"POT-Creation-Date: 2026-12-09 13:38+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -77,95 +77,103 @@ msgstr "Profil uložen."
 msgid "Account %(email)s deleted."
 msgstr "Účet %(email)s je smazaný."
 
-#: challenges/models.py:11
+#: challenges/models.py:12
 msgid "name"
 msgstr "název"
 
-#: challenges/models.py:12
+#: challenges/models.py:13
 msgid "start date"
 msgstr "začátek"
 
-#: challenges/models.py:14
+#: challenges/models.py:15
 msgid "minimum on the first day"
 msgstr "minimum první den"
 
-#: challenges/models.py:18
+#: challenges/models.py:19
 msgid "daily increase of the minimum"
 msgstr "denní přírůstek minima"
 
-#: challenges/models.py:19
+#: challenges/models.py:20
 msgid "adaptation days without strikes"
 msgstr "dny adaptace bez striků"
 
-#: challenges/models.py:20
+#: challenges/models.py:21
 msgid "days a record stays editable"
 msgstr "kolik dní jde záznam upravit"
 
-#: challenges/models.py:22
+#: challenges/models.py:23
 msgid "strikes that eliminate a participant"
 msgstr "počet striků do vyřazení"
 
-#: challenges/models.py:26
+#: challenges/models.py:27
 msgid "strikes healed when a new month starts"
 msgstr "striky vyléčené na začátku nového měsíce"
 
-#: challenges/models.py:27
+#: challenges/models.py:28
 msgid "entry fee (CZK)"
 msgstr "startovné (Kč)"
 
-#: challenges/models.py:29
+#: challenges/models.py:30
 msgid "bank account"
 msgstr "číslo účtu"
 
-#: challenges/models.py:34
+#: challenges/models.py:35
 msgid "rules in Czech"
 msgstr "pravidla česky"
 
-#: challenges/models.py:35
+#: challenges/models.py:36
 msgid "rules in English"
 msgstr "pravidla anglicky"
 
-#: challenges/models.py:97
+#: challenges/models.py:98
 msgid "repetitions"
 msgstr "opakování"
 
-#: challenges/models.py:98
+#: challenges/models.py:99
 msgid "kilometres"
 msgstr "kilometry"
 
-#: challenges/models.py:102
+#: challenges/models.py:100
+msgid "seconds"
+msgstr "sekundy"
+
+#: challenges/models.py:106
 msgid "name in Czech"
 msgstr "název česky"
 
-#: challenges/models.py:103
+#: challenges/models.py:107
 msgid "name in English"
 msgstr "název anglicky"
 
-#: challenges/models.py:104
+#: challenges/models.py:108
+msgid "key"
+msgstr ""
+
+#: challenges/models.py:109
 msgid "points per unit"
 msgstr "body za jednotku"
 
-#: challenges/models.py:105
+#: challenges/models.py:110
 msgid "unit"
 msgstr "jednotka"
 
-#: challenges/models.py:106
+#: challenges/models.py:111
 msgid "order"
 msgstr "pořadí"
 
-#: challenges/models.py:122
+#: challenges/models.py:136
 msgid "paid"
 msgstr "zaplaceno"
 
-#: challenges/models.py:123
+#: challenges/models.py:137
 msgid "paid at"
 msgstr "zaplaceno dne"
 
-#: challenges/models.py:139
+#: challenges/models.py:153
 msgid "date"
 msgstr "datum"
 
-#: challenges/models.py:140
+#: challenges/models.py:154
 msgid "amount"
 msgstr "množství"
 
@@ -248,7 +256,6 @@ msgid "admin"
 msgstr "admin"
 
 #: templates/accounts/_account_status.html:1
-#| msgid "Waiting for approval"
 msgid "waiting for approval"
 msgstr "čeká na schválení"
 
@@ -276,7 +283,6 @@ msgid "Admin only"
 msgstr "Jen pro admina"
 
 #: templates/accounts/manage_users.html:9
-#| msgid "Participants"
 msgid "Participants and approval"
 msgstr "Účastníci a schvalování"
 
@@ -295,7 +301,6 @@ msgid "current challenge: %(name)s"
 msgstr "aktuální výzva: %(name)s"
 
 #: templates/accounts/manage_users.html:22
-#| msgid "New challenge"
 msgid "no challenge"
 msgstr "žádná výzva"
 
@@ -303,14 +308,15 @@ msgstr "žádná výzva"
 msgid ""
 "An account whose email was never confirmed can't sign in; most of them are "
 "spam bots. Deleting an account deletes everything it logged."
-msgstr "Účet s nikdy nepotvrzeným e-mailem se nemůže přihlásit, většinou je to spamový bot. Smazáním účtu zmizí i všechno, co zapsal."
+msgstr ""
+"Účet s nikdy nepotvrzeným e-mailem se nemůže přihlásit, většinou je to "
+"spamový bot. Smazáním účtu zmizí i všechno, co zapsal."
 
 #: templates/accounts/manage_users.html:26
 msgid "User"
 msgstr "Uživatel"
 
 #: templates/accounts/manage_users.html:26
-#| msgid "New challenge"
 msgid "Current challenge"
 msgstr "Aktuální výzva"
 
@@ -340,7 +346,6 @@ msgid "Delete"
 msgstr "Smazat"
 
 #: templates/accounts/manage_users.html:54
-#| msgid "Nobody has joined yet."
 msgid "Nobody here."
 msgstr "Nikdo tu není."
 
@@ -490,6 +495,11 @@ msgstr "b."
 #, python-format
 msgid "%(points)s pts per km"
 msgstr "%(points)s b. za km"
+
+#: templates/challenges/_day_panel.html:65
+#, python-format
+msgid "%(points)s pts per second"
+msgstr "%(points)s b. za sekundu"
 
 #: templates/challenges/_day_panel.html:65
 #, python-format

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 11:34+0100\n"
+"POT-Creation-Date: 2026-12-09 13:38+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -76,95 +76,103 @@ msgstr ""
 msgid "Account %(email)s deleted."
 msgstr ""
 
-#: challenges/models.py:11
+#: challenges/models.py:12
 msgid "name"
 msgstr ""
 
-#: challenges/models.py:12
+#: challenges/models.py:13
 msgid "start date"
 msgstr ""
 
-#: challenges/models.py:14
+#: challenges/models.py:15
 msgid "minimum on the first day"
 msgstr ""
 
-#: challenges/models.py:18
+#: challenges/models.py:19
 msgid "daily increase of the minimum"
 msgstr ""
 
-#: challenges/models.py:19
+#: challenges/models.py:20
 msgid "adaptation days without strikes"
 msgstr ""
 
-#: challenges/models.py:20
+#: challenges/models.py:21
 msgid "days a record stays editable"
 msgstr ""
 
-#: challenges/models.py:22
+#: challenges/models.py:23
 msgid "strikes that eliminate a participant"
 msgstr ""
 
-#: challenges/models.py:26
+#: challenges/models.py:27
 msgid "strikes healed when a new month starts"
 msgstr ""
 
-#: challenges/models.py:27
+#: challenges/models.py:28
 msgid "entry fee (CZK)"
 msgstr ""
 
-#: challenges/models.py:29
+#: challenges/models.py:30
 msgid "bank account"
 msgstr ""
 
-#: challenges/models.py:34
+#: challenges/models.py:35
 msgid "rules in Czech"
 msgstr ""
 
-#: challenges/models.py:35
+#: challenges/models.py:36
 msgid "rules in English"
 msgstr ""
 
-#: challenges/models.py:97
+#: challenges/models.py:98
 msgid "repetitions"
 msgstr ""
 
-#: challenges/models.py:98
+#: challenges/models.py:99
 msgid "kilometres"
 msgstr ""
 
-#: challenges/models.py:102
-msgid "name in Czech"
-msgstr ""
-
-#: challenges/models.py:103
-msgid "name in English"
-msgstr ""
-
-#: challenges/models.py:104
-msgid "points per unit"
-msgstr ""
-
-#: challenges/models.py:105
-msgid "unit"
+#: challenges/models.py:100
+msgid "seconds"
 msgstr ""
 
 #: challenges/models.py:106
+msgid "name in Czech"
+msgstr ""
+
+#: challenges/models.py:107
+msgid "name in English"
+msgstr ""
+
+#: challenges/models.py:108
+msgid "key"
+msgstr ""
+
+#: challenges/models.py:109
+msgid "points per unit"
+msgstr ""
+
+#: challenges/models.py:110
+msgid "unit"
+msgstr ""
+
+#: challenges/models.py:111
 msgid "order"
 msgstr ""
 
-#: challenges/models.py:122
+#: challenges/models.py:136
 msgid "paid"
 msgstr ""
 
-#: challenges/models.py:123
+#: challenges/models.py:137
 msgid "paid at"
 msgstr ""
 
-#: challenges/models.py:139
+#: challenges/models.py:153
 msgid "date"
 msgstr ""
 
-#: challenges/models.py:140
+#: challenges/models.py:154
 msgid "amount"
 msgstr ""
 
@@ -478,6 +486,11 @@ msgstr ""
 #: templates/challenges/_day_panel.html:65
 #, python-format
 msgid "%(points)s pts per km"
+msgstr ""
+
+#: templates/challenges/_day_panel.html:65
+#, python-format
+msgid "%(points)s pts per second"
 msgstr ""
 
 #: templates/challenges/_day_panel.html:65

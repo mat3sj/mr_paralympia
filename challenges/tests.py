@@ -15,12 +15,20 @@ def days_ago(days):
     return timezone.localdate() - datetime.timedelta(days=days)
 
 
-class ExerciseKeyMigrationTests(TestCase):
-    def test_keys_the_2027_exercises(self):
-        keys = Exercise.objects \
+class ExerciseMigrationTests(TestCase):
+    def test_2027_exercises(self):
+        exercises = Exercise.objects \
             .filter(challenge__name='Výzva 2027') \
-            .values_list('key', flat=True)
-        self.assertEqual(list(keys), ['pushups', 'squats', 'situps', 'pullups', 'running'])
+            .values_list('key', 'points_per_unit', 'unit')
+        self.assertEqual(list(exercises), [
+            ('pushups', Decimal(1), 'reps'),
+            ('squats', Decimal(1), 'reps'),
+            ('situps', Decimal(2), 'reps'),
+            ('pullups', Decimal(4), 'reps'),
+            ('dips', Decimal(3), 'reps'),
+            ('plank', Decimal('0.2'), 's'),
+            ('running', Decimal(20), 'km'),
+        ])
 
 
 @override_settings(SYNC_TOKEN=TOKEN)
