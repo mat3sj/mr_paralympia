@@ -1,8 +1,10 @@
 import datetime
+from decimal import Decimal
 
 from django.conf import settings
 from django.core.validators import MinValueValidator, RegexValidator
 from django.db import models
+from django.utils import formats
 from django.utils.translation import get_language
 from django.utils.translation import gettext_lazy as _
 
@@ -96,7 +98,10 @@ class Exercise(models.Model):
     UNIT_CHOICES = [
         ('reps', _('repetitions')),
         ('km', _('kilometres')),
+        ('s', _('seconds')),
     ]
+    # How much the − and + buttons of a day change the amount by.
+    UNIT_2_STEP = {'reps': Decimal(5), 'km': Decimal('0.5'), 's': Decimal(15)}
 
     challenge = models.ForeignKey(Challenge, on_delete=models.CASCADE, related_name='exercises')
     name_cs = models.CharField(_('name in Czech'), max_length=50)
@@ -115,6 +120,22 @@ class Exercise(models.Model):
     @property
     def name(self):
         return self.name_en if get_language() == 'en' else self.name_cs
+
+    @property
+    def points_per_unit_text(self):
+        """4 or 0,2 in the active language: floatformat would show 0.20 as 0,20."""
+        points = self.points_per_unit
+        plain = points.quantize(Decimal(1)) if points == points.to_integral_value() else points.normalize()
+        return formats.number_format(plain)
+
+    @property
+    def step(self):
+        return self.UNIT_2_STEP[self.unit]
+
+    @property
+    def decimal_places(self):
+        """Kilometres to one decimal place, repetitions and seconds whole."""
+        return 1 if self.unit == 'km' else 0
 
 
 class Participant(models.Model):

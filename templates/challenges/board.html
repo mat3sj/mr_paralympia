@@ -71,7 +71,7 @@
                         {% if cell.entries %}
                           <table>
                             {% for entry in cell.entries %}
-                              <tr><td>{{ entry.exercise.name }} {{ entry.amount|floatformat:"-1" }}{% if entry.exercise.unit == 'km' %} km{% else %}×{% endif %}</td><td>{{ entry.points|floatformat:"-1" }}</td></tr>
+                              <tr><td>{{ entry.exercise.name }} {{ entry.amount|floatformat:"-1" }}{% if entry.exercise.unit == 'km' %} km{% elif entry.exercise.unit == 's' %} s{% else %}×{% endif %}</td><td>{{ entry.points|floatformat:"-1" }}</td></tr>
                             {% endfor %}
                             <tr class="total"><td>{% blocktrans with minimum=cell.column.minimum %}Total (minimum {{ minimum }}){% endblocktrans %}</td><td>{{ cell.points|floatformat:"-1" }}</td></tr>
                           </table>

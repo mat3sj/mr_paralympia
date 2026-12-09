@@ -62,12 +62,12 @@
       <div class="exercise">
         <label for="{{ row.field.id_for_label }}">
           <b>{{ row.exercise.name }}</b>
-          <span>{% if row.exercise.unit == 'km' %}{% blocktrans with points=row.exercise.points_per_unit|floatformat:"-2" %}{{ points }} pts per km{% endblocktrans %}{% else %}{% blocktrans with points=row.exercise.points_per_unit|floatformat:"-2" %}{{ points }} pts per rep{% endblocktrans %}{% endif %}</span>
+          <span>{% if row.exercise.unit == 'km' %}{% blocktrans with points=row.exercise.points_per_unit_text %}{{ points }} pts per km{% endblocktrans %}{% elif row.exercise.unit == 's' %}{% blocktrans with points=row.exercise.points_per_unit_text %}{{ points }} pts per second{% endblocktrans %}{% else %}{% blocktrans with points=row.exercise.points_per_unit_text %}{{ points }} pts per rep{% endblocktrans %}{% endif %}</span>
         </label>
         <div class="stepper">
-          <button type="button" data-step="{% if row.exercise.unit == 'km' %}-0.5{% else %}-5{% endif %}" aria-label="{% trans 'Less' %}"{% if not is_editable %} disabled{% endif %}>−</button>
+          <button type="button" data-step="-{{ row.exercise.step|stringformat:'s' }}" aria-label="{% trans 'Less' %}"{% if not is_editable %} disabled{% endif %}>−</button>
           {{ row.field }}
-          <button type="button" data-step="{% if row.exercise.unit == 'km' %}0.5{% else %}5{% endif %}" aria-label="{% trans 'More' %}"{% if not is_editable %} disabled{% endif %}>+</button>
+          <button type="button" data-step="{{ row.exercise.step|stringformat:'s' }}" aria-label="{% trans 'More' %}"{% if not is_editable %} disabled{% endif %}>+</button>
         </div>
         <div id="day-points-{{ row.exercise.id }}" class="points num" data-server-part><span>{{ row.points|floatformat:"-1" }}</span><small>{% trans "points" %}</small></div>
         <div id="day-errors-{{ row.exercise.id }}" class="field-errors" data-server-part>{{ row.field.errors }}</div>

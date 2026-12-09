@@ -15,8 +15,8 @@
     <table class="exercise-table">
       {% for exercise in exercises %}
         <tr>
-          <td>{{ exercise.name }}{% if exercise.unit == 'km' %} (1 km){% endif %}</td>
-          <td>{% blocktrans with points=exercise.points_per_unit|floatformat:"-2" %}{{ points }} pts{% endblocktrans %}</td>
+          <td>{{ exercise.name }}{% if exercise.unit == 'km' %} (1 km){% elif exercise.unit == 's' %} (1 s){% endif %}</td>
+          <td>{% blocktrans with points=exercise.points_per_unit_text %}{{ points }} pts{% endblocktrans %}</td>
         </tr>
       {% endfor %}
     </table>

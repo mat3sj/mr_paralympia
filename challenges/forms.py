@@ -21,11 +21,11 @@ class DayForm(forms.Form):
             self.fields[exercise_field_name(exercise)] = forms.DecimalField(
                 min_value=0,
                 max_value=99999,
-                decimal_places=1 if exercise.unit == 'km' else 0,
+                decimal_places=exercise.decimal_places,
                 required=False,
                 localize=True,
                 disabled=disabled,
-                initial=amount if exercise.unit == 'km' else int(amount),
+                initial=amount if exercise.decimal_places else int(amount),
                 widget=forms.TextInput(attrs={
                     'inputmode': 'decimal',
                     'autocomplete': 'off',
