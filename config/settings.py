@@ -155,6 +155,9 @@ TURNSTILE_SECRET_KEY = env('TURNSTILE_SECRET_KEY')
 if bool(TURNSTILE_SITE_KEY) != bool(TURNSTILE_SECRET_KEY):
     raise ImproperlyConfigured('Set both TURNSTILE_SITE_KEY and TURNSTILE_SECRET_KEY, or neither.')
 
+# Bearer token of the sync API for Čárky (challenges/api.py). The API is off while it is empty.
+SYNC_TOKEN = env('SYNC_TOKEN')
+
 EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True

@@ -1,6 +1,6 @@
 from django.urls import path
 
-from challenges import views
+from challenges import api, views
 
 urlpatterns = [
     path('', views.home, name='home'),
@@ -9,4 +9,5 @@ urlpatterns = [
     path('board/', views.board, name='board'),
     path('join/', views.join, name='join'),
     path('participants/', views.manage_participants, name='manage_participants'),
+    path('api/sync/', api.sync, name='api_sync'),
 ]

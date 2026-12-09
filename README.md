@@ -21,6 +21,22 @@ Kdo zůstane poslední, je Mr. Paralympia.
 - První výzvu (start 1. 1. 2027) zakládá datová migrace `challenges/migrations/0002_challenge_2027.py`.
 - Čeština je výchozí, angličtinu si uživatel přepne ručně. Jazyk prohlížeče se ignoruje.
 
+## API pro Čárky
+
+Čárky (aplikace na sledování návyků) si přes `/api/sync/` (`challenges/api.py`) každou minutu vyměňují
+s Mr. Paralympia záznamy cviků oběma směry. Hráče párují podle e-mailu (na velikosti písmen nezáleží), cviky podle
+klíče (`key`, třeba `pushups`), který se nastavuje u cviků výzvy v Django adminu. Cviky bez klíče se nesynchronizují.
+Každý požadavek nese hlavičku `Authorization: Bearer <SYNC_TOKEN>`; stejná hodnota patří do `.env` Čárek jako
+`PARALYMPIA_SYNC_TOKEN`. Bez `SYNC_TOKEN` je API vypnuté a vrací 404.
+
+- `GET /api/sync/?from=RRRR-MM-DD` vrátí dnešní datum, pravidla aktuální výzvy (`challenge`: start, konec,
+  první den, který jde ještě upravit `open_from`, počet dní na úpravy, minimum a cviky s jednotkou a body za jednotku;
+  bez výzvy `null`), e-maily schválených uživatelů, zaplacené hráče a jejich záznamy od `from` (bez něj
+  od `open_from`) do dneška. Podle pravidel Čárky hráčům počítají body a zamykají dny.
+- `POST /api/sync/` s `{"entries": [{"email", "exercise", "date", "amount"}]}` uloží záznamy stejně jako formulář dne
+  (0 záznam smaže) a ke každému vrátí `saved`, `locked` (den je zamčený, ještě nenastal nebo výzva skončila),
+  nebo `invalid`.
+
 ## Lokální vývoj
 
 Potřebuješ Python 3.13 a `gettext` (kvůli překladům).
