@@ -1,0 +1,86 @@
+import datetime
+
+from allauth.account.models import EmailAddress
+from django.contrib.auth import get_user_model
+from django.test import TestCase
+from django.urls import reverse
+from django.utils import timezone
+
+from challenges.models import Challenge, Entry, Participant
+
+
+class ManageUsersTests(TestCase):
+    def setUp(self):
+        User = get_user_model()
+        # The 2027 challenge from the migrations would be the current one; this one starts later still.
+        self.challenge = Challenge.objects.create(
+            name='Test',
+            start_date=timezone.localdate() + datetime.timedelta(days=3650),
+            entry_fee=50,
+            bank_account='670100-2210457032/6210',
+            rules_cs='-',
+            rules_en='-',
+        )
+        self.admin = User.objects.create_superuser('admin@example.cz')
+        self.anna = self.create_user('anna@example.cz', is_approved=True, first_name='Anna', last_name='Nová')
+        self.boris = self.create_user('boris@example.cz', is_approved=True)
+        self.cyril = self.create_user('cyril@example.cz')
+        self.spam = self.create_user('spam@example.cz', is_verified=False)
+        self.gone = self.create_user('gone@example.cz', is_active=False)
+        Participant.objects.create(challenge=self.challenge, user=self.anna, has_paid=True)
+        Participant.objects.create(challenge=self.challenge, user=self.boris)
+        self.client.force_login(self.admin)
+
+    def create_user(self, email, is_verified=True, **fields):
+        user = get_user_model().objects.create_user(email, **fields)
+        EmailAddress.objects.create(user=user, email=email, verified=is_verified, primary=True)
+        return user
+
+    def get(self, **params):
+        return self.client.get(reverse('manage_users'), params)
+
+    def test_lists_everyone_with_status_and_play(self):
+        response = self.get()
+
+        rows = {user.email: (user.status, user.has_joined, user.has_paid) for user in response.context['users']}
+        self.assertEqual(rows, {
+            'admin@example.cz': ('admin', False, False),
+            'anna@example.cz': ('approved', True, True),
+            'boris@example.cz': ('approved', True, False),
+            'cyril@example.cz': ('waiting', False, False),
+            'spam@example.cz': ('unverified', False, False),
+            'gone@example.cz': ('inactive', False, False),
+        })
+        self.assertEqual([email for email in rows][0], 'gone@example.cz')  # newest first
+        self.assertEqual(dict(response.context['status_counts']), {
+            'approved': 2, 'waiting': 1, 'unverified': 1, 'inactive': 1, 'admin': 1,
+        })
+
+    def test_filters_by_status(self):
+        users = self.get(status='unverified').context['users']
+        self.assertEqual([user.email for user in users], ['spam@example.cz'])
+        self.assertEqual(len(self.get(status='nonsense').context['users']), 6)
+
+    def test_deletes_an_account_with_everything_it_logged(self):
+        participant = Participant.objects.get(user=self.anna)
+        exercise = self.challenge.exercises.create(name_cs='Kliky', name_en='Push-ups', points_per_unit=1)
+        Entry.objects.create(participant=participant, exercise=exercise, date=timezone.localdate(), amount=10)
+
+        response = self.client.post(reverse('manage_users') + '?status=approved', {'user': self.anna.id})
+
+        self.assertRedirects(response, reverse('manage_users') + '?status=approved')
+        self.assertFalse(get_user_model().objects.filter(email='anna@example.cz').exists())
+        self.assertFalse(Entry.objects.exists())
+
+    def test_admins_stay(self):
+        other_admin = get_user_model().objects.create_superuser('other@example.cz')
+        for user in [self.admin, other_admin]:
+            response = self.client.post(reverse('manage_users'), {'user': user.id})
+            self.assertEqual(response.status_code, 404)
+        self.assertEqual(get_user_model().objects.filter(is_staff=True).count(), 2)
+
+    def test_only_for_admins(self):
+        self.client.force_login(self.anna)
+        self.assertEqual(self.get().status_code, 302)
+        self.assertEqual(self.client.post(reverse('manage_users'), {'user': self.spam.id}).status_code, 302)
+        self.assertTrue(get_user_model().objects.filter(pk=self.spam.pk).exists())

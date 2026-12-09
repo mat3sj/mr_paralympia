@@ -253,3 +253,15 @@ table.board { border-collapse: separate; border-spacing: 0; font-size: 13px; wid
 .switch[aria-checked="true"]::after { left: 19px; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Users (admin) */
+.admin-card, .filters { min-width: 0; }  /* a wide table scrolls inside its card instead of widening the page */
+.filters { display: flex; gap: 6px; flex-wrap: wrap; }
+.filters a { padding: 5px 12px; border: 1px solid var(--border); border-radius: 999px; font-size: 13px; font-weight: 700; text-decoration: none; color: var(--fg); }
+.filters a .num { color: var(--muted); font-weight: 400; margin-left: 2px; }
+.filters a.on { background: var(--fg); color: var(--surface); border-color: var(--fg); }
+.filters a.on .num { color: inherit; opacity: .75; }
+.users td { vertical-align: middle; white-space: nowrap; }
+.users .who { display: flex; gap: 10px; align-items: center; }
+.users .who small { display: block; color: var(--muted); font-size: 12px; }
+.users .av { width: 28px; height: 28px; font-size: 12px; }

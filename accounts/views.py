@@ -1,13 +1,20 @@
+from allauth.account.models import EmailAddress
 from django.conf import settings
 from django.contrib import messages
+from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import redirect, render
+from django.db.models import Exists, OuterRef
+from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from accounts.forms import ProfileForm
+from challenges.models import Challenge, Participant
+
+# The filters of the users page, in its order; an account has exactly one of these statuses.
+ACCOUNT_STATUSES = ['approved', 'waiting', 'unverified', 'inactive', 'admin']
 
 
 @login_required
@@ -45,3 +52,54 @@ def switch_language(request):
     response = redirect(next_url)
     response.set_cookie(settings.LANGUAGE_COOKIE_NAME, language, max_age=365 * 24 * 3600)
     return response
+
+
+def account_status(user):
+    """admin, inactive, approved, waiting (for approval, with a confirmed email) or unverified (an email never
+    confirmed: such an account can't sign in, so it is mostly a spam bot)."""
+    if user.is_staff:
+        return 'admin'
+    if not user.is_active:
+        return 'inactive'
+    if user.is_approved:
+        return 'approved'
+    return 'waiting' if user.has_verified_email else 'unverified'
+
+
+@staff_member_required
+def manage_users(request):
+    """Every account, newest first, whether it plays the current challenge, and deleting spam."""
+    User = get_user_model()
+    if request.method == 'POST':
+        # Admins are kept, so nobody deletes themselves or the last way in.
+        user = get_object_or_404(User.objects.filter(is_staff=False), id=request.POST['user'])
+        if user.photo:
+            user.photo.delete(save=False)
+        user.delete()
+        messages.success(request, _('Account %(email)s deleted.') % {'email': user.email})
+        return redirect(request.get_full_path())
+
+    challenge = Challenge.current()
+    participants = Participant.objects.filter(challenge=challenge, user=OuterRef('pk'))
+    users = User.objects \
+        .annotate(
+            has_verified_email=Exists(EmailAddress.objects.filter(user=OuterRef('pk'), verified=True)),
+            has_joined=Exists(participants),
+            has_paid=Exists(participants.filter(has_paid=True)),
+        ) \
+        .order_by('-date_joined')
+    for user in users:
+        user.status = account_status(user)
+    status = request.GET.get('status')
+    if status not in ACCOUNT_STATUSES:
+        status = None
+    return render(request, 'accounts/manage_users.html', {
+        'challenge': challenge,
+        'users': [user for user in users if status in (None, user.status)],
+        'status': status,
+        'status_counts': [
+            (account_status, sum(user.status == account_status for user in users))
+            for account_status in ACCOUNT_STATUSES
+        ],
+        'user_count': len(users),
+    })
