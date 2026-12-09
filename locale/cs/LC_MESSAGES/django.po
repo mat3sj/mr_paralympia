@@ -3,12 +3,11 @@
 # This file is distributed under the same license as the PACKAGE package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 14:59+0100\n"
+"POT-Creation-Date: 2026-12-09 11:34+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -65,13 +64,18 @@ msgstr "fotka"
 msgid "language"
 msgstr "jazyk"
 
-#: accounts/models.py:56
+#: accounts/models.py:56 templates/accounts/_account_status.html:1
 msgid "approved"
 msgstr "schválen"
 
-#: accounts/views.py:20
+#: accounts/views.py:27
 msgid "Profile saved."
 msgstr "Profil uložen."
+
+#: accounts/views.py:79
+#, python-format
+msgid "Account %(email)s deleted."
+msgstr "Účet %(email)s je smazaný."
 
 #: challenges/models.py:11
 msgid "name"
@@ -239,7 +243,108 @@ msgstr "Po registraci potvrdíš e-mail a počkáš, až tě admin schválí."
 msgid "Already have an account? <a href=\"%(login_url)s\">Sign in</a>."
 msgstr "Už máš účet? <a href=\"%(login_url)s\">Přihlas se</a>."
 
-#: templates/accounts/profile.html:3 templates/layouts/app.html:41
+#: templates/accounts/_account_status.html:1
+msgid "admin"
+msgstr "admin"
+
+#: templates/accounts/_account_status.html:1
+#| msgid "Waiting for approval"
+msgid "waiting for approval"
+msgstr "čeká na schválení"
+
+#: templates/accounts/_account_status.html:1
+msgid "email not confirmed"
+msgstr "nepotvrzený e-mail"
+
+#: templates/accounts/_account_status.html:1
+msgid "deactivated"
+msgstr "deaktivovaný"
+
+#: templates/accounts/manage_users.html:3
+#: templates/accounts/manage_users.html:22
+msgid "Users"
+msgstr "Uživatelé"
+
+#: templates/accounts/manage_users.html:4 templates/layouts/app.html:18
+msgid "users"
+msgstr "uživatelé"
+
+#: templates/accounts/manage_users.html:5
+#: templates/challenges/manage_participants.html:5
+#: templates/layouts/app.html:16
+msgid "Admin only"
+msgstr "Jen pro admina"
+
+#: templates/accounts/manage_users.html:9
+#| msgid "Participants"
+msgid "Participants and approval"
+msgstr "Účastníci a schvalování"
+
+#: templates/accounts/manage_users.html:12
+#: templates/accounts/manage_users.html:26 templates/challenges/board.html:37
+msgid "Status"
+msgstr "Stav"
+
+#: templates/accounts/manage_users.html:13
+msgid "All"
+msgstr "Všichni"
+
+#: templates/accounts/manage_users.html:22
+#, python-format
+msgid "current challenge: %(name)s"
+msgstr "aktuální výzva: %(name)s"
+
+#: templates/accounts/manage_users.html:22
+#| msgid "New challenge"
+msgid "no challenge"
+msgstr "žádná výzva"
+
+#: templates/accounts/manage_users.html:23
+msgid ""
+"An account whose email was never confirmed can't sign in; most of them are "
+"spam bots. Deleting an account deletes everything it logged."
+msgstr "Účet s nikdy nepotvrzeným e-mailem se nemůže přihlásit, většinou je to spamový bot. Smazáním účtu zmizí i všechno, co zapsal."
+
+#: templates/accounts/manage_users.html:26
+msgid "User"
+msgstr "Uživatel"
+
+#: templates/accounts/manage_users.html:26
+#| msgid "New challenge"
+msgid "Current challenge"
+msgstr "Aktuální výzva"
+
+#: templates/accounts/manage_users.html:26
+msgid "Registered"
+msgstr "Registrace"
+
+#: templates/accounts/manage_users.html:26
+msgid "Last sign-in"
+msgstr "Poslední přihlášení"
+
+#: templates/accounts/manage_users.html:37
+msgid "plays, paid"
+msgstr "hraje, zaplaceno"
+
+#: templates/accounts/manage_users.html:38
+msgid "joined, not paid"
+msgstr "přihlášen, nezaplaceno"
+
+#: templates/accounts/manage_users.html:48
+#, python-format
+msgid "Delete %(email)s and everything they logged?"
+msgstr "Smazat %(email)s a všechno, co zapsal?"
+
+#: templates/accounts/manage_users.html:48
+msgid "Delete"
+msgstr "Smazat"
+
+#: templates/accounts/manage_users.html:54
+#| msgid "Nobody has joined yet."
+msgid "Nobody here."
+msgstr "Nikdo tu není."
+
+#: templates/accounts/profile.html:3 templates/layouts/app.html:42
 msgid "Profile"
 msgstr "Profil"
 
@@ -308,7 +413,7 @@ msgid "Save profile"
 msgstr "Uložit profil"
 
 #: templates/accounts/waiting_for_approval.html:3
-#: templates/challenges/manage_participants.html:14
+#: templates/challenges/manage_participants.html:15
 msgid "Waiting for approval"
 msgstr "Čekají na schválení"
 
@@ -325,7 +430,7 @@ msgstr "Tvůj účet musí schválit admin. Až se to stane, přijde ti e-mail."
 msgid "Edit profile"
 msgstr "Upravit profil"
 
-#: templates/accounts/waiting_for_approval.html:8 templates/layouts/app.html:24
+#: templates/accounts/waiting_for_approval.html:8 templates/layouts/app.html:25
 msgid "Sign out"
 msgstr "Odhlásit"
 
@@ -454,7 +559,7 @@ msgstr "Ukládá se automaticky. Tento den můžeš upravovat do konce %(date)s.
 msgid "This day is locked. Only an admin can change it."
 msgstr "Tento den je zamčený. Změnit ho může jen admin."
 
-#: templates/challenges/board.html:3 templates/layouts/app.html:39
+#: templates/challenges/board.html:3 templates/layouts/app.html:40
 msgid "Board"
 msgstr "Tabulka"
 
@@ -502,17 +607,13 @@ msgid "today (still running)"
 msgstr "dnes (ještě běží)"
 
 #: templates/challenges/board.html:31
-#: templates/challenges/manage_participants.html:40
+#: templates/challenges/manage_participants.html:41
 msgid "Player"
 msgstr "Hráč"
 
 #: templates/challenges/board.html:36
 msgid "Total"
 msgstr "Celkem"
-
-#: templates/challenges/board.html:37
-msgid "Status"
-msgstr "Stav"
 
 #: templates/challenges/board.html:51
 #, python-format
@@ -589,7 +690,7 @@ msgstr ""
 "na jméno pro profil (na mobilu ťukni)."
 
 #: templates/challenges/day.html:3 templates/challenges/not_started.html:3
-#: templates/layouts/app.html:38
+#: templates/layouts/app.html:39
 msgid "My day"
 msgstr "Můj den"
 
@@ -598,7 +699,7 @@ msgstr "Můj den"
 msgid "my-day"
 msgstr "můj-den"
 
-#: templates/challenges/join.html:3 templates/layouts/app.html:40
+#: templates/challenges/join.html:3 templates/layouts/app.html:41
 msgid "Rules"
 msgstr "Pravidla"
 
@@ -680,7 +781,7 @@ msgid "Scan the QR code in your banking app. Every Czech bank reads it."
 msgstr "Naskenuj QR kód v bankovní aplikaci. Přečte ho každá česká banka."
 
 #: templates/challenges/manage_participants.html:3
-#: templates/challenges/manage_participants.html:36
+#: templates/challenges/manage_participants.html:37
 msgid "Participants"
 msgstr "Účastníci"
 
@@ -688,11 +789,6 @@ msgstr "Účastníci"
 #: templates/layouts/app.html:17
 msgid "participants"
 msgstr "účastníci"
-
-#: templates/challenges/manage_participants.html:5
-#: templates/layouts/app.html:16
-msgid "Admin only"
-msgstr "Jen pro admina"
 
 #: templates/challenges/manage_participants.html:9
 msgid "Edit challenge"
@@ -702,32 +798,36 @@ msgstr "Upravit výzvu"
 msgid "New challenge"
 msgstr "Nová výzva"
 
-#: templates/challenges/manage_participants.html:14
+#: templates/challenges/manage_participants.html:11
+msgid "All users"
+msgstr "Všichni uživatelé"
+
+#: templates/challenges/manage_participants.html:15
 msgid "verified email only"
 msgstr "jen s ověřeným e-mailem"
 
-#: templates/challenges/manage_participants.html:25
+#: templates/challenges/manage_participants.html:26
 msgid "Approve"
 msgstr "Schválit"
 
-#: templates/challenges/manage_participants.html:26
+#: templates/challenges/manage_participants.html:27
 msgid "Delete this registration?"
 msgstr "Smazat tuhle registraci?"
 
-#: templates/challenges/manage_participants.html:26
+#: templates/challenges/manage_participants.html:27
 msgid "Reject"
 msgstr "Zamítnout"
 
-#: templates/challenges/manage_participants.html:30
+#: templates/challenges/manage_participants.html:31
 msgid "Nobody is waiting."
 msgstr "Nikdo nečeká."
 
-#: templates/challenges/manage_participants.html:36
+#: templates/challenges/manage_participants.html:37
 #, python-format
 msgid "paid %(count)s of %(total)s · %(collected)s CZK"
 msgstr "zaplaceno %(count)s z %(total)s · %(collected)s Kč"
 
-#: templates/challenges/manage_participants.html:37
+#: templates/challenges/manage_participants.html:38
 msgid ""
 "Without a confirmed entry fee a player cannot log exercise. Variable symbol "
 "= user number."
@@ -735,20 +835,20 @@ msgstr ""
 "Bez potvrzeného startovného hráč nemůže zapisovat. Variabilní symbol = číslo "
 "uživatele."
 
-#: templates/challenges/manage_participants.html:40
+#: templates/challenges/manage_participants.html:41
 msgid "VS"
 msgstr "VS"
 
-#: templates/challenges/manage_participants.html:40
+#: templates/challenges/manage_participants.html:41
 msgid "Joined"
 msgstr "Přihlášen"
 
-#: templates/challenges/manage_participants.html:40
-#: templates/challenges/manage_participants.html:50
+#: templates/challenges/manage_participants.html:41
+#: templates/challenges/manage_participants.html:51
 msgid "Paid"
 msgstr "Zaplaceno"
 
-#: templates/challenges/manage_participants.html:55
+#: templates/challenges/manage_participants.html:56
 msgid "Nobody has joined yet."
 msgstr "Zatím se nikdo nepřihlásil."
 
@@ -782,4 +882,6 @@ msgstr "Já"
 msgid ""
 "Paralympians are the most persistent athletes there are. You are a loser. Be "
 "like them."
-msgstr "Paralympionici jsou nejvytrvalejší sportovci na světě. Jseš lemra, buď jako oni."
+msgstr ""
+"Paralympionici jsou nejvytrvalejší sportovci na světě. Jseš lemra, buď jako "
+"oni."

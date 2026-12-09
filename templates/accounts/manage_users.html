@@ -1,0 +1,60 @@
+{% extends "layouts/app.html" %}
+{% load i18n %}
+{% block title %}{% trans "Users" %}{% endblock %}
+{% block heading %}⚙ {% trans "users" %}{% endblock %}
+{% block subheading %}{% trans "Admin only" %}{% endblock %}
+{% block main %}
+<div class="stack">
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <a class="btn" href="{% url 'manage_participants' %}">{% trans "Participants and approval" %}</a>
+  </div>
+
+  <nav class="filters" aria-label="{% trans 'Status' %}">
+    <a class="{% if not status %}on{% endif %}" href="?">{% trans "All" %} <span class="num">{{ user_count }}</span></a>
+    {% for account_status, count in status_counts %}
+      {% if count %}
+        <a class="{% if status == account_status %}on{% endif %}" href="?status={{ account_status }}">{% include "accounts/_account_status.html" with status=account_status %} <span class="num">{{ count }}</span></a>
+      {% endif %}
+    {% endfor %}
+  </nav>
+
+  <section class="card admin-card">
+    <h2>{% trans "Users" %}<span class="hint">{% if challenge %}{% blocktrans with name=challenge.name %}current challenge: {{ name }}{% endblocktrans %}{% else %}{% trans "no challenge" %}{% endif %}</span></h2>
+    <p class="hint" style="padding:10px 14px 0">{% trans "An account whose email was never confirmed can't sign in; most of them are spam bots. Deleting an account deletes everything it logged." %}</p>
+    <div style="overflow-x:auto">
+      <table class="participants users">
+        <tr><th>{% trans "User" %}</th><th>{% trans "Status" %}</th><th>{% trans "Current challenge" %}</th><th>{% trans "Registered" %}</th><th>{% trans "Last sign-in" %}</th><th></th></tr>
+        {% for listed_user in users %}
+          <tr>
+            <td>
+              <div class="who">
+                {% include "partials/avatar.html" with user=listed_user %}
+                <div><b>{{ listed_user }}</b>{% if listed_user.get_full_name %}<small>{{ listed_user.email }}</small>{% endif %}</div>
+              </div>
+            </td>
+            <td>{% include "accounts/_account_status.html" with status=listed_user.status pill=True %}</td>
+            <td>
+              {% if listed_user.has_paid %}<span class="pill ok">{% trans "plays, paid" %}</span>
+              {% elif listed_user.has_joined %}<span class="pill warn">{% trans "joined, not paid" %}</span>
+              {% else %}<span class="hint">–</span>{% endif %}
+            </td>
+            <td class="num">{{ listed_user.date_joined|date:"j. n. Y H:i" }}</td>
+            <td class="num">{{ listed_user.last_login|date:"j. n. Y H:i"|default:"–" }}</td>
+            <td>
+              {% if listed_user.status != 'admin' %}
+                <form method="post">
+                  {% csrf_token %}
+                  <input type="hidden" name="user" value="{{ listed_user.id }}">
+                  <button class="btn danger" onclick="return confirm('{% blocktrans with email=listed_user.email|escapejs %}Delete {{ email }} and everything they logged?{% endblocktrans %}')">{% trans "Delete" %}</button>
+                </form>
+              {% endif %}
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="6" class="hint">{% trans "Nobody here." %}</td></tr>
+        {% endfor %}
+      </table>
+    </div>
+  </section>
+</div>
+{% endblock %}
