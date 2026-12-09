@@ -101,6 +101,7 @@ class Exercise(models.Model):
     challenge = models.ForeignKey(Challenge, on_delete=models.CASCADE, related_name='exercises')
     name_cs = models.CharField(_('name in Czech'), max_length=50)
     name_en = models.CharField(_('name in English'), max_length=50)
+    key = models.SlugField(_('key'), max_length=20, blank=True, help_text='Stable name for other apps, e.g. pushups')
     points_per_unit = models.DecimalField(_('points per unit'), max_digits=6, decimal_places=2)
     unit = models.CharField(_('unit'), max_length=4, choices=UNIT_CHOICES, default='reps')
     order = models.PositiveSmallIntegerField(_('order'), default=0)
