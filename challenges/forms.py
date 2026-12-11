@@ -31,6 +31,7 @@ class DayForm(forms.Form):
                     'autocomplete': 'off',
                     # The page adds up the points itself while the autosave runs.
                     'data-points-per-unit': str(exercise.points_per_unit),
+                    'data-whole-points': exercise.whole_points,  # False leaves the attribute out
                 }),
             )
 

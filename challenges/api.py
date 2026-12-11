@@ -68,7 +68,12 @@ def describe_challenge(scoreboard):
         'first_day_minimum': challenge.first_day_minimum,
         'minimum_increment': challenge.minimum_increment,
         'exercises': [
-            {'key': exercise.key, 'unit': exercise.unit, 'points_per_unit': format_amount(exercise.points_per_unit)}
+            {
+                'key': exercise.key,
+                'unit': exercise.unit,
+                'points_per_unit': format_amount(exercise.points_per_unit),
+                'whole_points': exercise.whole_points,
+            }
             for exercise in challenge.exercises.exclude(key='')
         ],
     }

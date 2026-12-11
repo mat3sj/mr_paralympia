@@ -19,16 +19,27 @@ class ExerciseMigrationTests(TestCase):
     def test_2027_exercises(self):
         exercises = Exercise.objects \
             .filter(challenge__name='Výzva 2027') \
-            .values_list('key', 'points_per_unit', 'unit')
+            .values_list('key', 'points_per_unit', 'unit', 'whole_points')
         self.assertEqual(list(exercises), [
-            ('pushups', Decimal(1), 'reps'),
-            ('squats', Decimal(1), 'reps'),
-            ('situps', Decimal(2), 'reps'),
-            ('pullups', Decimal(4), 'reps'),
-            ('dips', Decimal(3), 'reps'),
-            ('plank', Decimal('0.2'), 's'),
-            ('running', Decimal(20), 'km'),
+            ('pushups', Decimal(1), 'reps', False),
+            ('squats', Decimal(1), 'reps', False),
+            ('situps', Decimal(2), 'reps', False),
+            ('pullups', Decimal(4), 'reps', False),
+            ('dips', Decimal(3), 'reps', False),
+            ('plank', Decimal('0.2'), 's', False),
+            ('calfraises', Decimal('0.5'), 'reps', True),
+            ('running', Decimal(20), 'km', False),
         ])
+
+
+class EntryPointsTests(TestCase):
+    def test_whole_points_round_down(self):
+        calf_raises = Exercise.objects.get(challenge__name='Výzva 2027', key='calfraises')
+        plank = Exercise.objects.get(challenge__name='Výzva 2027', key='plank')
+        cases = [(calf_raises, '3', 1), (calf_raises, '4', 2), (calf_raises, '1', 0), (plank, '7', Decimal('1.4'))]
+        for exercise, amount, points in cases:
+            with self.subTest(exercise=exercise.key, amount=amount):
+                self.assertEqual(Entry(exercise=exercise, amount=Decimal(amount)).points, points)
 
 
 @override_settings(SYNC_TOKEN=TOKEN)
@@ -131,8 +142,8 @@ class SyncApiTests(TestCase):
                 'first_day_minimum': 10,
                 'minimum_increment': 5,
                 'exercises': [
-                    {'key': 'pushups', 'unit': 'reps', 'points_per_unit': '1'},
-                    {'key': 'running', 'unit': 'km', 'points_per_unit': '1'},
+                    {'key': 'pushups', 'unit': 'reps', 'points_per_unit': '1', 'whole_points': False},
+                    {'key': 'running', 'unit': 'km', 'points_per_unit': '1', 'whole_points': False},
                 ],
             },
             'approved_emails': ['admin@example.cz', 'anna@example.cz', 'boris@example.cz'],

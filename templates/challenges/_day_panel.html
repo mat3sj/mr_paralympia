@@ -62,7 +62,7 @@
       <div class="exercise">
         <label for="{{ row.field.id_for_label }}">
           <b>{{ row.exercise.name }}</b>
-          <span>{% if row.exercise.unit == 'km' %}{% blocktrans with points=row.exercise.points_per_unit_text %}{{ points }} pts per km{% endblocktrans %}{% elif row.exercise.unit == 's' %}{% blocktrans with points=row.exercise.points_per_unit_text %}{{ points }} pts per second{% endblocktrans %}{% else %}{% blocktrans with points=row.exercise.points_per_unit_text %}{{ points }} pts per rep{% endblocktrans %}{% endif %}</span>
+          <span>{% if row.exercise.unit == 'km' %}{% blocktrans with points=row.exercise.points_per_unit_text %}{{ points }} pts per km{% endblocktrans %}{% elif row.exercise.unit == 's' %}{% blocktrans with points=row.exercise.points_per_unit_text %}{{ points }} pts per second{% endblocktrans %}{% elif row.exercise.whole_points %}{% blocktrans with points=row.exercise.points_per_unit_text %}{{ points }} pts per rep, whole points only{% endblocktrans %}{% else %}{% blocktrans with points=row.exercise.points_per_unit_text %}{{ points }} pts per rep{% endblocktrans %}{% endif %}</span>
         </label>
         <div class="stepper">
           <button type="button" data-step="-{{ row.exercise.step|stringformat:'s' }}" aria-label="{% trans 'Less' %}"{% if not is_editable %} disabled{% endif %}>−</button>

@@ -33,7 +33,8 @@ document.addEventListener('click', (event) => {
     const minimum = parseFloat(card.dataset.minimum);
     let total = 0;
     for (const input of form.querySelectorAll('input[data-points-per-unit]')) {
-      const points = parseNumber(input.value) * parseFloat(input.dataset.pointsPerUnit);
+      const exact = parseNumber(input.value) * parseFloat(input.dataset.pointsPerUnit);
+      const points = 'wholePoints' in input.dataset ? Math.floor(exact + 1e-9) : exact;
       input.closest('.exercise').querySelector('.points span').textContent = formatNumber(points);
       total += points;
     }
