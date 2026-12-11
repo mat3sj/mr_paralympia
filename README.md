@@ -30,7 +30,7 @@ Každý požadavek nese hlavičku `Authorization: Bearer <SYNC_TOKEN>`; stejná 
 `PARALYMPIA_SYNC_TOKEN`. Bez `SYNC_TOKEN` je API vypnuté a vrací 404.
 
 - `GET /api/sync/?from=RRRR-MM-DD` vrátí dnešní datum, pravidla aktuální výzvy (`challenge`: start, konec,
-  první den, který jde ještě upravit `open_from`, počet dní na úpravy, minimum a cviky s jednotkou a body za jednotku;
+  první den, který jde ještě upravit `open_from`, počet dní na úpravy, minimum a cviky s jednotkou, body za jednotku a `whole_points`, tedy jestli se body cviku za den zaokrouhlují dolů na celé;
   bez výzvy `null`), e-maily schválených uživatelů, zaplacené hráče a jejich záznamy od `from` (bez něj
   od `open_from`) do dneška. Podle pravidel Čárky hráčům počítají body a zamykají dny.
 - `POST /api/sync/` s `{"entries": [{"email", "exercise", "date", "amount"}]}` uloží záznamy stejně jako formulář dne

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 13:38+0100\n"
+"POT-Creation-Date: 2026-12-11 20:14+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -77,103 +77,107 @@ msgstr "Profil uložen."
 msgid "Account %(email)s deleted."
 msgstr "Účet %(email)s je smazaný."
 
-#: challenges/models.py:12
+#: challenges/models.py:13
 msgid "name"
 msgstr "název"
 
-#: challenges/models.py:13
+#: challenges/models.py:14
 msgid "start date"
 msgstr "začátek"
 
-#: challenges/models.py:15
+#: challenges/models.py:16
 msgid "minimum on the first day"
 msgstr "minimum první den"
 
-#: challenges/models.py:19
+#: challenges/models.py:20
 msgid "daily increase of the minimum"
 msgstr "denní přírůstek minima"
 
-#: challenges/models.py:20
+#: challenges/models.py:21
 msgid "adaptation days without strikes"
 msgstr "dny adaptace bez striků"
 
-#: challenges/models.py:21
+#: challenges/models.py:22
 msgid "days a record stays editable"
 msgstr "kolik dní jde záznam upravit"
 
-#: challenges/models.py:23
+#: challenges/models.py:24
 msgid "strikes that eliminate a participant"
 msgstr "počet striků do vyřazení"
 
-#: challenges/models.py:27
+#: challenges/models.py:28
 msgid "strikes healed when a new month starts"
 msgstr "striky vyléčené na začátku nového měsíce"
 
-#: challenges/models.py:28
+#: challenges/models.py:29
 msgid "entry fee (CZK)"
 msgstr "startovné (Kč)"
 
-#: challenges/models.py:30
+#: challenges/models.py:31
 msgid "bank account"
 msgstr "číslo účtu"
 
-#: challenges/models.py:35
+#: challenges/models.py:36
 msgid "rules in Czech"
 msgstr "pravidla česky"
 
-#: challenges/models.py:36
+#: challenges/models.py:37
 msgid "rules in English"
 msgstr "pravidla anglicky"
 
-#: challenges/models.py:98
+#: challenges/models.py:99
 msgid "repetitions"
 msgstr "opakování"
 
-#: challenges/models.py:99
+#: challenges/models.py:100
 msgid "kilometres"
 msgstr "kilometry"
 
-#: challenges/models.py:100
+#: challenges/models.py:101
 msgid "seconds"
 msgstr "sekundy"
 
-#: challenges/models.py:106
+#: challenges/models.py:107
 msgid "name in Czech"
 msgstr "název česky"
 
-#: challenges/models.py:107
+#: challenges/models.py:108
 msgid "name in English"
 msgstr "název anglicky"
 
-#: challenges/models.py:108
+#: challenges/models.py:109
 msgid "key"
 msgstr ""
 
-#: challenges/models.py:109
+#: challenges/models.py:110
 msgid "points per unit"
 msgstr "body za jednotku"
 
-#: challenges/models.py:110
+#: challenges/models.py:111
 msgid "unit"
 msgstr "jednotka"
 
-#: challenges/models.py:111
+#: challenges/models.py:113
+msgid "whole points only"
+msgstr "jen celé body"
+
+#: challenges/models.py:117
 msgid "order"
 msgstr "pořadí"
 
-#: challenges/models.py:136
+#: challenges/models.py:149
 msgid "paid"
 msgstr "zaplaceno"
 
-#: challenges/models.py:137
+#: challenges/models.py:150
 msgid "paid at"
 msgstr "zaplaceno dne"
 
-#: challenges/models.py:153
+#: challenges/models.py:166
 msgid "date"
 msgstr "datum"
 
-#: challenges/models.py:154
+#: challenges/models.py:167
 msgid "amount"
 msgstr "množství"
 
@@ -500,6 +504,11 @@ msgstr "%(points)s b. za km"
 #, python-format
 msgid "%(points)s pts per second"
 msgstr "%(points)s b. za sekundu"
+
+#: templates/challenges/_day_panel.html:65
+#, python-format
+msgid "%(points)s pts per rep, whole points only"
+msgstr "%(points)s b. za kus, počítají se celé body"
 
 #: templates/challenges/_day_panel.html:65
 #, python-format

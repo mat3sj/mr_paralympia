@@ -1,5 +1,5 @@
 import datetime
-from decimal import Decimal
+from decimal import ROUND_FLOOR, Decimal
 
 from django.conf import settings
 from django.core.validators import MinValueValidator, RegexValidator
@@ -109,6 +109,11 @@ class Exercise(models.Model):
     key = models.SlugField(_('key'), max_length=20, blank=True, help_text='Stable name for other apps, e.g. pushups')
     points_per_unit = models.DecimalField(_('points per unit'), max_digits=6, decimal_places=2)
     unit = models.CharField(_('unit'), max_length=4, choices=UNIT_CHOICES, default='reps')
+    whole_points = models.BooleanField(
+        _('whole points only'),
+        default=False,
+        help_text='A day\'s points for the exercise are rounded down, e.g. 3 reps at 0.5 make 1 point.',
+    )
     order = models.PositiveSmallIntegerField(_('order'), default=0)
 
     class Meta:
@@ -174,4 +179,5 @@ class Entry(models.Model):
 
     @property
     def points(self):
-        return self.amount * self.exercise.points_per_unit
+        points = self.amount * self.exercise.points_per_unit
+        return points.to_integral_value(rounding=ROUND_FLOOR) if self.exercise.whole_points else points
