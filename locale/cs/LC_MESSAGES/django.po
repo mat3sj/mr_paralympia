@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 20:14+0100\n"
+"POT-Creation-Date: 2026-12-14 20:31+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -125,75 +125,75 @@ msgstr "pravidla česky"
 msgid "rules in English"
 msgstr "pravidla anglicky"
 
-#: challenges/models.py:99
+#: challenges/models.py:104
 msgid "repetitions"
 msgstr "opakování"
 
-#: challenges/models.py:100
+#: challenges/models.py:105
 msgid "kilometres"
 msgstr "kilometry"
 
-#: challenges/models.py:101
+#: challenges/models.py:106
 msgid "seconds"
 msgstr "sekundy"
 
-#: challenges/models.py:107
+#: challenges/models.py:112
 msgid "name in Czech"
 msgstr "název česky"
 
-#: challenges/models.py:108
+#: challenges/models.py:113
 msgid "name in English"
 msgstr "název anglicky"
 
-#: challenges/models.py:109
+#: challenges/models.py:114
 msgid "key"
 msgstr ""
 
-#: challenges/models.py:110
+#: challenges/models.py:115
 msgid "points per unit"
 msgstr "body za jednotku"
 
-#: challenges/models.py:111
+#: challenges/models.py:116
 msgid "unit"
 msgstr "jednotka"
 
-#: challenges/models.py:113
+#: challenges/models.py:118
 msgid "whole points only"
 msgstr "jen celé body"
 
-#: challenges/models.py:117
+#: challenges/models.py:122
 msgid "order"
 msgstr "pořadí"
 
-#: challenges/models.py:149
+#: challenges/models.py:154
 msgid "paid"
 msgstr "zaplaceno"
 
-#: challenges/models.py:150
+#: challenges/models.py:155
 msgid "paid at"
 msgstr "zaplaceno dne"
 
-#: challenges/models.py:166
+#: challenges/models.py:171
 msgid "date"
 msgstr "datum"
 
-#: challenges/models.py:167
+#: challenges/models.py:172
 msgid "amount"
 msgstr "množství"
 
-#: challenges/views.py:156
+#: challenges/views.py:158
 msgid ""
 "You joined. Pay the entry fee; you can log exercise once an admin confirms "
 "it."
 msgstr ""
 "Jsi přihlášený. Zaplať startovné, zapisovat můžeš, jakmile ho admin potvrdí."
 
-#: challenges/views.py:179
+#: challenges/views.py:182
 #, python-format
 msgid "%(user)s approved."
 msgstr "%(user)s schválen."
 
-#: challenges/views.py:183
+#: challenges/views.py:186
 #, python-format
 msgid "Registration %(email)s deleted."
 msgstr "Registrace %(email)s smazána."
@@ -291,7 +291,7 @@ msgid "Participants and approval"
 msgstr "Účastníci a schvalování"
 
 #: templates/accounts/manage_users.html:12
-#: templates/accounts/manage_users.html:26 templates/challenges/board.html:37
+#: templates/accounts/manage_users.html:26 templates/challenges/board.html:40
 msgid "Status"
 msgstr "Stav"
 
@@ -401,11 +401,11 @@ msgstr "Rok narození"
 msgid "Where I am from"
 msgstr "Odkud jsem"
 
-#: templates/accounts/profile.html:31 templates/challenges/board.html:55
+#: templates/accounts/profile.html:31 templates/challenges/board.html:58
 msgid "Job"
 msgstr "Práce"
 
-#: templates/accounts/profile.html:32 templates/challenges/board.html:56
+#: templates/accounts/profile.html:32 templates/challenges/board.html:59
 msgid "Hobbies"
 msgstr "Koníčky"
 
@@ -452,129 +452,154 @@ msgid "Winners:"
 msgstr "Vítězové:"
 
 #: templates/challenges/_day_panel.html:16
+#, python-format
+msgid "Warm-up. The challenge starts on %(date)s."
+msgstr "Rozcvička. Výzva začíná %(date)s."
+
+#: templates/challenges/_day_panel.html:17
+#, python-format
+msgid ""
+"Until then the minimum stays at %(minimum)s points and there are no strikes."
+msgstr "Do té doby zůstává minimum na %(minimum)s bodech a striky se nepočítají."
+
+#: templates/challenges/_day_panel.html:21
 msgid "Days"
 msgstr "Dny"
 
-#: templates/challenges/_day_panel.html:19
+#: templates/challenges/_day_panel.html:24
 msgid "today"
 msgstr "dnes"
 
-#: templates/challenges/_day_panel.html:21
+#: templates/challenges/_day_panel.html:26
 msgid "locked"
 msgstr "zamčeno"
 
-#: templates/challenges/_day_panel.html:27
-#: templates/challenges/_day_panel.html:46
+#: templates/challenges/_day_panel.html:32
+#: templates/challenges/_day_panel.html:54
 #, python-format
 msgid "Done, +%(surplus)s pts"
 msgstr "Splněno, +%(surplus)s b."
 
-#: templates/challenges/_day_panel.html:29
-#: templates/challenges/_day_panel.html:48
+#: templates/challenges/_day_panel.html:34
+#: templates/challenges/_day_panel.html:56
 #, python-format
 msgid "%(missing)s pts to go"
 msgstr "Chybí %(missing)s b."
 
-#: templates/challenges/_day_panel.html:32
-#: templates/challenges/_day_panel.html:50
+#: templates/challenges/_day_panel.html:37
+#: templates/challenges/_day_panel.html:58
+msgid "Missed, warm-up (no strike)"
+msgstr "Nesplněno, rozcvička (bez striku)"
+
+#: templates/challenges/_day_panel.html:40
+#: templates/challenges/_day_panel.html:60
 msgid "Missed, adaptation (no strike)"
 msgstr "Nesplněno, adaptace (bez striku)"
 
-#: templates/challenges/_day_panel.html:35
-#: templates/challenges/_day_panel.html:52
+#: templates/challenges/_day_panel.html:43
+#: templates/challenges/_day_panel.html:62
 #, python-format
 msgid "Strike, %(missing)s pts missing"
 msgstr "Strike, chybí %(missing)s b."
 
-#: templates/challenges/_day_panel.html:42
+#: templates/challenges/_day_panel.html:50
+msgid "Warm-up"
+msgstr "Rozcvička"
+
+#: templates/challenges/_day_panel.html:50
 #, python-format
 msgid "Day %(number)s"
 msgstr "%(number)s. den"
 
-#: templates/challenges/_day_panel.html:43
+#: templates/challenges/_day_panel.html:51
 msgid "pts"
 msgstr "b."
 
-#: templates/challenges/_day_panel.html:65
+#: templates/challenges/_day_panel.html:75
 #, python-format
 msgid "%(points)s pts per km"
 msgstr "%(points)s b. za km"
 
-#: templates/challenges/_day_panel.html:65
+#: templates/challenges/_day_panel.html:75
 #, python-format
 msgid "%(points)s pts per second"
 msgstr "%(points)s b. za sekundu"
 
-#: templates/challenges/_day_panel.html:65
+#: templates/challenges/_day_panel.html:75
 #, python-format
 msgid "%(points)s pts per rep, whole points only"
 msgstr "%(points)s b. za kus, počítají se celé body"
 
-#: templates/challenges/_day_panel.html:65
+#: templates/challenges/_day_panel.html:75
 #, python-format
 msgid "%(points)s pts per rep"
 msgstr "%(points)s b. za kus"
 
-#: templates/challenges/_day_panel.html:68
+#: templates/challenges/_day_panel.html:78
 msgid "Less"
 msgstr "Méně"
 
-#: templates/challenges/_day_panel.html:70
+#: templates/challenges/_day_panel.html:80
 msgid "More"
 msgstr "Více"
 
-#: templates/challenges/_day_panel.html:72
+#: templates/challenges/_day_panel.html:82
 msgid "points"
 msgstr "bodů"
 
-#: templates/challenges/_day_panel.html:76
+#: templates/challenges/_day_panel.html:86
 msgid "Save"
 msgstr "Uložit"
 
-#: templates/challenges/_day_panel.html:78
+#: templates/challenges/_day_panel.html:88
 msgid "Not saved yet, trying again…"
 msgstr "Zatím neuloženo, zkouším to znovu…"
 
-#: templates/challenges/_day_panel.html:82 templates/challenges/board.html:32
+#: templates/challenges/_day_panel.html:92 templates/challenges/board.html:35
 msgid "Strikes"
 msgstr "Striky"
 
-#: templates/challenges/_day_panel.html:86
+#: templates/challenges/_day_panel.html:96
 msgid "You won! Paralympians would be proud."
 msgstr "Výhra je tvoje! Paralympionici by na tebe byli hrdí."
 
-#: templates/challenges/_day_panel.html:88
+#: templates/challenges/_day_panel.html:98
 #, python-format
 msgid "You are out since %(date)s. Next time!"
 msgstr "Jsi venku od %(date)s. Příště!"
 
-#: templates/challenges/_day_panel.html:90
+#: templates/challenges/_day_panel.html:100
 msgid "Third strike. Fill in a missed day before it locks, or you are out."
 msgstr "Třetí strike. Doplň zmeškaný den, než se zamkne, jinak končíš."
 
-#: templates/challenges/_day_panel.html:92
+#: templates/challenges/_day_panel.html:102
 msgid "Strike days:"
 msgstr "Striky ve dnech:"
 
-#: templates/challenges/_day_panel.html:94
+#: templates/challenges/_day_panel.html:104
 msgid "All your strikes have healed."
 msgstr "Všechny tvoje striky se vyléčily."
 
-#: templates/challenges/_day_panel.html:96
+#: templates/challenges/_day_panel.html:106
+#, python-format
+msgid "Warm-up: strikes count from %(date)s."
+msgstr "Rozcvička: striky se počítají od %(date)s."
+
+#: templates/challenges/_day_panel.html:108
 #, python-format
 msgid "Adaptation period: strikes count from %(date)s."
 msgstr "Adaptační období: striky se počítají od %(date)s."
 
-#: templates/challenges/_day_panel.html:98
+#: templates/challenges/_day_panel.html:110
 msgid "No strike so far."
 msgstr "Zatím žádný strike."
 
-#: templates/challenges/_day_panel.html:105
+#: templates/challenges/_day_panel.html:117
 #, python-format
 msgid "Saved automatically. You can edit this day until the end of %(date)s."
 msgstr "Ukládá se automaticky. Tento den můžeš upravovat do konce %(date)s."
 
-#: templates/challenges/_day_panel.html:107
+#: templates/challenges/_day_panel.html:119
 msgid "This day is locked. Only an admin can change it."
 msgstr "Tento den je zamčený. Změnit ho může jen admin."
 
@@ -588,6 +613,11 @@ msgstr "tabulka"
 
 #: templates/challenges/board.html:5
 #, python-format
+msgid "warm-up, minimum %(minimum)s pts"
+msgstr "rozcvička, minimum %(minimum)s b."
+
+#: templates/challenges/board.html:5
+#, python-format
 msgid "day %(number)s, minimum %(minimum)s pts"
 msgstr "%(number)s. den, minimum %(minimum)s b."
 
@@ -596,111 +626,126 @@ msgstr "%(number)s. den, minimum %(minimum)s b."
 msgid "The challenge ended on %(date)s."
 msgstr "Výzva skončila %(date)s."
 
-#: templates/challenges/board.html:16
+#: templates/challenges/board.html:15
 #, python-format
 msgid "The challenge starts on %(date)s."
 msgstr "Výzva začíná %(date)s."
 
-#: templates/challenges/board.html:18
+#: templates/challenges/board.html:16
+#, python-format
+msgid ""
+"Until then it is a warm-up: the minimum stays at %(minimum)s points and "
+"there are no strikes."
+msgstr "Do té doby je rozcvička: minimum zůstává na %(minimum)s bodech a striky se nepočítají."
+
+#: templates/challenges/board.html:21
 msgid "Nobody with a confirmed payment yet."
 msgstr "Zatím nikdo nemá potvrzenou platbu."
 
-#: templates/challenges/board.html:21
+#: templates/challenges/board.html:24
 msgid "done"
 msgstr "splněno"
 
-#: templates/challenges/board.html:22
-msgid "missed in adaptation (no strike)"
-msgstr "nesplněno v adaptaci (bez striku)"
+#: templates/challenges/board.html:25
+msgid "missed in warm-up or adaptation (no strike)"
+msgstr "nesplněno v rozcvičce nebo adaptaci (bez striku)"
 
-#: templates/challenges/board.html:23
+#: templates/challenges/board.html:26
 msgid "strike"
 msgstr "strike"
 
-#: templates/challenges/board.html:24
+#: templates/challenges/board.html:27
 msgid "healed strike"
 msgstr "vyléčený strike"
 
-#: templates/challenges/board.html:25
+#: templates/challenges/board.html:28
 msgid "today (still running)"
 msgstr "dnes (ještě běží)"
 
-#: templates/challenges/board.html:31
+#: templates/challenges/board.html:34
 #: templates/challenges/manage_participants.html:41
 msgid "Player"
 msgstr "Hráč"
 
-#: templates/challenges/board.html:36
+#: templates/challenges/board.html:37 templates/challenges/board.html:73
+msgid "warm-up"
+msgstr "rozcvička"
+
+#: templates/challenges/board.html:39
 msgid "Total"
 msgstr "Celkem"
 
-#: templates/challenges/board.html:51
+#: templates/challenges/board.html:54
 #, python-format
 msgid "born %(year)s"
 msgstr "ročník %(year)s"
 
-#: templates/challenges/board.html:54
+#: templates/challenges/board.html:57
 msgid "From"
 msgstr "Odkud"
 
-#: templates/challenges/board.html:70
+#: templates/challenges/board.html:73
 #, python-format
 msgid "day %(number)s"
 msgstr "%(number)s. den"
 
-#: templates/challenges/board.html:76
+#: templates/challenges/board.html:79
 #, python-format
 msgid "Total (minimum %(minimum)s)"
 msgstr "Celkem (minimum %(minimum)s)"
 
-#: templates/challenges/board.html:79
+#: templates/challenges/board.html:82
 msgid "Nothing logged."
 msgstr "Nic nezapsáno."
 
-#: templates/challenges/board.html:82
+#: templates/challenges/board.html:85
 msgid "Strike, the day is locked."
 msgstr "Strike, den je zamčený."
 
-#: templates/challenges/board.html:82
+#: templates/challenges/board.html:85
 #, python-format
 msgid "Strike, can still be fixed until %(date)s."
 msgstr "Strike, dá se ještě opravit do %(date)s."
 
-#: templates/challenges/board.html:84
+#: templates/challenges/board.html:87
 #, python-format
 msgid "Strike, healed on %(date)s."
 msgstr "Strike, vyléčený %(date)s."
 
-#: templates/challenges/board.html:86
+#: templates/challenges/board.html:89
+msgid "Warm-up before the start, no strike."
+msgstr "Rozcvička před startem, bez striku."
+
+#: templates/challenges/board.html:91
 msgid "Adaptation period, no strike."
 msgstr "Adaptační období, bez striku."
 
-#: templates/challenges/board.html:88
+#: templates/challenges/board.html:93
 msgid "The day is still running."
 msgstr "Den ještě běží."
 
-#: templates/challenges/board.html:97
+#: templates/challenges/board.html:102
 msgid "winner"
 msgstr "vítěz"
 
-#: templates/challenges/board.html:98
+#: templates/challenges/board.html:103
 #, python-format
 msgid "out on day %(number)s"
 msgstr "venku od %(number)s. dne"
 
-#: templates/challenges/board.html:99
+#: templates/challenges/board.html:104
 msgid "being eliminated"
 msgstr "vypadává"
 
-#: templates/challenges/board.html:100
+#: templates/challenges/board.html:105
 msgid "at risk"
 msgstr "ohrožen"
 
-#: templates/challenges/board.html:101
+#: templates/challenges/board.html:106
 msgid "playing"
 msgstr "ve hře"
 
-#: templates/challenges/board.html:109
+#: templates/challenges/board.html:114
 msgid ""
 "Each column is a day with its minimum. Hover over a number for the breakdown "
 "and over a name for the profile (on a phone, tap)."
@@ -708,13 +753,11 @@ msgstr ""
 "Každý sloupec je den a jeho minimum. Najeď na číslo pro rozpad po cvicích a "
 "na jméno pro profil (na mobilu ťukni)."
 
-#: templates/challenges/day.html:3 templates/challenges/not_started.html:3
-#: templates/layouts/app.html:39
+#: templates/challenges/day.html:3 templates/layouts/app.html:39
 msgid "My day"
 msgstr "Můj den"
 
-#: templates/challenges/day.html:4 templates/challenges/not_started.html:4
-#: templates/layouts/app.html:10
+#: templates/challenges/day.html:4 templates/layouts/app.html:10
 msgid "my-day"
 msgstr "můj-den"
 
@@ -735,67 +778,74 @@ msgstr "Zatím není založená žádná výzva."
 msgid "Starts %(start)s · joining until %(last)s"
 msgstr "Začíná %(start)s · přihlášky do %(last)s"
 
-#: templates/challenges/join.html:19
+#: templates/challenges/join.html:15
+#, python-format
+msgid ""
+"Until the start it is a warm-up: you can already log exercise, the minimum "
+"stays at %(minimum)s points and there are no strikes."
+msgstr "Do startu je rozcvička: zapisovat můžeš už teď, minimum zůstává na %(minimum)s bodech a striky se nepočítají."
+
+#: templates/challenges/join.html:22
 #, python-format
 msgid "%(points)s pts"
 msgstr "%(points)s b."
 
-#: templates/challenges/join.html:27
+#: templates/challenges/join.html:30
 msgid "You are in"
 msgstr "Jsi ve hře"
 
-#: templates/challenges/join.html:28
+#: templates/challenges/join.html:31
 msgid "Payment confirmed. Good luck!"
 msgstr "Platba potvrzena. Hodně štěstí!"
 
-#: templates/challenges/join.html:29
+#: templates/challenges/join.html:32
 msgid "Go to my day"
 msgstr "Na můj den"
 
-#: templates/challenges/join.html:31
+#: templates/challenges/join.html:34
 msgid "Joining closed"
 msgstr "Přihlášky uzavřeny"
 
-#: templates/challenges/join.html:32
+#: templates/challenges/join.html:35
 #, python-format
 msgid "Joining was possible until %(date)s. See you at the next challenge."
 msgstr "Přidat se šlo do %(date)s. Uvidíme se u další výzvy."
 
-#: templates/challenges/join.html:34
+#: templates/challenges/join.html:37
 msgid "Entry fee"
 msgstr "Startovné"
 
-#: templates/challenges/join.html:37
+#: templates/challenges/join.html:40
 msgid "Amount"
 msgstr "Částka"
 
-#: templates/challenges/join.html:38
+#: templates/challenges/join.html:41
 msgid "Account"
 msgstr "Účet"
 
-#: templates/challenges/join.html:39
+#: templates/challenges/join.html:42
 msgid "Variable symbol"
 msgstr "Variabilní symbol"
 
-#: templates/challenges/join.html:40
+#: templates/challenges/join.html:43
 msgid "Message"
 msgstr "Zpráva"
 
-#: templates/challenges/join.html:43
+#: templates/challenges/join.html:46
 msgid "Waiting for payment confirmation"
 msgstr "Čeká na potvrzení platby"
 
-#: templates/challenges/join.html:44
+#: templates/challenges/join.html:47
 msgid ""
 "An admin checks payments by hand. You can log exercise once it is confirmed."
 msgstr ""
 "Platby kontroluje admin ručně. Zapisovat můžeš, jakmile platbu potvrdí."
 
-#: templates/challenges/join.html:48
+#: templates/challenges/join.html:51
 msgid "Join the challenge"
 msgstr "Přidat se do výzvy"
 
-#: templates/challenges/join.html:50
+#: templates/challenges/join.html:53
 msgid "Scan the QR code in your banking app. Every Czech bank reads it."
 msgstr "Naskenuj QR kód v bankovní aplikaci. Přečte ho každá česká banka."
 
@@ -871,20 +921,6 @@ msgstr "Zaplaceno"
 msgid "Nobody has joined yet."
 msgstr "Zatím se nikdo nepřihlásil."
 
-#: templates/challenges/not_started.html:8
-#, python-format
-msgid "You are in. The challenge starts on %(date)s."
-msgstr "Jsi ve hře. Výzva začíná %(date)s."
-
-#: templates/challenges/not_started.html:9
-#, python-format
-msgid ""
-"The first day the minimum is %(minimum)s points, then %(increment)s more "
-"every day. Rest while you can."
-msgstr ""
-"První den je minimum %(minimum)s bodů, pak každý den o %(increment)s víc. "
-"Odpočívej, dokud můžeš."
-
 #: templates/layouts/app.html:7
 msgid "You are a loser. Be like them."
 msgstr "Jseš lemra, buď jako oni."
@@ -904,3 +940,15 @@ msgid ""
 msgstr ""
 "Paralympionici jsou nejvytrvalejší sportovci na světě. Jseš lemra, buď jako "
 "oni."
+
+#, python-format
+#~ msgid "You are in. The challenge starts on %(date)s."
+#~ msgstr "Jsi ve hře. Výzva začíná %(date)s."
+
+#, python-format
+#~ msgid ""
+#~ "The first day the minimum is %(minimum)s points, then %(increment)s more "
+#~ "every day. Rest while you can."
+#~ msgstr ""
+#~ "První den je minimum %(minimum)s bodů, pak každý den o %(increment)s víc. "
+#~ "Odpočívej, dokud můžeš."

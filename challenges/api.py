@@ -50,9 +50,8 @@ def format_amount(amount):
 
 
 def first_open_date(scoreboard):
-    """The first day that still takes changes, or None before the start and once every day is locked."""
-    challenge = scoreboard.challenge
-    first_date = max(challenge.start_date, scoreboard.today - datetime.timedelta(days=challenge.edit_days))
+    """The first day that still takes changes, a warm-up day before the start too, or None once every day is locked."""
+    first_date = scoreboard.today - datetime.timedelta(days=scoreboard.challenge.edit_days)
     return next((date for date in date_range(first_date, scoreboard.today) if scoreboard.is_editable(date)), None)
 
 
@@ -97,7 +96,7 @@ def read_entries(request, scoreboard, today):
             .filter(
                 participant__challenge=challenge,
                 participant__has_paid=True,
-                date__gte=max(from_date, challenge.start_date),
+                date__gte=from_date,
                 date__lte=today,
             ) \
             .exclude(exercise__key='') \
@@ -132,7 +131,7 @@ def write_entry(scoreboard, email_2_participant, key_2_exercise, item):
     amount = parse_amount(item.get('amount'))
     if participant is None or exercise is None or date is None or amount is None:
         return 'invalid'
-    if date < scoreboard.challenge.start_date or not scoreboard.is_editable(date):
+    if not scoreboard.is_editable(date):
         return 'locked'
     if amount:
         Entry.objects.update_or_create(

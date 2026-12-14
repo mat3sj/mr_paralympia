@@ -11,6 +11,9 @@
   <section class="card rules">
     <h2>{{ challenge.name }}</h2>
     <p class="hint">{% blocktrans with start=challenge.start_date|date:"j. n. Y" last=challenge.last_join_date|date:"j. n. Y" %}Starts {{ start }} · joining until {{ last }}{% endblocktrans %}</p>
+    {% if is_warmup %}
+      <p class="hint">{% blocktrans with minimum=challenge.first_day_minimum %}Until the start it is a warm-up: you can already log exercise, the minimum stays at {{ minimum }} points and there are no strikes.{% endblocktrans %}</p>
+    {% endif %}
     <div class="rules-text">{{ challenge.rules }}</div>
     <table class="exercise-table">
       {% for exercise in exercises %}

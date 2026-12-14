@@ -73,7 +73,7 @@ class Standing:
         return 'playing'
 
     def day_state(self, date):
-        """How a day looks on the board: ok, strike, healed, adaptation, today or none."""
+        """How a day looks on the board: ok, strike, healed, warmup, adaptation, today or none."""
         if self.is_out and date > self.third_strike_on:
             return 'none'
         if date == self.today:
@@ -86,7 +86,7 @@ class Standing:
             return 'strike'
         joined_on = timezone.localdate(self.participant.created_at)
         if date < self.first_strike_date and (date in self.date_2_entries or date >= joined_on):
-            return 'adaptation'
+            return 'warmup' if self.challenge.is_warmup(date) else 'adaptation'
         return 'none'
 
 
@@ -179,6 +179,13 @@ class Scoreboard:
     @property
     def winners(self):
         return [standing for standing in self.standings if standing.is_winner]
+
+    @property
+    def first_date(self):
+        """The first day that is shown: the start, or a warm-up day before it that has entries or can still get them."""
+        first_open_date = self.today - datetime.timedelta(days=self.challenge.edit_days)
+        entry_dates = (date for standing in self.standings for date in standing.date_2_entries)
+        return min(self.challenge.start_date, first_open_date, *entry_dates)
 
     @property
     def last_date(self):
