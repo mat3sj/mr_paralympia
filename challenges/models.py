@@ -54,7 +54,12 @@ class Challenge(models.Model):
         return self.start_date + datetime.timedelta(days=day_number - 1)
 
     def minimum_points(self, date):
-        return self.first_day_minimum + self.minimum_increment * (self.day_number(date) - 1)
+        """Grows every day from the start; in the warm-up before it, it stays at the first day's minimum."""
+        return self.first_day_minimum + self.minimum_increment * max(self.day_number(date) - 1, 0)
+
+    def is_warmup(self, date):
+        """Days before the start can be logged too, without strikes."""
+        return date < self.start_date
 
     @property
     def first_strike_date(self):

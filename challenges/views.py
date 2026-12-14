@@ -24,14 +24,17 @@ def home(request):
     return redirect('join')
 
 
-def requested_date(date_text, challenge, scoreboard):
+def requested_date(date_text, scoreboard):
+    """The day asked for, within the days shown. A day before them stays locked, so a save that comes after midnight
+    can't land on the next day, which may still be open."""
     if not date_text:
         return scoreboard.last_date
     try:
         date = datetime.date.fromisoformat(date_text)
     except ValueError:
         raise Http404
-    return min(max(date, challenge.start_date), scoreboard.last_date)
+    last_locked_date = scoreboard.today - datetime.timedelta(days=scoreboard.challenge.edit_days + 1)
+    return min(max(date, min(scoreboard.first_date, last_locked_date)), scoreboard.last_date)
 
 
 def day_context(scoreboard, form):
@@ -41,13 +44,14 @@ def day_context(scoreboard, form):
     points = standing.points_on(date)
     minimum = challenge.minimum_points(date)
     exercise_id_2_points = {entry.exercise_id: entry.points for entry in standing.date_2_entries.get(date, [])}
-    first_chip_date = max(challenge.start_date, scoreboard.today - datetime.timedelta(days=challenge.edit_days + 1))
+    first_chip_date = max(scoreboard.first_date, scoreboard.today - datetime.timedelta(days=challenge.edit_days + 1))
     return {
         'challenge': challenge,
         'scoreboard': scoreboard,
         'standing': standing,
         'date': date,
         'day_number': challenge.day_number(date),
+        'is_warmup': challenge.is_warmup(date),
         'today': scoreboard.today,
         'is_editable': scoreboard.is_editable(date),
         'last_edit_date': challenge.last_edit_date(date),
@@ -83,11 +87,8 @@ def day(request, date_text=''):
     if participant is None:
         return redirect('join')
     today = timezone.localdate()
-    if today < challenge.start_date:
-        return render(request, 'challenges/not_started.html', {'challenge': challenge})
-
     scoreboard = build_scoreboard(challenge, today)
-    date = requested_date(date_text, challenge, scoreboard)
+    date = requested_date(date_text, scoreboard)
     is_editable = scoreboard.is_editable(date)
     # The autosave on "my day" asks for the panel back instead of a redirect.
     is_autosave = request.headers.get('X-Autosave') == '1'
@@ -113,11 +114,12 @@ def board(request):
         {
             'date': date,
             'day_number': challenge.day_number(date),
+            'is_warmup': challenge.is_warmup(date),
             'minimum': challenge.minimum_points(date),
             'is_locked': challenge.is_locked(date, scoreboard.today),
             'last_edit_date': challenge.last_edit_date(date),
         }
-        for date in date_range(challenge.start_date, scoreboard.last_date)
+        for date in date_range(scoreboard.first_date, scoreboard.last_date)
     ]
     rows = [
         {
@@ -160,6 +162,7 @@ def join(request):
         'participant': participant,
         'can_join': can_join,
         'is_closed': participant is None and not can_join,
+        'is_warmup': challenge.is_warmup(timezone.localdate()),
         'exercises': challenge.exercises.all(),
         'qr_svg': payment_qr_svg(challenge, request.user),
         'payment_message': payment_message(challenge, request.user),

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 20:14+0100\n"
+"POT-Creation-Date: 2026-12-14 20:31+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -124,74 +124,74 @@ msgstr ""
 msgid "rules in English"
 msgstr ""
 
-#: challenges/models.py:99
+#: challenges/models.py:104
 msgid "repetitions"
 msgstr ""
 
-#: challenges/models.py:100
+#: challenges/models.py:105
 msgid "kilometres"
 msgstr ""
 
-#: challenges/models.py:101
+#: challenges/models.py:106
 msgid "seconds"
 msgstr ""
 
-#: challenges/models.py:107
+#: challenges/models.py:112
 msgid "name in Czech"
 msgstr ""
 
-#: challenges/models.py:108
+#: challenges/models.py:113
 msgid "name in English"
 msgstr ""
 
-#: challenges/models.py:109
+#: challenges/models.py:114
 msgid "key"
 msgstr ""
 
-#: challenges/models.py:110
+#: challenges/models.py:115
 msgid "points per unit"
 msgstr ""
 
-#: challenges/models.py:111
+#: challenges/models.py:116
 msgid "unit"
 msgstr ""
 
-#: challenges/models.py:113
+#: challenges/models.py:118
 msgid "whole points only"
 msgstr ""
 
-#: challenges/models.py:117
+#: challenges/models.py:122
 msgid "order"
 msgstr ""
 
-#: challenges/models.py:149
+#: challenges/models.py:154
 msgid "paid"
 msgstr ""
 
-#: challenges/models.py:150
+#: challenges/models.py:155
 msgid "paid at"
 msgstr ""
 
-#: challenges/models.py:166
+#: challenges/models.py:171
 msgid "date"
 msgstr ""
 
-#: challenges/models.py:167
+#: challenges/models.py:172
 msgid "amount"
 msgstr ""
 
-#: challenges/views.py:156
+#: challenges/views.py:158
 msgid ""
 "You joined. Pay the entry fee; you can log exercise once an admin confirms "
 "it."
 msgstr ""
 
-#: challenges/views.py:179
+#: challenges/views.py:182
 #, python-format
 msgid "%(user)s approved."
 msgstr ""
 
-#: challenges/views.py:183
+#: challenges/views.py:186
 #, python-format
 msgid "Registration %(email)s deleted."
 msgstr ""
@@ -287,7 +287,7 @@ msgid "Participants and approval"
 msgstr ""
 
 #: templates/accounts/manage_users.html:12
-#: templates/accounts/manage_users.html:26 templates/challenges/board.html:37
+#: templates/accounts/manage_users.html:26 templates/challenges/board.html:40
 msgid "Status"
 msgstr ""
 
@@ -393,11 +393,11 @@ msgstr ""
 msgid "Where I am from"
 msgstr ""
 
-#: templates/accounts/profile.html:31 templates/challenges/board.html:55
+#: templates/accounts/profile.html:31 templates/challenges/board.html:58
 msgid "Job"
 msgstr ""
 
-#: templates/accounts/profile.html:32 templates/challenges/board.html:56
+#: templates/accounts/profile.html:32 templates/challenges/board.html:59
 msgid "Hobbies"
 msgstr ""
 
@@ -444,129 +444,154 @@ msgid "Winners:"
 msgstr ""
 
 #: templates/challenges/_day_panel.html:16
-msgid "Days"
+#, python-format
+msgid "Warm-up. The challenge starts on %(date)s."
 msgstr ""
 
-#: templates/challenges/_day_panel.html:19
-msgid "today"
+#: templates/challenges/_day_panel.html:17
+#, python-format
+msgid ""
+"Until then the minimum stays at %(minimum)s points and there are no strikes."
 msgstr ""
 
 #: templates/challenges/_day_panel.html:21
+msgid "Days"
+msgstr ""
+
+#: templates/challenges/_day_panel.html:24
+msgid "today"
+msgstr ""
+
+#: templates/challenges/_day_panel.html:26
 msgid "locked"
 msgstr ""
 
-#: templates/challenges/_day_panel.html:27
-#: templates/challenges/_day_panel.html:46
+#: templates/challenges/_day_panel.html:32
+#: templates/challenges/_day_panel.html:54
 #, python-format
 msgid "Done, +%(surplus)s pts"
 msgstr ""
 
-#: templates/challenges/_day_panel.html:29
-#: templates/challenges/_day_panel.html:48
+#: templates/challenges/_day_panel.html:34
+#: templates/challenges/_day_panel.html:56
 #, python-format
 msgid "%(missing)s pts to go"
 msgstr ""
 
-#: templates/challenges/_day_panel.html:32
-#: templates/challenges/_day_panel.html:50
+#: templates/challenges/_day_panel.html:37
+#: templates/challenges/_day_panel.html:58
+msgid "Missed, warm-up (no strike)"
+msgstr ""
+
+#: templates/challenges/_day_panel.html:40
+#: templates/challenges/_day_panel.html:60
 msgid "Missed, adaptation (no strike)"
 msgstr ""
 
-#: templates/challenges/_day_panel.html:35
-#: templates/challenges/_day_panel.html:52
+#: templates/challenges/_day_panel.html:43
+#: templates/challenges/_day_panel.html:62
 #, python-format
 msgid "Strike, %(missing)s pts missing"
 msgstr ""
 
-#: templates/challenges/_day_panel.html:42
+#: templates/challenges/_day_panel.html:50
+msgid "Warm-up"
+msgstr ""
+
+#: templates/challenges/_day_panel.html:50
 #, python-format
 msgid "Day %(number)s"
 msgstr ""
 
-#: templates/challenges/_day_panel.html:43
+#: templates/challenges/_day_panel.html:51
 msgid "pts"
 msgstr ""
 
-#: templates/challenges/_day_panel.html:65
+#: templates/challenges/_day_panel.html:75
 #, python-format
 msgid "%(points)s pts per km"
 msgstr ""
 
-#: templates/challenges/_day_panel.html:65
+#: templates/challenges/_day_panel.html:75
 #, python-format
 msgid "%(points)s pts per second"
 msgstr ""
 
-#: templates/challenges/_day_panel.html:65
+#: templates/challenges/_day_panel.html:75
 #, python-format
 msgid "%(points)s pts per rep, whole points only"
 msgstr ""
 
-#: templates/challenges/_day_panel.html:65
+#: templates/challenges/_day_panel.html:75
 #, python-format
 msgid "%(points)s pts per rep"
 msgstr ""
 
-#: templates/challenges/_day_panel.html:68
+#: templates/challenges/_day_panel.html:78
 msgid "Less"
 msgstr ""
 
-#: templates/challenges/_day_panel.html:70
+#: templates/challenges/_day_panel.html:80
 msgid "More"
 msgstr ""
 
-#: templates/challenges/_day_panel.html:72
+#: templates/challenges/_day_panel.html:82
 msgid "points"
 msgstr ""
 
-#: templates/challenges/_day_panel.html:76
+#: templates/challenges/_day_panel.html:86
 msgid "Save"
 msgstr ""
 
-#: templates/challenges/_day_panel.html:78
+#: templates/challenges/_day_panel.html:88
 msgid "Not saved yet, trying again…"
 msgstr ""
 
-#: templates/challenges/_day_panel.html:82 templates/challenges/board.html:32
+#: templates/challenges/_day_panel.html:92 templates/challenges/board.html:35
 msgid "Strikes"
 msgstr ""
 
-#: templates/challenges/_day_panel.html:86
+#: templates/challenges/_day_panel.html:96
 msgid "You won! Paralympians would be proud."
 msgstr ""
 
-#: templates/challenges/_day_panel.html:88
+#: templates/challenges/_day_panel.html:98
 #, python-format
 msgid "You are out since %(date)s. Next time!"
 msgstr ""
 
-#: templates/challenges/_day_panel.html:90
+#: templates/challenges/_day_panel.html:100
 msgid "Third strike. Fill in a missed day before it locks, or you are out."
 msgstr ""
 
-#: templates/challenges/_day_panel.html:92
+#: templates/challenges/_day_panel.html:102
 msgid "Strike days:"
 msgstr ""
 
-#: templates/challenges/_day_panel.html:94
+#: templates/challenges/_day_panel.html:104
 msgid "All your strikes have healed."
 msgstr ""
 
-#: templates/challenges/_day_panel.html:96
+#: templates/challenges/_day_panel.html:106
+#, python-format
+msgid "Warm-up: strikes count from %(date)s."
+msgstr ""
+
+#: templates/challenges/_day_panel.html:108
 #, python-format
 msgid "Adaptation period: strikes count from %(date)s."
 msgstr ""
 
-#: templates/challenges/_day_panel.html:98
+#: templates/challenges/_day_panel.html:110
 msgid "No strike so far."
 msgstr ""
 
-#: templates/challenges/_day_panel.html:105
+#: templates/challenges/_day_panel.html:117
 #, python-format
 msgid "Saved automatically. You can edit this day until the end of %(date)s."
 msgstr ""
 
-#: templates/challenges/_day_panel.html:107
+#: templates/challenges/_day_panel.html:119
 msgid "This day is locked. Only an admin can change it."
 msgstr ""
 
@@ -580,6 +605,11 @@ msgstr ""
 
 #: templates/challenges/board.html:5
 #, python-format
+msgid "warm-up, minimum %(minimum)s pts"
+msgstr ""
+
+#: templates/challenges/board.html:5
+#, python-format
 msgid "day %(number)s, minimum %(minimum)s pts"
 msgstr ""
 
@@ -588,123 +618,136 @@ msgstr ""
 msgid "The challenge ended on %(date)s."
 msgstr ""
 
-#: templates/challenges/board.html:16
+#: templates/challenges/board.html:15
 #, python-format
 msgid "The challenge starts on %(date)s."
 msgstr ""
 
-#: templates/challenges/board.html:18
-msgid "Nobody with a confirmed payment yet."
+#: templates/challenges/board.html:16
+#, python-format
+msgid ""
+"Until then it is a warm-up: the minimum stays at %(minimum)s points and "
+"there are no strikes."
 msgstr ""
 
 #: templates/challenges/board.html:21
-msgid "done"
-msgstr ""
-
-#: templates/challenges/board.html:22
-msgid "missed in adaptation (no strike)"
-msgstr ""
-
-#: templates/challenges/board.html:23
-msgid "strike"
+msgid "Nobody with a confirmed payment yet."
 msgstr ""
 
 #: templates/challenges/board.html:24
-msgid "healed strike"
+msgid "done"
 msgstr ""
 
 #: templates/challenges/board.html:25
+msgid "missed in warm-up or adaptation (no strike)"
+msgstr ""
+
+#: templates/challenges/board.html:26
+msgid "strike"
+msgstr ""
+
+#: templates/challenges/board.html:27
+msgid "healed strike"
+msgstr ""
+
+#: templates/challenges/board.html:28
 msgid "today (still running)"
 msgstr ""
 
-#: templates/challenges/board.html:31
+#: templates/challenges/board.html:34
 #: templates/challenges/manage_participants.html:41
 msgid "Player"
 msgstr ""
 
-#: templates/challenges/board.html:36
+#: templates/challenges/board.html:37 templates/challenges/board.html:73
+msgid "warm-up"
+msgstr ""
+
+#: templates/challenges/board.html:39
 msgid "Total"
 msgstr ""
 
-#: templates/challenges/board.html:51
+#: templates/challenges/board.html:54
 #, python-format
 msgid "born %(year)s"
 msgstr ""
 
-#: templates/challenges/board.html:54
+#: templates/challenges/board.html:57
 msgid "From"
 msgstr ""
 
-#: templates/challenges/board.html:70
+#: templates/challenges/board.html:73
 #, python-format
 msgid "day %(number)s"
 msgstr ""
 
-#: templates/challenges/board.html:76
+#: templates/challenges/board.html:79
 #, python-format
 msgid "Total (minimum %(minimum)s)"
 msgstr ""
 
-#: templates/challenges/board.html:79
+#: templates/challenges/board.html:82
 msgid "Nothing logged."
 msgstr ""
 
-#: templates/challenges/board.html:82
+#: templates/challenges/board.html:85
 msgid "Strike, the day is locked."
 msgstr ""
 
-#: templates/challenges/board.html:82
+#: templates/challenges/board.html:85
 #, python-format
 msgid "Strike, can still be fixed until %(date)s."
 msgstr ""
 
-#: templates/challenges/board.html:84
+#: templates/challenges/board.html:87
 #, python-format
 msgid "Strike, healed on %(date)s."
 msgstr ""
 
-#: templates/challenges/board.html:86
+#: templates/challenges/board.html:89
+msgid "Warm-up before the start, no strike."
+msgstr ""
+
+#: templates/challenges/board.html:91
 msgid "Adaptation period, no strike."
 msgstr ""
 
-#: templates/challenges/board.html:88
+#: templates/challenges/board.html:93
 msgid "The day is still running."
 msgstr ""
 
-#: templates/challenges/board.html:97
+#: templates/challenges/board.html:102
 msgid "winner"
 msgstr ""
 
-#: templates/challenges/board.html:98
+#: templates/challenges/board.html:103
 #, python-format
 msgid "out on day %(number)s"
 msgstr ""
 
-#: templates/challenges/board.html:99
+#: templates/challenges/board.html:104
 msgid "being eliminated"
 msgstr ""
 
-#: templates/challenges/board.html:100
+#: templates/challenges/board.html:105
 msgid "at risk"
 msgstr ""
 
-#: templates/challenges/board.html:101
+#: templates/challenges/board.html:106
 msgid "playing"
 msgstr ""
 
-#: templates/challenges/board.html:109
+#: templates/challenges/board.html:114
 msgid ""
 "Each column is a day with its minimum. Hover over a number for the breakdown "
 "and over a name for the profile (on a phone, tap)."
 msgstr ""
 
-#: templates/challenges/day.html:3 templates/challenges/not_started.html:3
-#: templates/layouts/app.html:39
+#: templates/challenges/day.html:3 templates/layouts/app.html:39
 msgid "My day"
 msgstr ""
 
-#: templates/challenges/day.html:4 templates/challenges/not_started.html:4
-#: templates/layouts/app.html:10
+#: templates/challenges/day.html:4 templates/layouts/app.html:10
 msgid "my-day"
 msgstr ""
 
@@ -725,66 +768,73 @@ msgstr ""
 msgid "Starts %(start)s · joining until %(last)s"
 msgstr ""
 
-#: templates/challenges/join.html:19
+#: templates/challenges/join.html:15
+#, python-format
+msgid ""
+"Until the start it is a warm-up: you can already log exercise, the minimum "
+"stays at %(minimum)s points and there are no strikes."
+msgstr ""
+
+#: templates/challenges/join.html:22
 #, python-format
 msgid "%(points)s pts"
 msgstr ""
 
-#: templates/challenges/join.html:27
+#: templates/challenges/join.html:30
 msgid "You are in"
 msgstr ""
 
-#: templates/challenges/join.html:28
+#: templates/challenges/join.html:31
 msgid "Payment confirmed. Good luck!"
 msgstr ""
 
-#: templates/challenges/join.html:29
+#: templates/challenges/join.html:32
 msgid "Go to my day"
 msgstr ""
 
-#: templates/challenges/join.html:31
+#: templates/challenges/join.html:34
 msgid "Joining closed"
 msgstr ""
 
-#: templates/challenges/join.html:32
+#: templates/challenges/join.html:35
 #, python-format
 msgid "Joining was possible until %(date)s. See you at the next challenge."
 msgstr ""
 
-#: templates/challenges/join.html:34
+#: templates/challenges/join.html:37
 msgid "Entry fee"
 msgstr ""
 
-#: templates/challenges/join.html:37
+#: templates/challenges/join.html:40
 msgid "Amount"
 msgstr ""
 
-#: templates/challenges/join.html:38
+#: templates/challenges/join.html:41
 msgid "Account"
 msgstr ""
 
-#: templates/challenges/join.html:39
+#: templates/challenges/join.html:42
 msgid "Variable symbol"
 msgstr ""
 
-#: templates/challenges/join.html:40
+#: templates/challenges/join.html:43
 msgid "Message"
 msgstr ""
 
-#: templates/challenges/join.html:43
+#: templates/challenges/join.html:46
 msgid "Waiting for payment confirmation"
 msgstr ""
 
-#: templates/challenges/join.html:44
+#: templates/challenges/join.html:47
 msgid ""
 "An admin checks payments by hand. You can log exercise once it is confirmed."
 msgstr ""
 
-#: templates/challenges/join.html:48
+#: templates/challenges/join.html:51
 msgid "Join the challenge"
 msgstr ""
 
-#: templates/challenges/join.html:50
+#: templates/challenges/join.html:53
 msgid "Scan the QR code in your banking app. Every Czech bank reads it."
 msgstr ""
 
@@ -856,18 +906,6 @@ msgstr ""
 
 #: templates/challenges/manage_participants.html:56
 msgid "Nobody has joined yet."
-msgstr ""
-
-#: templates/challenges/not_started.html:8
-#, python-format
-msgid "You are in. The challenge starts on %(date)s."
-msgstr ""
-
-#: templates/challenges/not_started.html:9
-#, python-format
-msgid ""
-"The first day the minimum is %(minimum)s points, then %(increment)s more "
-"every day. Rest while you can."
 msgstr ""
 
 #: templates/layouts/app.html:7

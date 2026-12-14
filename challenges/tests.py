@@ -7,6 +7,7 @@ from django.urls import reverse
 from django.utils import timezone
 
 from challenges.models import Challenge, Entry, Exercise, Participant
+from challenges.standings import build_scoreboard
 
 TOKEN = 'test-token'
 
@@ -30,6 +31,11 @@ class ExerciseMigrationTests(TestCase):
             ('calfraises', Decimal('0.5'), 'reps', True),
             ('running', Decimal(20), 'km', False),
         ])
+
+
+class ChallengeMigrationTests(TestCase):
+    def test_2027_starts_on_new_years_day(self):
+        self.assertEqual(Challenge.objects.get(name='Výzva 2027').start_date, datetime.date(2027, 1, 1))
 
 
 class EntryPointsTests(TestCase):
@@ -155,7 +161,7 @@ class SyncApiTests(TestCase):
         })
 
     def test_get_from(self):
-        self.create_entry(self.anna_participant, self.pushups, days_ago(25), '10')  # before the start
+        self.create_entry(self.anna_participant, self.pushups, days_ago(25), '10')  # in the warm-up
         self.create_entry(self.anna_participant, self.pushups, days_ago(10), '20')
         self.create_entry(self.anna_participant, self.pushups, days_ago(1), '30')
 
@@ -164,25 +170,30 @@ class SyncApiTests(TestCase):
 
         self.assertEqual(amounts(), ['30'])
         self.assertEqual(amounts(**{'from': days_ago(10).isoformat()}), ['20', '30'])
-        self.assertEqual(amounts(**{'from': days_ago(30).isoformat()}), ['20', '30'])
+        self.assertEqual(amounts(**{'from': days_ago(30).isoformat()}), ['10', '20', '30'])
         self.assertEqual(self.get(**{'from': 'yesterday'}).status_code, 400)
 
-    def test_open_from_is_the_start_early_on(self):
+    def test_warmup_days_stay_open_after_the_start(self):
         self.challenge.start_date = days_ago(2)
         self.challenge.save()
 
-        self.assertEqual(self.get().json()['challenge']['open_from'], days_ago(2).isoformat())
-        self.assertEqual(self.post_pushups(days_ago(3)), 'locked')
+        self.assertEqual(self.get().json()['challenge']['open_from'], days_ago(5).isoformat())
+        self.assertEqual(self.post_pushups(days_ago(3)), 'saved')
+        self.assertEqual(self.post_pushups(days_ago(6)), 'locked')
 
-    def test_nothing_is_open_before_the_start(self):
+    def test_warmup_is_open_before_the_start(self):
         self.challenge.start_date = days_ago(-3)
         self.challenge.save()
 
+        self.assertEqual(self.post_pushups(days_ago(1)), 'saved')
+        self.assertEqual(self.post_pushups(days_ago(-1)), 'locked')
         data = self.get().json()
 
-        self.assertIsNone(data['challenge']['open_from'])
+        self.assertEqual(data['challenge']['open_from'], days_ago(5).isoformat())
         self.assertEqual(data['players'], ['anna@example.cz'])
-        self.assertEqual(data['entries'], [])
+        self.assertEqual(data['entries'], [
+            {'email': 'anna@example.cz', 'exercise': 'pushups', 'date': days_ago(1).isoformat(), 'amount': '5'},
+        ])
 
     def test_nothing_is_open_once_the_challenge_finished(self):
         # Both players get their only allowed strike on the first day, which locked long ago, so they share the win.
@@ -250,3 +261,99 @@ class SyncApiTests(TestCase):
                     headers={'Authorization': f'Bearer {TOKEN}'},
                 )
                 self.assertEqual(response.status_code, 400)
+
+
+class WarmupTests(TestCase):
+    """Before the start players log at the first day's minimum and can't get a strike."""
+
+    def setUp(self):
+        Challenge.objects.all().delete()
+        self.challenge = Challenge.objects.create(
+            name='Test',
+            start_date=days_ago(-3),
+            first_day_minimum=10,
+            minimum_increment=5,
+            adaptation_days=0,  # strikes from the first day
+            edit_days=5,
+            entry_fee=50,
+            bank_account='670100-2210457032/6210',
+            rules_cs='-',
+            rules_en='-',
+        )
+        self.pushups = Exercise.objects.create(
+            challenge=self.challenge,
+            name_cs='Kliky',
+            name_en='Push-ups',
+            points_per_unit=1,
+        )
+        self.anna = get_user_model().objects.create_user(
+            'anna@example.cz',
+            is_approved=True,
+            first_name='Anna',
+            last_name='Nová',
+            birth_year=1990,
+        )
+        self.participant = Participant.objects.create(
+            challenge=self.challenge,
+            user=self.anna,
+            has_paid=True,
+            paid_at=timezone.now() - datetime.timedelta(days=30),
+        )
+        Participant.objects.filter(pk=self.participant.pk).update(created_at=self.participant.paid_at)
+        self.client.force_login(self.anna)
+
+    def log(self, date, amount):
+        Entry.objects.create(participant=self.participant, exercise=self.pushups, date=date, amount=amount)
+
+    def standing(self):
+        return build_scoreboard(self.challenge, timezone.localdate()).standings[0]
+
+    def test_minimum_stays_at_the_first_days_before_the_start(self):
+        start = self.challenge.start_date
+        minimums = [self.challenge.minimum_points(start + datetime.timedelta(days=days)) for days in [-30, -1, 0, 1]]
+
+        self.assertEqual(minimums, [10, 10, 10, 15])
+
+    def test_no_strikes_before_the_start(self):
+        self.log(days_ago(1), 3)  # below the minimum
+
+        standing = self.standing()
+
+        self.assertEqual((standing.strike_dates, standing.status), ([], 'playing'))
+        self.assertEqual(standing.day_state(days_ago(1)), 'warmup')
+        self.assertEqual(standing.day_state(days_ago(2)), 'warmup')
+
+    def test_strikes_count_from_the_start_only(self):
+        self.challenge.start_date = days_ago(2)
+        self.challenge.save()
+
+        standing = self.standing()
+
+        self.assertEqual(standing.strike_dates, [days_ago(2), days_ago(1)])
+        self.assertEqual(standing.day_state(days_ago(3)), 'warmup')
+
+    def test_logs_a_warmup_day(self):
+        response = self.client.get(reverse('day'))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(response.context['is_warmup'])
+        self.assertEqual(response.context['minimum'], 10)
+        self.assertEqual([chip['date'] for chip in response.context['chips']], [days_ago(5 - days) for days in range(6)])
+
+        field = f'exercise-{self.pushups.id}'
+        self.client.post(reverse('day', args=[days_ago(1).isoformat()]), {field: '12'})
+        # Locked, and before the days shown: it must not land on the first open day.
+        self.client.post(reverse('day', args=[days_ago(6).isoformat()]), {field: '12'})
+
+        self.assertEqual(list(Entry.objects.values_list('date', 'amount')), [(days_ago(1), Decimal(12))])
+
+    def test_board_shows_warmup_days_with_entries(self):
+        self.log(days_ago(9), 20)
+
+        response = self.client.get(reverse('board'))
+
+        columns = response.context['columns']
+        self.assertEqual((columns[0]['date'], columns[-1]['date']), (days_ago(9), days_ago(0)))
+        self.assertTrue(all(column['is_warmup'] and column['minimum'] == 10 for column in columns))
+        cells = response.context['rows'][0]['cells']
+        self.assertEqual([cell['state'] for cell in cells[:2]], ['ok', 'warmup'])

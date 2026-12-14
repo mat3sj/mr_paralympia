@@ -11,6 +11,11 @@
         <b>{% trans "The challenge is over." %}</b>
         <span class="hint">{% trans "Winners:" %} {% for winner in scoreboard.winners %}{{ winner.participant.user }}{% if not forloop.last %}, {% endif %}{% endfor %}</span>
       </div>
+    {% elif today < challenge.start_date %}
+      <div class="card banner">
+        <b>{% blocktrans with date=challenge.start_date|date:"j. n. Y" %}Warm-up. The challenge starts on {{ date }}.{% endblocktrans %}</b>
+        <span class="hint">{% blocktrans with minimum=challenge.first_day_minimum %}Until then the minimum stays at {{ minimum }} points and there are no strikes.{% endblocktrans %}</span>
+      </div>
     {% endif %}
 
     <nav class="chips" aria-label="{% trans 'Days' %}">
@@ -28,6 +33,9 @@
     {% if date == today %}
       {% blocktrans with missing="{n}" asvar missing_text %}{{ missing }} pts to go{% endblocktrans %}
       {% firstof "warn" as missing_class %}
+    {% elif is_warmup %}
+      {% trans "Missed, warm-up (no strike)" as missing_text %}
+      {% firstof "neutral" as missing_class %}
     {% elif date < standing.first_strike_date %}
       {% trans "Missed, adaptation (no strike)" as missing_text %}
       {% firstof "neutral" as missing_class %}
@@ -39,13 +47,15 @@
          data-missing-text="{{ missing_text }}" data-missing-class="{{ missing_class }}"{% if date == today %} data-is-today{% endif %}>
       <div class="summary-head">
         <div>
-          <div class="hint">{% blocktrans with number=day_number %}Day {{ number }}{% endblocktrans %} · {{ date|date:"l j. n. Y" }}</div>
+          <div class="hint">{% if is_warmup %}{% trans "Warm-up" %}{% else %}{% blocktrans with number=day_number %}Day {{ number }}{% endblocktrans %}{% endif %} · {{ date|date:"l j. n. Y" }}</div>
           <div class="big num"><span id="day-total">{{ points|floatformat:"-1" }}</span> <small>/ {{ minimum }} {% trans "pts" %}</small></div>
         </div>
         {% if points >= minimum %}
           <span id="day-pill" class="pill ok">{% blocktrans with surplus=surplus|floatformat:"-1" %}Done, +{{ surplus }} pts{% endblocktrans %}</span>
         {% elif date == today %}
           <span id="day-pill" class="pill warn">{% blocktrans with missing=missing|floatformat:"-1" %}{{ missing }} pts to go{% endblocktrans %}</span>
+        {% elif is_warmup %}
+          <span id="day-pill" class="pill neutral">{% trans "Missed, warm-up (no strike)" %}</span>
         {% elif date < standing.first_strike_date %}
           <span id="day-pill" class="pill neutral">{% trans "Missed, adaptation (no strike)" %}</span>
         {% else %}
@@ -92,6 +102,8 @@
           {% trans "Strike days:" %} {% for strike_date in standing.unhealed_strike_dates %}{{ strike_date|date:"j. n." }}{% if not forloop.last %}, {% endif %}{% endfor %}
         {% elif standing.strike_date_2_healed_on %}
           {% trans "All your strikes have healed." %}
+        {% elif today < challenge.start_date %}
+          {% blocktrans with date=standing.first_strike_date|date:"j. n. Y" %}Warm-up: strikes count from {{ date }}.{% endblocktrans %}
         {% elif today < standing.first_strike_date %}
           {% blocktrans with date=standing.first_strike_date|date:"j. n. Y" %}Adaptation period: strikes count from {{ date }}.{% endblocktrans %}
         {% else %}

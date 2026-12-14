@@ -13,12 +13,17 @@ Kdo zůstane poslední, je Mr. Paralympia.
   potom je každý den pod minimem (i prázdný) strike. Den jde upravovat ještě `edit_days` dní,
   třetí strike vyřadí hráče, až se jeho den zamkne. Dny, které se zamkly dřív, než admin potvrdil platbu,
   se jako strike nepočítají.
+- Před startem běží rozcvička: přihlásit se jde kdykoli předem a zaplacení hráči už zapisují (taky jen `edit_days`
+  dní zpátky). Minimum zůstává na `first_day_minimum`, striky se nedávají, takže se vypadnout nedá. Tabulka ukazuje
+  dny rozcvičky, ve kterých někdo něco zapsal nebo které jdou ještě upravit.
 - Výzva končí, když zůstane jediný hráč. Když všichni zbývající vypadnou ve stejný den, dělí se o výhru.
 - Striky, vyřazení ani konec se neukládají, počítají se ze záznamů při každém zobrazení
   (`challenges/standings.py`).
 - Aktuální výzva je ta s nejpozdějším startem. Novou jde založit v Django adminu, až ta předchozí skončí
   (nebo když po konci přihlašování nemá aspoň dva zaplacené hráče, takže skončit nemůže).
 - První výzvu (start 1. 1. 2027) zakládá datová migrace `challenges/migrations/0002_challenge_2027.py`.
+  V produkci se start posunul na 1. 12. 2026, `0008_challenge_2027_starts_in_january.py` ho vrací na 1. 1. 2027
+  a prosinec je rozcvička.
 - Čeština je výchozí, angličtinu si uživatel přepne ručně. Jazyk prohlížeče se ignoruje.
 
 ## API pro Čárky
@@ -30,7 +35,7 @@ Každý požadavek nese hlavičku `Authorization: Bearer <SYNC_TOKEN>`; stejná 
 `PARALYMPIA_SYNC_TOKEN`. Bez `SYNC_TOKEN` je API vypnuté a vrací 404.
 
 - `GET /api/sync/?from=RRRR-MM-DD` vrátí dnešní datum, pravidla aktuální výzvy (`challenge`: start, konec,
-  první den, který jde ještě upravit `open_from`, počet dní na úpravy, minimum a cviky s jednotkou, body za jednotku a `whole_points`, tedy jestli se body cviku za den zaokrouhlují dolů na celé;
+  první den, který jde ještě upravit `open_from` (během rozcvičky i před startem), počet dní na úpravy, minimum a cviky s jednotkou, body za jednotku a `whole_points`, tedy jestli se body cviku za den zaokrouhlují dolů na celé;
   bez výzvy `null`), e-maily schválených uživatelů, zaplacené hráče a jejich záznamy od `from` (bez něj
   od `open_from`) do dneška. Podle pravidel Čárky hráčům počítají body a zamykají dny.
 - `POST /api/sync/` s `{"entries": [{"email", "exercise", "date", "amount"}]}` uloží záznamy stejně jako formulář dne
