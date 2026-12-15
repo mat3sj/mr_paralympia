@@ -1,6 +1,6 @@
 # Mr. Paralympia
 
-Paralympionici trénují roky, padají a znovu vstávají, a stejně nastoupí. My máme problém s deseti kliky.
+Mr. Olympia je nejslavnější kulturistická soutěž, Schwarzenegger ji vyhrál sedmkrát. My máme problém s deseti kliky.
 Tahle aplikace hlídá, jestli to vydržíme aspoň do jara: každý den o pět bodů víc, tři zaváhání a končíš.
 Kdo zůstane poslední, je Mr. Paralympia.
 

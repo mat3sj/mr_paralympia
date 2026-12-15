@@ -1,6 +1,6 @@
 {% extends "emails/layout.txt" %}
 {% load i18n emails %}
-{% block heading %}{% trans "Welcome among the losers" %}{% endblock %}
+{% block heading %}{% trans "Approved. Let the dough rise." %}{% endblock %}
 {% block content %}{% trans "An admin approved your account. Join the challenge and pay the entry fee. You can log exercise once an admin confirms the payment." %}{% endblock %}
 {% block action %}{% trans "Go to the challenge" %}: {% absolute_url 'home' %}{% endblock %}
-{% block note %}{% trans "Paralympians train for years. You only have to last until spring." %}{% endblock %}
+{% block note %}{% trans "Schwarzenegger trained for years. You only have to last until spring." %}{% endblock %}

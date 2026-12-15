@@ -13,7 +13,7 @@
       </div>
     {% elif today < challenge.start_date %}
       <div class="card banner">
-        <b>{% blocktrans with date=challenge.start_date|date:"j. n. Y" %}Warm-up. The challenge starts on {{ date }}.{% endblocktrans %}</b>
+        <b>{% blocktrans with date=challenge.start_date|date:"j. n. Y" %}Warm-up, the dough is rising. The challenge starts on {{ date }}.{% endblocktrans %}</b>
         <span class="hint">{% blocktrans with minimum=challenge.first_day_minimum %}Until then the minimum stays at {{ minimum }} points and there are no strikes.{% endblocktrans %}</span>
       </div>
     {% endif %}
@@ -93,21 +93,21 @@
       <span class="strikes">{% for is_on in standing.strike_dots %}<i class="{% if is_on %}on{% endif %}"></i>{% endfor %}</span>
       <span class="hint">
         {% if standing.status == 'winner' %}
-          {% trans "You won! Paralympians would be proud." %}
+          {% trans "You won! Schwarzenegger has seven titles, you have your first." %}
         {% elif standing.status == 'out' %}
-          {% blocktrans with date=standing.third_strike_on|date:"j. n. Y" %}You are out since {{ date }}. Next time!{% endblocktrans %}
+          {% blocktrans with date=standing.third_strike_on|date:"j. n. Y" %}You are out since {{ date }}. As Arnold says: I'll be back.{% endblocktrans %}
         {% elif standing.status == 'being_eliminated' %}
-          {% trans "Third strike. Fill in a missed day before it locks, or you are out." %}
+          {% trans "Third strike. Fill in a missed day before it locks, or you are out. No pressure." %}
         {% elif standing.strikes %}
           {% trans "Strike days:" %} {% for strike_date in standing.unhealed_strike_dates %}{{ strike_date|date:"j. n." }}{% if not forloop.last %}, {% endif %}{% endfor %}
         {% elif standing.strike_date_2_healed_on %}
-          {% trans "All your strikes have healed." %}
+          {% trans "All your strikes have healed. Clean slate." %}
         {% elif today < challenge.start_date %}
           {% blocktrans with date=standing.first_strike_date|date:"j. n. Y" %}Warm-up: strikes count from {{ date }}.{% endblocktrans %}
         {% elif today < standing.first_strike_date %}
           {% blocktrans with date=standing.first_strike_date|date:"j. n. Y" %}Adaptation period: strikes count from {{ date }}.{% endblocktrans %}
         {% else %}
-          {% trans "No strike so far." %}
+          {% trans "No strike so far. Suspicious." %}
         {% endif %}
       </span>
     </div>
@@ -116,7 +116,7 @@
       {% if is_editable %}
         {% blocktrans with date=last_edit_date|date:"j. n. Y" %}Saved automatically. You can edit this day until the end of {{ date }}.{% endblocktrans %}
       {% else %}
-        {% trans "This day is locked. Only an admin can change it." %}
+        {% trans "This day is locked. Only an admin can change it, if you ask nicely." %}
       {% endif %}
     </p>
   </div>

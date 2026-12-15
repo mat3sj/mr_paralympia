@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 11:37+0100\n"
+"POT-Creation-Date: 2026-12-15 12:42+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -247,7 +247,7 @@ msgstr ""
 
 #: templates/account/email/account_approved_message.html:4
 #: templates/account/email/account_approved_message.txt:3
-msgid "Welcome among the losers"
+msgid "Approved. Let the dough rise."
 msgstr ""
 
 #: templates/account/email/account_approved_message.html:6
@@ -264,7 +264,7 @@ msgstr ""
 
 #: templates/account/email/account_approved_message.html:9
 #: templates/account/email/account_approved_message.txt:6
-msgid "Paralympians train for years. You only have to last until spring."
+msgid "Schwarzenegger trained for years. You only have to last until spring."
 msgstr ""
 
 #: templates/account/email/account_approved_subject.txt:1
@@ -272,7 +272,7 @@ msgid "Your account is approved"
 msgstr ""
 
 #: templates/account/email/email_confirmation_message.html:3
-msgid "One click and it's done."
+msgid "One click. The easiest exercise of the whole challenge."
 msgstr ""
 
 #: templates/account/email/email_confirmation_message.html:4
@@ -303,8 +303,8 @@ msgstr ""
 #: templates/account/email/email_confirmation_signup_message.txt:3
 #, python-format
 msgid ""
-"Thanks for signing up for Mr. Paralympia. Confirm that %(email)s is your "
-"address."
+"Thanks for signing up for Mr. Paralympia, the most prestigious contest "
+"Schwarzenegger has never heard of. Confirm that %(email)s is your address."
 msgstr ""
 
 #: templates/account/email/email_confirmation_signup_message.html:5
@@ -324,7 +324,7 @@ msgstr ""
 
 #: templates/account/email/new_registration_message.html:4
 #: templates/account/email/new_registration_message.txt:3
-msgid "New registration"
+msgid "Fresh dough reporting in"
 msgstr ""
 
 #: templates/account/email/new_registration_message.html:6
@@ -424,7 +424,7 @@ msgstr ""
 #, python-format
 msgid ""
 "No account yet? <a href=\"%(signup_url)s\">Sign up</a>. Forgot your "
-"password? <a href=\"%(reset_url)s\">Reset it</a>."
+"password? Happens to the best of us, <a href=\"%(reset_url)s\">reset it</a>."
 msgstr ""
 
 #: templates/account/signup.html:3 templates/account/signup.html:6
@@ -438,7 +438,8 @@ msgstr ""
 
 #: templates/account/signup.html:18
 msgid ""
-"After signing up you confirm your email and wait until an admin approves you."
+"After signing up you confirm your email and wait until an admin approves "
+"you. Even Mr. Olympia has qualifiers."
 msgstr ""
 
 #: templates/account/signup.html:19
@@ -569,7 +570,7 @@ msgid "Photo"
 msgstr ""
 
 #: templates/accounts/profile.html:19
-msgid "Any size. We store it cropped to 400 × 400 px."
+msgid "Any size. We store it cropped to 400 × 400 px, your biceps will fit."
 msgstr ""
 
 #: templates/accounts/profile.html:24
@@ -619,7 +620,8 @@ msgstr ""
 
 #: templates/accounts/waiting_for_approval.html:6
 msgid ""
-"An admin has to approve your account. You will get an email once it happens."
+"An admin has to approve your account. You will get an email once it happens. "
+"Meanwhile, a few push-ups off the record won't hurt."
 msgstr ""
 
 #: templates/accounts/waiting_for_approval.html:7
@@ -640,7 +642,7 @@ msgstr ""
 
 #: templates/challenges/_day_panel.html:16
 #, python-format
-msgid "Warm-up. The challenge starts on %(date)s."
+msgid "Warm-up, the dough is rising. The challenge starts on %(date)s."
 msgstr ""
 
 #: templates/challenges/_day_panel.html:17
@@ -747,16 +749,18 @@ msgid "Strikes"
 msgstr ""
 
 #: templates/challenges/_day_panel.html:96
-msgid "You won! Paralympians would be proud."
+msgid "You won! Schwarzenegger has seven titles, you have your first."
 msgstr ""
 
 #: templates/challenges/_day_panel.html:98
 #, python-format
-msgid "You are out since %(date)s. Next time!"
+msgid "You are out since %(date)s. As Arnold says: I'll be back."
 msgstr ""
 
 #: templates/challenges/_day_panel.html:100
-msgid "Third strike. Fill in a missed day before it locks, or you are out."
+msgid ""
+"Third strike. Fill in a missed day before it locks, or you are out. No "
+"pressure."
 msgstr ""
 
 #: templates/challenges/_day_panel.html:102
@@ -764,7 +768,7 @@ msgid "Strike days:"
 msgstr ""
 
 #: templates/challenges/_day_panel.html:104
-msgid "All your strikes have healed."
+msgid "All your strikes have healed. Clean slate."
 msgstr ""
 
 #: templates/challenges/_day_panel.html:106
@@ -778,7 +782,7 @@ msgid "Adaptation period: strikes count from %(date)s."
 msgstr ""
 
 #: templates/challenges/_day_panel.html:110
-msgid "No strike so far."
+msgid "No strike so far. Suspicious."
 msgstr ""
 
 #: templates/challenges/_day_panel.html:117
@@ -787,7 +791,7 @@ msgid "Saved automatically. You can edit this day until the end of %(date)s."
 msgstr ""
 
 #: templates/challenges/_day_panel.html:119
-msgid "This day is locked. Only an admin can change it."
+msgid "This day is locked. Only an admin can change it, if you ask nicely."
 msgstr ""
 
 #: templates/challenges/board.html:3 templates/layouts/app.html:40
@@ -826,7 +830,7 @@ msgid ""
 msgstr ""
 
 #: templates/challenges/board.html:21
-msgid "Nobody with a confirmed payment yet."
+msgid "Nobody with a confirmed payment yet. The stage stands empty."
 msgstr ""
 
 #: templates/challenges/board.html:24
@@ -955,7 +959,7 @@ msgid "rules"
 msgstr ""
 
 #: templates/challenges/join.html:8
-msgid "No challenge is set up yet."
+msgid "No challenge is set up yet. Rest while you can."
 msgstr ""
 
 #: templates/challenges/join.html:13
@@ -980,7 +984,7 @@ msgid "You are in"
 msgstr ""
 
 #: templates/challenges/join.html:31
-msgid "Payment confirmed. Good luck!"
+msgid "Payment confirmed. Good luck, and may the soreness be mild!"
 msgstr ""
 
 #: templates/challenges/join.html:32
@@ -993,7 +997,9 @@ msgstr ""
 
 #: templates/challenges/join.html:35
 #, python-format
-msgid "Joining was possible until %(date)s. See you at the next challenge."
+msgid ""
+"Joining was possible until %(date)s. See you at the next challenge; until "
+"then, train off the record."
 msgstr ""
 
 #: templates/challenges/join.html:37
@@ -1022,7 +1028,8 @@ msgstr ""
 
 #: templates/challenges/join.html:47
 msgid ""
-"An admin checks payments by hand. You can log exercise once it is confirmed."
+"An admin checks payments by hand, like in the good old days. You can log "
+"exercise once it is confirmed."
 msgstr ""
 
 #: templates/challenges/join.html:51
@@ -1108,7 +1115,8 @@ msgid "If the button doesn't work, copy this link into your browser:"
 msgstr ""
 
 #: templates/emails/layout.html:40 templates/layouts/app.html:7
-msgid "You are a loser. Be like them."
+#: templates/layouts/entrance.html:6
+msgid "Schwarzenegger has buns. I'm just dough."
 msgstr ""
 
 #: templates/layouts/app.html:9
@@ -1120,7 +1128,5 @@ msgid "Me"
 msgstr ""
 
 #: templates/layouts/entrance.html:6
-msgid ""
-"Paralympians are the most persistent athletes there are. You are a loser. Be "
-"like them."
+msgid "Mr. Olympia for people whose muscles mostly just ache."
 msgstr ""
