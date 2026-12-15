@@ -178,7 +178,7 @@ def manage_participants(request):
             user = get_object_or_404(get_user_model().objects.waiting_for_approval(), id=request.POST['user'])
             user.is_approved = True
             user.save(update_fields=['is_approved'])
-            send_approval_email(request, user)
+            send_approval_email(user)
             messages.success(request, _('%(user)s approved.') % {'user': user})
         elif action == 'reject':
             user = get_object_or_404(get_user_model().objects.waiting_for_approval(), id=request.POST['user'])
