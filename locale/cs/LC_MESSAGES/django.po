@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 11:37+0100\n"
+"POT-Creation-Date: 2026-12-15 12:42+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -221,7 +221,9 @@ msgstr "Účet už máš"
 msgid ""
 "Someone, probably you, tried to sign up with %(email)s, but an account with "
 "this address already exists."
-msgstr "Někdo, nejspíš ty, se zkusil zaregistrovat s adresou %(email)s, ale účet s ní už existuje."
+msgstr ""
+"Někdo, nejspíš ty, se zkusil zaregistrovat s adresou %(email)s, ale účet s "
+"ní už existuje."
 
 #: templates/account/email/account_already_exists_message.html:7
 #: templates/account/email/account_already_exists_message.txt:6
@@ -241,7 +243,9 @@ msgstr "Nastavit nové heslo"
 msgid ""
 "If you don't know what this is about, ignore this email. Your account is "
 "fine."
-msgstr "Jestli nevíš, o co jde, tenhle e-mail ignoruj. S tvým účtem je všechno v pořádku."
+msgstr ""
+"Jestli nevíš, o co jde, tenhle e-mail ignoruj. S tvým účtem je všechno v "
+"pořádku."
 
 #: templates/account/email/account_approved_message.html:3
 msgid "Your account is approved, you can join the challenge."
@@ -249,15 +253,17 @@ msgstr "Tvůj účet je schválený, můžeš se přihlásit do výzvy."
 
 #: templates/account/email/account_approved_message.html:4
 #: templates/account/email/account_approved_message.txt:3
-msgid "Welcome among the losers"
-msgstr "Vítej mezi lemrami"
+msgid "Approved. Let the dough rise."
+msgstr "Schváleno. Těsto může kynout."
 
 #: templates/account/email/account_approved_message.html:6
 #: templates/account/email/account_approved_message.txt:4
 msgid ""
 "An admin approved your account. Join the challenge and pay the entry fee. "
 "You can log exercise once an admin confirms the payment."
-msgstr "Admin schválil tvůj účet. Přihlas se do výzvy a zaplať startovné. Zapisovat můžeš, jakmile admin platbu potvrdí."
+msgstr ""
+"Admin schválil tvůj účet. Přihlas se do výzvy a zaplať startovné. Zapisovat "
+"můžeš, jakmile admin platbu potvrdí."
 
 #: templates/account/email/account_approved_message.html:8
 #: templates/account/email/account_approved_message.txt:5
@@ -266,16 +272,16 @@ msgstr "Jít do výzvy"
 
 #: templates/account/email/account_approved_message.html:9
 #: templates/account/email/account_approved_message.txt:6
-msgid "Paralympians train for years. You only have to last until spring."
-msgstr "Paralympionici trénují roky. Tobě stačí vydržet do jara."
+msgid "Schwarzenegger trained for years. You only have to last until spring."
+msgstr "Schwarzenegger trénoval roky. Tobě stačí vydržet do jara."
 
 #: templates/account/email/account_approved_subject.txt:1
 msgid "Your account is approved"
 msgstr "Tvůj účet je schválený"
 
 #: templates/account/email/email_confirmation_message.html:3
-msgid "One click and it's done."
-msgstr "Stačí jedno kliknutí."
+msgid "One click. The easiest exercise of the whole challenge."
+msgstr "Jedno kliknutí. Nejlehčí cvik celé výzvy."
 
 #: templates/account/email/email_confirmation_message.html:4
 #: templates/account/email/email_confirmation_message.txt:3
@@ -305,9 +311,11 @@ msgstr "Jestli nevíš, o co jde, tenhle e-mail ignoruj."
 #: templates/account/email/email_confirmation_signup_message.txt:3
 #, python-format
 msgid ""
-"Thanks for signing up for Mr. Paralympia. Confirm that %(email)s is your "
-"address."
-msgstr "Díky za registraci do Mr. Paralympia. Potvrď, že adresa %(email)s je tvoje."
+"Thanks for signing up for Mr. Paralympia, the most prestigious contest "
+"Schwarzenegger has never heard of. Confirm that %(email)s is your address."
+msgstr ""
+"Díky za registraci do Mr. Paralympia, nejprestižnější soutěže, o které "
+"Schwarzenegger nikdy neslyšel. Potvrď, že adresa %(email)s je tvoje."
 
 #: templates/account/email/email_confirmation_signup_message.html:5
 #: templates/account/email/email_confirmation_signup_message.txt:5
@@ -326,8 +334,8 @@ msgstr "%(email)s čeká na schválení."
 
 #: templates/account/email/new_registration_message.html:4
 #: templates/account/email/new_registration_message.txt:3
-msgid "New registration"
-msgstr "Nová registrace"
+msgid "Fresh dough reporting in"
+msgstr "Hlásí se čerstvé těsto"
 
 #: templates/account/email/new_registration_message.html:6
 #: templates/account/email/new_registration_message.txt:4
@@ -395,13 +403,16 @@ msgstr "S tímhle e-mailem účet nemáš"
 msgid ""
 "Someone, probably you, asked for a new password for %(email)s, but there is "
 "no account with this address."
-msgstr "Někdo, nejspíš ty, chtěl nové heslo pro %(email)s, ale účet s touhle adresou neexistuje."
+msgstr ""
+"Někdo, nejspíš ty, chtěl nové heslo pro %(email)s, ale účet s touhle adresou "
+"neexistuje."
 
 #: templates/account/email/unknown_account_message.html:7
 #: templates/account/email/unknown_account_message.txt:6
 msgid ""
 "Maybe your account uses another address. If you don't have one yet, sign up:"
-msgstr "Možná máš účet pod jinou adresou. Jestli ho ještě nemáš, zaregistruj se:"
+msgstr ""
+"Možná máš účet pod jinou adresou. Jestli ho ještě nemáš, zaregistruj se:"
 
 #: templates/account/email/unknown_account_message.html:9
 #: templates/account/email/unknown_account_message.txt:7
@@ -426,10 +437,10 @@ msgstr "Heslo"
 #, python-format
 msgid ""
 "No account yet? <a href=\"%(signup_url)s\">Sign up</a>. Forgot your "
-"password? <a href=\"%(reset_url)s\">Reset it</a>."
+"password? Happens to the best of us, <a href=\"%(reset_url)s\">reset it</a>."
 msgstr ""
 "Nemáš účet? <a href=\"%(signup_url)s\">Zaregistruj se</a>. Zapomenuté heslo? "
-"<a href=\"%(reset_url)s\">Obnov si ho</a>."
+"Stává se i nejlepším, <a href=\"%(reset_url)s\">obnov si ho</a>."
 
 #: templates/account/signup.html:3 templates/account/signup.html:6
 #: templates/account/signup.html:16
@@ -442,8 +453,11 @@ msgstr "Heslo znovu"
 
 #: templates/account/signup.html:18
 msgid ""
-"After signing up you confirm your email and wait until an admin approves you."
-msgstr "Po registraci potvrdíš e-mail a počkáš, až tě admin schválí."
+"After signing up you confirm your email and wait until an admin approves "
+"you. Even Mr. Olympia has qualifiers."
+msgstr ""
+"Po registraci potvrdíš e-mail a počkáš, až tě admin schválí. I Mr. Olympia "
+"má kvalifikaci."
 
 #: templates/account/signup.html:19
 #, python-format
@@ -577,8 +591,8 @@ msgid "Photo"
 msgstr "Fotka"
 
 #: templates/accounts/profile.html:19
-msgid "Any size. We store it cropped to 400 × 400 px."
-msgstr "Klidně velkou. Uložíme ji oříznutou na 400 × 400 px."
+msgid "Any size. We store it cropped to 400 × 400 px, your biceps will fit."
+msgstr "Klidně velkou. Uložíme ji oříznutou na 400 × 400 px, biceps se vejde."
 
 #: templates/accounts/profile.html:24
 msgid "First name"
@@ -627,8 +641,11 @@ msgstr "Skoro hotovo"
 
 #: templates/accounts/waiting_for_approval.html:6
 msgid ""
-"An admin has to approve your account. You will get an email once it happens."
-msgstr "Tvůj účet musí schválit admin. Až se to stane, přijde ti e-mail."
+"An admin has to approve your account. You will get an email once it happens. "
+"Meanwhile, a few push-ups off the record won't hurt."
+msgstr ""
+"Tvůj účet musí schválit admin. Až se to stane, přijde ti e-mail. Mezitím "
+"neuškodí pár kliků nanečisto."
 
 #: templates/accounts/waiting_for_approval.html:7
 msgid "Edit profile"
@@ -648,8 +665,8 @@ msgstr "Vítězové:"
 
 #: templates/challenges/_day_panel.html:16
 #, python-format
-msgid "Warm-up. The challenge starts on %(date)s."
-msgstr "Rozcvička. Výzva začíná %(date)s."
+msgid "Warm-up, the dough is rising. The challenge starts on %(date)s."
+msgstr "Rozcvička, těsto kyne. Výzva začíná %(date)s."
 
 #: templates/challenges/_day_panel.html:17
 #, python-format
@@ -756,25 +773,28 @@ msgid "Strikes"
 msgstr "Striky"
 
 #: templates/challenges/_day_panel.html:96
-msgid "You won! Paralympians would be proud."
-msgstr "Výhra je tvoje! Paralympionici by na tebe byli hrdí."
+msgid "You won! Schwarzenegger has seven titles, you have your first."
+msgstr "Výhra je tvoje! Schwarzenegger má sedm titulů, ty zatím jeden."
 
 #: templates/challenges/_day_panel.html:98
 #, python-format
-msgid "You are out since %(date)s. Next time!"
-msgstr "Jsi venku od %(date)s. Příště!"
+msgid "You are out since %(date)s. As Arnold says: I'll be back."
+msgstr "Jsi venku od %(date)s. Jak říká Arnold: I'll be back."
 
 #: templates/challenges/_day_panel.html:100
-msgid "Third strike. Fill in a missed day before it locks, or you are out."
-msgstr "Třetí strike. Doplň zmeškaný den, než se zamkne, jinak končíš."
+msgid ""
+"Third strike. Fill in a missed day before it locks, or you are out. No "
+"pressure."
+msgstr ""
+"Třetí strike. Doplň zmeškaný den, než se zamkne, jinak končíš. Žádný stres."
 
 #: templates/challenges/_day_panel.html:102
 msgid "Strike days:"
 msgstr "Striky ve dnech:"
 
 #: templates/challenges/_day_panel.html:104
-msgid "All your strikes have healed."
-msgstr "Všechny tvoje striky se vyléčily."
+msgid "All your strikes have healed. Clean slate."
+msgstr "Všechny tvoje striky se vyléčily. Čistý štít."
 
 #: templates/challenges/_day_panel.html:106
 #, python-format
@@ -787,8 +807,8 @@ msgid "Adaptation period: strikes count from %(date)s."
 msgstr "Adaptační období: striky se počítají od %(date)s."
 
 #: templates/challenges/_day_panel.html:110
-msgid "No strike so far."
-msgstr "Zatím žádný strike."
+msgid "No strike so far. Suspicious."
+msgstr "Zatím žádný strike. Podezřelé."
 
 #: templates/challenges/_day_panel.html:117
 #, python-format
@@ -796,8 +816,9 @@ msgid "Saved automatically. You can edit this day until the end of %(date)s."
 msgstr "Ukládá se automaticky. Tento den můžeš upravovat do konce %(date)s."
 
 #: templates/challenges/_day_panel.html:119
-msgid "This day is locked. Only an admin can change it."
-msgstr "Tento den je zamčený. Změnit ho může jen admin."
+msgid "This day is locked. Only an admin can change it, if you ask nicely."
+msgstr ""
+"Tento den je zamčený. Změnit ho může jen admin, když ho hezky poprosíš."
 
 #: templates/challenges/board.html:3 templates/layouts/app.html:40
 msgid "Board"
@@ -837,8 +858,8 @@ msgstr ""
 "nepočítají."
 
 #: templates/challenges/board.html:21
-msgid "Nobody with a confirmed payment yet."
-msgstr "Zatím nikdo nemá potvrzenou platbu."
+msgid "Nobody with a confirmed payment yet. The stage stands empty."
+msgstr "Zatím nikdo nemá potvrzenou platbu. Pódium zeje prázdnotou."
 
 #: templates/challenges/board.html:24
 msgid "done"
@@ -968,8 +989,8 @@ msgid "rules"
 msgstr "pravidla"
 
 #: templates/challenges/join.html:8
-msgid "No challenge is set up yet."
-msgstr "Zatím není založená žádná výzva."
+msgid "No challenge is set up yet. Rest while you can."
+msgstr "Zatím není založená žádná výzva. Odpočívej, dokud můžeš."
 
 #: templates/challenges/join.html:13
 #, python-format
@@ -995,8 +1016,8 @@ msgid "You are in"
 msgstr "Jsi ve hře"
 
 #: templates/challenges/join.html:31
-msgid "Payment confirmed. Good luck!"
-msgstr "Platba potvrzena. Hodně štěstí!"
+msgid "Payment confirmed. Good luck, and may the soreness be mild!"
+msgstr "Platba potvrzena. Hodně štěstí a málo svalovky!"
 
 #: templates/challenges/join.html:32
 msgid "Go to my day"
@@ -1008,8 +1029,12 @@ msgstr "Přihlášky uzavřeny"
 
 #: templates/challenges/join.html:35
 #, python-format
-msgid "Joining was possible until %(date)s. See you at the next challenge."
-msgstr "Přidat se šlo do %(date)s. Uvidíme se u další výzvy."
+msgid ""
+"Joining was possible until %(date)s. See you at the next challenge; until "
+"then, train off the record."
+msgstr ""
+"Přidat se šlo do %(date)s. Uvidíme se u další výzvy, do té doby trénuj "
+"nanečisto."
 
 #: templates/challenges/join.html:37
 msgid "Entry fee"
@@ -1037,9 +1062,11 @@ msgstr "Čeká na potvrzení platby"
 
 #: templates/challenges/join.html:47
 msgid ""
-"An admin checks payments by hand. You can log exercise once it is confirmed."
+"An admin checks payments by hand, like in the good old days. You can log "
+"exercise once it is confirmed."
 msgstr ""
-"Platby kontroluje admin ručně. Zapisovat můžeš, jakmile platbu potvrdí."
+"Platby kontroluje admin ručně, jako za starých časů. Zapisovat můžeš, "
+"jakmile platbu potvrdí."
 
 #: templates/challenges/join.html:51
 msgid "Join the challenge"
@@ -1126,8 +1153,9 @@ msgid "If the button doesn't work, copy this link into your browser:"
 msgstr "Kdyby tlačítko nefungovalo, zkopíruj si tenhle odkaz do prohlížeče:"
 
 #: templates/emails/layout.html:40 templates/layouts/app.html:7
-msgid "You are a loser. Be like them."
-msgstr "Jseš lemra, buď jako oni."
+#: templates/layouts/entrance.html:6
+msgid "Schwarzenegger has buns. I'm just dough."
+msgstr "Schwarzenegger buchty, já jen těsto."
 
 #: templates/layouts/app.html:9
 msgid "Challenge"
@@ -1138,25 +1166,5 @@ msgid "Me"
 msgstr "Já"
 
 #: templates/layouts/entrance.html:6
-msgid ""
-"Paralympians are the most persistent athletes there are. You are a loser. Be "
-"like them."
-msgstr ""
-"Paralympionici jsou nejvytrvalejší sportovci na světě. Jseš lemra, buď jako "
-"oni."
-
-#, python-format
-#~ msgid "An admin approved your account. Sign in here: %(url)s"
-#~ msgstr "Admin schválil tvůj účet. Přihlas se tady: %(url)s"
-
-#, python-format
-#~ msgid "You are in. The challenge starts on %(date)s."
-#~ msgstr "Jsi ve hře. Výzva začíná %(date)s."
-
-#, python-format
-#~ msgid ""
-#~ "The first day the minimum is %(minimum)s points, then %(increment)s more "
-#~ "every day. Rest while you can."
-#~ msgstr ""
-#~ "První den je minimum %(minimum)s bodů, pak každý den o %(increment)s víc. "
-#~ "Odpočívej, dokud můžeš."
+msgid "Mr. Olympia for people whose muscles mostly just ache."
+msgstr "Mr. Olympia pro ty, kdo ze svalů znají hlavně svalovku."
