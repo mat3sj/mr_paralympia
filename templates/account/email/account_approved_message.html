@@ -1,0 +1,9 @@
+{% extends "emails/layout.html" %}
+{% load i18n emails %}
+{% block preheader %}{% trans "Your account is approved, you can join the challenge." %}{% endblock %}
+{% block heading %}{% trans "Welcome among the losers" %}{% endblock %}
+{% block content %}
+  <p class="text" style="{{ p }}{{ font }}">{% trans "An admin approved your account. Join the challenge and pay the entry fee. You can log exercise once an admin confirms the payment." %}</p>
+{% endblock %}
+{% block action %}{% absolute_url 'home' as url %}{% trans "Go to the challenge" as label %}{% include "emails/_button.html" %}{% endblock %}
+{% block note %}<p class="muted line" style="{{ note }}{{ font }}">{% trans "Paralympians train for years. You only have to last until spring." %}</p>{% endblock %}

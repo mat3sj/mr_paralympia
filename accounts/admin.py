@@ -28,5 +28,5 @@ class UserAdmin(DjangoUserAdmin):
         for user in users:
             user.is_approved = True
             user.save(update_fields=['is_approved'])
-            send_approval_email(request, user)
+            send_approval_email(user)
         self.message_user(request, f'Users approved: {len(users)}.')

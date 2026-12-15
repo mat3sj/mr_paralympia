@@ -8,6 +8,10 @@ Kdo zůstane poslední, je Mr. Paralympia.
 
 - Registrace e-mailem a heslem (s ověřením e-mailu a Cloudflare Turnstile proti botům) nebo přes Google.
   Každý nový účet musí schválit admin.
+- E-maily (ověření adresy, nové heslo, schválení účtu, upozornění adminům) vypadají jako přihlašovací stránka:
+  rám je `templates/emails/layout.html`, jednotlivé e-maily jsou v `templates/account/email/`. Ty od allauth
+  přepisují jeho šablony pod stejnými jmény, vlastní posílá `accounts/emails.py`. Každý má i textovou verzi
+  a odkazy v nich staví `SITE_URL` (bez něj `https://` a první z `DJANGO_ALLOWED_HOSTS`).
 - Hráč se přihlásí do výzvy, zaplatí startovné přes QR Platbu a zapisovat může, až admin platbu potvrdí.
 - Denní minimum = `base_points + daily_increment × (den − 1)`. Během adaptace se nesplnění netrestá,
   potom je každý den pod minimem (i prázdný) strike. Den jde upravovat ještě `edit_days` dní,

@@ -1,0 +1,12 @@
+{% load emails %}{% autoescape off %}{% block heading %}{% endblock %}
+
+{% block content %}{% endblock %}
+
+{% block action %}{% endblock %}
+
+{% block note %}{% endblock %}
+
+--
+Mr. Paralympia
+{% absolute_url 'home' %}
+{% endautoescape %}
