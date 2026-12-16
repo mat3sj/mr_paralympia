@@ -2,6 +2,7 @@ import http.client
 import io
 import json
 import logging
+import re
 import urllib.parse
 import urllib.request
 
@@ -62,15 +63,19 @@ def shrink_photo(uploaded_file):
 class ProfileForm(forms.ModelForm):
     class Meta:
         model = User
-        fields = ['photo', 'first_name', 'last_name', 'birth_year', 'hometown', 'job', 'hobbies', 'language']
+        fields = [
+            'photo', 'first_name', 'last_name', 'birth_year', 'hometown', 'job', 'hobbies', 'contact_method', 'phone',
+            'language',
+        ]
         widgets = {
             'photo': forms.FileInput(attrs={'accept': 'image/*'}),
             'birth_year': forms.NumberInput(attrs={'inputmode': 'numeric'}),
+            'phone': forms.TextInput(attrs={'type': 'tel', 'autocomplete': 'tel', 'placeholder': '+420 777 123 456'}),
         }
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        for field_name in ['first_name', 'last_name', 'birth_year']:
+        for field_name in ['first_name', 'last_name', 'birth_year', 'contact_method']:
             self.fields[field_name].required = True
 
     def clean_birth_year(self):
@@ -78,6 +83,20 @@ class ProfileForm(forms.ModelForm):
         if not 1900 <= birth_year <= timezone.localdate().year:
             raise forms.ValidationError(_('Enter a real year of birth.'))
         return birth_year
+
+    def clean_phone(self):
+        """Spaces and dashes go; what is left is an optional + and 9 to 15 digits."""
+        phone = re.sub(r'[\s\-/()]', '', self.cleaned_data['phone'])
+        if phone and not re.fullmatch(r'\+?\d{9,15}', phone):
+            raise forms.ValidationError(_('Enter a phone number, e.g. +420 777 123 456.'))
+        return phone
+
+    def clean(self):
+        cleaned_data = super().clean()
+        needs_phone = cleaned_data.get('contact_method') in User.PHONE_CONTACT_METHODS
+        if needs_phone and not cleaned_data.get('phone') and 'phone' not in self.errors:
+            self.add_error('phone', _('WhatsApp and SMS need a phone number.'))
+        return cleaned_data
 
     def clean_photo(self):
         photo = self.cleaned_data['photo']

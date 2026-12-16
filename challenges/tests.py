@@ -299,6 +299,7 @@ class WarmupTests(TestCase):
             first_name='Anna',
             last_name='Nová',
             birth_year=1990,
+            contact_method='email',
         )
         self.participant = Participant.objects.create(
             challenge=self.challenge,

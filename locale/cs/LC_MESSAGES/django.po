@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 09:39+0100\n"
+"POT-Creation-Date: 2026-12-16 11:12+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,44 +18,60 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=(n == 1 && n % 1 == 0) ? 0 : (n >= 2 && n "
 "<= 4 && n % 1 == 0) ? 1: (n % 1 != 0 ) ? 2 : 3;\n"
 
-#: accounts/forms.py:46
+#: accounts/forms.py:47
 msgid "The anti-bot check failed. Reload the page and try again."
 msgstr ""
 "Ověření proti botům se nepovedlo. Načti stránku znovu a zkus to ještě jednou."
 
-#: accounts/forms.py:79
+#: accounts/forms.py:84
 msgid "Enter a real year of birth."
 msgstr "Zadej skutečný rok narození."
 
-#: accounts/models.py:49
+#: accounts/forms.py:91
+msgid "Enter a phone number, e.g. +420 777 123 456."
+msgstr "Zadej telefonní číslo, třeba +420 777 123 456."
+
+#: accounts/forms.py:98
+msgid "WhatsApp and SMS need a phone number."
+msgstr "Na WhatsApp a SMS potřebujeme telefonní číslo."
+
+#: accounts/models.py:50 accounts/models.py:56
 msgid "email"
 msgstr "e-mail"
 
-#: accounts/models.py:50
+#: accounts/models.py:57
 msgid "year of birth"
 msgstr "rok narození"
 
-#: accounts/models.py:51
+#: accounts/models.py:58
 msgid "where I am from"
 msgstr "odkud jsem"
 
-#: accounts/models.py:52
+#: accounts/models.py:59
 msgid "job"
 msgstr "práce"
 
-#: accounts/models.py:53
+#: accounts/models.py:60
 msgid "hobbies"
 msgstr "koníčky"
 
-#: accounts/models.py:54
+#: accounts/models.py:61
 msgid "photo"
 msgstr "fotka"
 
-#: accounts/models.py:55
+#: accounts/models.py:62
 msgid "language"
 msgstr "jazyk"
 
-#: accounts/models.py:56 templates/accounts/_account_status.html:1
+#: accounts/models.py:65
+msgid "preferred way of contact"
+msgstr "preferovaný způsob komunikace"
+
+#: accounts/models.py:67
+msgid "phone number"
+msgstr "telefonní číslo"
+
+#: accounts/models.py:68 templates/accounts/_account_status.html:1
 msgid "approved"
 msgstr "schválen"
 
@@ -534,6 +550,10 @@ msgid "User"
 msgstr "Uživatel"
 
 #: templates/accounts/manage_users.html:26
+msgid "Contact"
+msgstr "Kontakt"
+
+#: templates/accounts/manage_users.html:26
 msgid "Current challenge"
 msgstr "Aktuální výzva"
 
@@ -545,24 +565,24 @@ msgstr "Registrace"
 msgid "Last sign-in"
 msgstr "Poslední přihlášení"
 
-#: templates/accounts/manage_users.html:37
+#: templates/accounts/manage_users.html:38
 msgid "plays, paid"
 msgstr "hraje, zaplaceno"
 
-#: templates/accounts/manage_users.html:38
+#: templates/accounts/manage_users.html:39
 msgid "joined, not paid"
 msgstr "přihlášen, nezaplaceno"
 
-#: templates/accounts/manage_users.html:48
+#: templates/accounts/manage_users.html:49
 #, python-format
 msgid "Delete %(email)s and everything they logged?"
 msgstr "Smazat %(email)s a všechno, co zapsal?"
 
-#: templates/accounts/manage_users.html:48
+#: templates/accounts/manage_users.html:49
 msgid "Delete"
 msgstr "Smazat"
 
-#: templates/accounts/manage_users.html:54
+#: templates/accounts/manage_users.html:55
 msgid "Nobody here."
 msgstr "Nikdo tu není."
 
@@ -584,11 +604,11 @@ msgstr "Řekni ostatním, kdo jsi"
 
 #: templates/accounts/profile.html:9
 msgid ""
-"Name and year of birth are required. The rest shows up when someone hovers "
-"over your name."
+"Name, year of birth and the way of contact are required. The rest shows up "
+"when someone hovers over your name."
 msgstr ""
-"Jméno a rok narození jsou povinné. Zbytek se ukáže, když někdo najede na "
-"tvoje jméno."
+"Jméno, rok narození a způsob komunikace jsou povinné. Zbytek se ukáže, když "
+"někdo najede na tvoje jméno."
 
 #: templates/accounts/profile.html:17
 msgid "Photo"
@@ -623,14 +643,32 @@ msgid "Hobbies"
 msgstr "Koníčky"
 
 #: templates/accounts/profile.html:34
+msgid "Way of contact"
+msgstr "Způsob komunikace"
+
+#: templates/accounts/profile.html:35
+msgid "Phone number"
+msgstr "Telefonní číslo"
+
+#: templates/accounts/profile.html:37
+msgid ""
+"Only admins see these, to let you know what's going on in the challenge. "
+"WhatsApp and SMS need a phone number, email goes to the address you sign in "
+"with."
+msgstr ""
+"Tohle vidí jen admini, aby ti dali vědět, co se ve výzvě děje. Žádný spam, "
+"slibujeme. Na WhatsApp a SMS potřebujeme telefon, e-mail půjde na adresu, "
+"kterou se přihlašuješ."
+
+#: templates/accounts/profile.html:39
 msgid "Language"
 msgstr "Jazyk"
 
-#: templates/accounts/profile.html:35
+#: templates/accounts/profile.html:40
 msgid "Saved to your account. Browser and system settings are ignored."
 msgstr "Uloží se k účtu. Nastavení prohlížeče ani systému se nebere v potaz."
 
-#: templates/accounts/profile.html:37
+#: templates/accounts/profile.html:42
 msgid "Save profile"
 msgstr "Uložit profil"
 

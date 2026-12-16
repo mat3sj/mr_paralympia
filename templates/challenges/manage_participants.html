@@ -18,7 +18,7 @@
         {% include "partials/avatar.html" %}
         <div class="name">
           <b>{{ user }}</b>
-          <small>{{ user.email }} · {{ user.date_joined|date:"j. n. H:i" }}{% if user.birth_year %} · {{ user.birth_year }}{% endif %}{% if user.hometown %} · {{ user.hometown }}{% endif %}</small>
+          <small>{{ user.email }} · {{ user.date_joined|date:"j. n. H:i" }}{% if user.birth_year %} · {{ user.birth_year }}{% endif %}{% if user.hometown %} · {{ user.hometown }}{% endif %}{% if user.contact_method %} · {% include "accounts/_contact.html" %}{% endif %}</small>
         </div>
         <form method="post">
           {% csrf_token %}

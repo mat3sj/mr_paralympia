@@ -44,6 +44,13 @@ class User(AbstractUser):
         ('cs', 'Čeština'),
         ('en', 'English'),
     ]
+    CONTACT_METHOD_CHOICES = [
+        ('whatsapp', 'WhatsApp'),
+        ('sms', 'SMS'),
+        ('email', _('email')),
+    ]
+    # Contact methods that need a phone number; email uses the address the user signs in with.
+    PHONE_CONTACT_METHODS = ['whatsapp', 'sms']
 
     username = None
     email = models.EmailField(_('email'), unique=True)
@@ -53,6 +60,11 @@ class User(AbstractUser):
     hobbies = models.CharField(_('hobbies'), max_length=300, blank=True)
     photo = models.ImageField(_('photo'), upload_to=random_photo_path, blank=True)
     language = models.CharField(_('language'), max_length=2, choices=LANGUAGE_CHOICES, default='cs')
+    # How admins reach the player; only admins see it.
+    contact_method = models.CharField(
+        _('preferred way of contact'), max_length=10, choices=CONTACT_METHOD_CHOICES, blank=True,
+    )
+    phone = models.CharField(_('phone number'), max_length=20, blank=True)
     is_approved = models.BooleanField(_('approved'), default=False)
 
     USERNAME_FIELD = 'email'
@@ -76,7 +88,7 @@ class User(AbstractUser):
 
     @property
     def has_complete_profile(self):
-        return bool(self.first_name and self.last_name and self.birth_year)
+        return bool(self.first_name and self.last_name and self.birth_year and self.contact_method)
 
     @property
     def has_app_access(self):

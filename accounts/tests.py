@@ -157,3 +157,58 @@ class AdminLoginTests(TestCase):
         response = self.client.get('/admin/login/', {'next': '/admin/'})
 
         self.assertRedirects(response, reverse('home'), fetch_redirect_response=False)
+
+
+class ContactMethodTests(TestCase):
+    """The profile asks how admins should reach the player; WhatsApp and SMS need a phone number."""
+
+    def setUp(self):
+        self.anna = get_user_model().objects.create_user(
+            'anna@example.cz', is_approved=True, first_name='Anna', last_name='Nová', birth_year=1990, language='en',
+        )
+        EmailAddress.objects.create(user=self.anna, email=self.anna.email, verified=True, primary=True)
+        self.client.force_login(self.anna)
+
+    def save_profile(self, **fields):
+        data = {'first_name': 'Anna', 'last_name': 'Nová', 'birth_year': 1990, 'language': 'en', **fields}
+        return self.client.post(reverse('profile'), data)
+
+    def test_a_profile_without_it_is_not_complete(self):
+        response = self.client.get(reverse('home'))
+
+        self.assertRedirects(response, reverse('profile'), fetch_redirect_response=False)
+
+    def test_is_required(self):
+        response = self.save_profile()
+
+        self.assertEqual(list(response.context['form'].errors), ['contact_method'])
+
+    def test_whatsapp_and_sms_need_a_phone_number(self):
+        for method in ['whatsapp', 'sms']:
+            with self.subTest(method=method):
+                response = self.save_profile(contact_method=method)
+                self.assertFormError(response.context['form'], 'phone', 'WhatsApp and SMS need a phone number.')
+
+    def test_email_needs_no_phone_number(self):
+        self.save_profile(contact_method='email')
+
+        self.anna.refresh_from_db()
+        self.assertEqual((self.anna.contact_method, self.anna.phone), ('email', ''))
+        self.assertTrue(self.anna.has_app_access)
+
+    def test_keeps_the_phone_number_without_spaces(self):
+        self.save_profile(contact_method='whatsapp', phone='+420 777 123-456')
+
+        self.anna.refresh_from_db()
+        self.assertEqual((self.anna.contact_method, self.anna.phone), ('whatsapp', '+420777123456'))
+
+    def test_refuses_what_is_not_a_phone_number(self):
+        response = self.save_profile(contact_method='sms', phone='call me')
+
+        self.assertFormError(response.context['form'], 'phone', 'Enter a phone number, e.g. +420 777 123 456.')
+
+    def test_admins_see_it_in_the_users_list(self):
+        self.save_profile(contact_method='whatsapp', phone='+420777123456')
+        self.client.force_login(get_user_model().objects.create_superuser('admin@example.cz'))
+
+        self.assertContains(self.client.get(reverse('manage_users')), 'WhatsApp +420777123456')
