@@ -38,6 +38,12 @@ class ChallengeMigrationTests(TestCase):
     def test_2027_starts_on_new_years_day(self):
         self.assertEqual(Challenge.objects.get(name='Výzva 2027').start_date, datetime.date(2027, 1, 1))
 
+    def test_2027_costs_60_with_the_split_in_the_rules(self):
+        challenge = Challenge.objects.get(name='Výzva 2027')
+        self.assertEqual(challenge.entry_fee, 60)
+        self.assertIn('startovné 60 Kč. Z toho 50 Kč jde do výhry pro vítěze a 10 Kč na provoz', challenge.rules_cs)
+        self.assertIn('60 CZK entry fee. 50 CZK of it goes to the winner and 10 CZK to running', challenge.rules_en)
+
 
 class EntryPointsTests(TestCase):
     def test_whole_points_round_down(self):
