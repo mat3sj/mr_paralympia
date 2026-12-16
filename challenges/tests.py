@@ -29,6 +29,7 @@ class ExerciseMigrationTests(TestCase):
             ('dips', Decimal(3), 'reps', False),
             ('plank', Decimal('0.2'), 's', False),
             ('calfraises', Decimal('0.5'), 'reps', True),
+            ('burpees', Decimal(3), 'reps', False),
             ('running', Decimal(20), 'km', False),
         ])
 
