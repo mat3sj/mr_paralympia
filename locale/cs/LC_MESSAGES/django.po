@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 11:12+0100\n"
+"POT-Creation-Date: 2026-12-16 11:30+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -40,38 +40,42 @@ msgid "email"
 msgstr "e-mail"
 
 #: accounts/models.py:57
+msgid "nickname"
+msgstr "přezdívka"
+
+#: accounts/models.py:58
 msgid "year of birth"
 msgstr "rok narození"
 
-#: accounts/models.py:58
+#: accounts/models.py:59
 msgid "where I am from"
 msgstr "odkud jsem"
 
-#: accounts/models.py:59
+#: accounts/models.py:60
 msgid "job"
 msgstr "práce"
 
-#: accounts/models.py:60
+#: accounts/models.py:61
 msgid "hobbies"
 msgstr "koníčky"
 
-#: accounts/models.py:61
+#: accounts/models.py:62
 msgid "photo"
 msgstr "fotka"
 
-#: accounts/models.py:62
+#: accounts/models.py:63
 msgid "language"
 msgstr "jazyk"
 
-#: accounts/models.py:65
+#: accounts/models.py:66
 msgid "preferred way of contact"
 msgstr "preferovaný způsob komunikace"
 
-#: accounts/models.py:67
+#: accounts/models.py:68
 msgid "phone number"
 msgstr "telefonní číslo"
 
-#: accounts/models.py:68 templates/accounts/_account_status.html:1
+#: accounts/models.py:69 templates/accounts/_account_status.html:1
 msgid "approved"
 msgstr "schválen"
 
@@ -627,30 +631,40 @@ msgid "Last name"
 msgstr "Příjmení"
 
 #: templates/accounts/profile.html:28
+msgid "Nickname"
+msgstr "Přezdívka"
+
+#: templates/accounts/profile.html:29
+msgid ""
+"Shows in the board instead of your name. Arnold had the Austrian Oak; what's "
+"yours?"
+msgstr "V tabulce se ukáže místo jména. Arnold byl Rakouský dub, co ty?"
+
+#: templates/accounts/profile.html:33
 msgid "Year of birth"
 msgstr "Rok narození"
 
-#: templates/accounts/profile.html:29
+#: templates/accounts/profile.html:34
 msgid "Where I am from"
 msgstr "Odkud jsem"
 
-#: templates/accounts/profile.html:31 templates/challenges/board.html:58
+#: templates/accounts/profile.html:36 templates/challenges/board.html:58
 msgid "Job"
 msgstr "Práce"
 
-#: templates/accounts/profile.html:32 templates/challenges/board.html:59
+#: templates/accounts/profile.html:37 templates/challenges/board.html:59
 msgid "Hobbies"
 msgstr "Koníčky"
 
-#: templates/accounts/profile.html:34
+#: templates/accounts/profile.html:39
 msgid "Way of contact"
 msgstr "Způsob komunikace"
 
-#: templates/accounts/profile.html:35
+#: templates/accounts/profile.html:40
 msgid "Phone number"
 msgstr "Telefonní číslo"
 
-#: templates/accounts/profile.html:37
+#: templates/accounts/profile.html:42
 msgid ""
 "Only admins see these, to let you know what's going on in the challenge. "
 "WhatsApp and SMS need a phone number, email goes to the address you sign in "
@@ -660,15 +674,15 @@ msgstr ""
 "slibujeme. Na WhatsApp a SMS potřebujeme telefon, e-mail půjde na adresu, "
 "kterou se přihlašuješ."
 
-#: templates/accounts/profile.html:39
+#: templates/accounts/profile.html:44
 msgid "Language"
 msgstr "Jazyk"
 
-#: templates/accounts/profile.html:40
+#: templates/accounts/profile.html:45
 msgid "Saved to your account. Browser and system settings are ignored."
 msgstr "Uloží se k účtu. Nastavení prohlížeče ani systému se nebere v potaz."
 
-#: templates/accounts/profile.html:42
+#: templates/accounts/profile.html:47
 msgid "Save profile"
 msgstr "Uložit profil"
 
