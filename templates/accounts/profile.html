@@ -6,7 +6,7 @@
 {% block main %}
 {% if not user.has_complete_profile %}
   <h1>{% trans "Tell the others who you are" %}</h1>
-  <p class="hint">{% trans "Name and year of birth are required. The rest shows up when someone hovers over your name." %}</p>
+  <p class="hint">{% trans "Name, year of birth and the way of contact are required. The rest shows up when someone hovers over your name." %}</p>
 {% endif %}
 <form class="form" method="post" enctype="multipart/form-data">
   {% csrf_token %}
@@ -30,6 +30,11 @@
   </div>
   <div class="field"><label for="{{ form.job.id_for_label }}">{% trans "Job" %}</label>{{ form.job }}{{ form.job.errors }}</div>
   <div class="field"><label for="{{ form.hobbies.id_for_label }}">{% trans "Hobbies" %}</label>{{ form.hobbies }}{{ form.hobbies.errors }}</div>
+  <div class="two-fields">
+    <div class="field"><label for="{{ form.contact_method.id_for_label }}">{% trans "Way of contact" %} <span class="required">*</span></label>{{ form.contact_method }}{{ form.contact_method.errors }}</div>
+    <div class="field"><label for="{{ form.phone.id_for_label }}">{% trans "Phone number" %}</label>{{ form.phone }}{{ form.phone.errors }}</div>
+  </div>
+  <p class="hint">{% trans "Only admins see these, to let you know what's going on in the challenge. WhatsApp and SMS need a phone number, email goes to the address you sign in with." %}</p>
   <div class="field">
     <label for="{{ form.language.id_for_label }}">{% trans "Language" %}</label>{{ form.language }}
     <span class="hint">{% trans "Saved to your account. Browser and system settings are ignored." %}</span>

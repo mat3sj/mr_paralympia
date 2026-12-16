@@ -15,6 +15,7 @@ class UserAdmin(DjangoUserAdmin):
     fieldsets = [
         (None, {'fields': ['email', 'password']}),
         ('Profile', {'fields': ['first_name', 'last_name', 'birth_year', 'hometown', 'job', 'hobbies', 'photo', 'language']}),
+        ('Contact', {'fields': ['contact_method', 'phone']}),
         ('Access', {'fields': ['is_approved', 'is_active', 'is_staff', 'is_superuser', 'groups', 'user_permissions']}),
         ('Dates', {'fields': ['last_login', 'date_joined']}),
     ]

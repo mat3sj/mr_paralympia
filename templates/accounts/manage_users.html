@@ -23,7 +23,7 @@
     <p class="hint" style="padding:10px 14px 0">{% trans "An account whose email was never confirmed can't sign in; most of them are spam bots. Deleting an account deletes everything it logged." %}</p>
     <div style="overflow-x:auto">
       <table class="participants users">
-        <tr><th>{% trans "User" %}</th><th>{% trans "Status" %}</th><th>{% trans "Current challenge" %}</th><th>{% trans "Registered" %}</th><th>{% trans "Last sign-in" %}</th><th></th></tr>
+        <tr><th>{% trans "User" %}</th><th>{% trans "Contact" %}</th><th>{% trans "Status" %}</th><th>{% trans "Current challenge" %}</th><th>{% trans "Registered" %}</th><th>{% trans "Last sign-in" %}</th><th></th></tr>
         {% for listed_user in users %}
           <tr>
             <td>
@@ -32,6 +32,7 @@
                 <div><b>{{ listed_user }}</b>{% if listed_user.get_full_name %}<small>{{ listed_user.email }}</small>{% endif %}</div>
               </div>
             </td>
+            <td>{% include "accounts/_contact.html" with user=listed_user %}</td>
             <td>{% include "accounts/_account_status.html" with status=listed_user.status pill=True %}</td>
             <td>
               {% if listed_user.has_paid %}<span class="pill ok">{% trans "plays, paid" %}</span>
@@ -51,7 +52,7 @@
             </td>
           </tr>
         {% empty %}
-          <tr><td colspan="6" class="hint">{% trans "Nobody here." %}</td></tr>
+          <tr><td colspan="7" class="hint">{% trans "Nobody here." %}</td></tr>
         {% endfor %}
       </table>
     </div>

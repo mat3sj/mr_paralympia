@@ -217,7 +217,7 @@ table.board { border-collapse: separate; border-spacing: 0; font-size: 13px; wid
 
 /* Forms */
 .form { display: grid; gap: 12px; max-width: 560px; }
-.field { display: grid; gap: 4px; }
+.field { display: grid; gap: 4px; align-content: start; }
 .field label { font-size: 13px; font-weight: 700; }
 .field .required { color: var(--danger); }
 .field input, .field select, .field textarea,

@@ -1,0 +1,1 @@
+{% load i18n %}{% if user.contact_method %}{{ user.get_contact_method_display }}{% if user.contact_method in user.PHONE_CONTACT_METHODS %} {{ user.phone }}{% endif %}{% else %}<span class="hint">–</span>{% endif %}
