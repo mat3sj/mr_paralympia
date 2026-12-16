@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 12:42+0100\n"
+"POT-Creation-Date: 2026-12-16 09:39+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -58,13 +58,17 @@ msgstr ""
 msgid "approved"
 msgstr ""
 
-#: accounts/views.py:27
+#: accounts/views.py:29
 msgid "Profile saved."
 msgstr ""
 
-#: accounts/views.py:79
+#: accounts/views.py:81
 #, python-format
 msgid "Account %(email)s deleted."
+msgstr ""
+
+#: accounts/views.py:119
+msgid "Django admin is for admins only."
 msgstr ""
 
 #: challenges/models.py:13
