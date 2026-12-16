@@ -54,6 +54,7 @@ class User(AbstractUser):
 
     username = None
     email = models.EmailField(_('email'), unique=True)
+    nickname = models.CharField(_('nickname'), max_length=30, blank=True)
     birth_year = models.PositiveSmallIntegerField(_('year of birth'), null=True, blank=True)
     hometown = models.CharField(_('where I am from'), max_length=100, blank=True)
     job = models.CharField(_('job'), max_length=100, blank=True)
@@ -77,6 +78,11 @@ class User(AbstractUser):
 
     def __str__(self):
         return self.get_full_name() or self.email
+
+    @property
+    def display_name(self):
+        """The nickname where players are listed, else the name."""
+        return self.nickname or str(self)
 
     @property
     def initials(self):

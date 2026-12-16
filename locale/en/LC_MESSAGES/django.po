@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 11:12+0100\n"
+"POT-Creation-Date: 2026-12-16 11:30+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -39,38 +39,42 @@ msgid "email"
 msgstr ""
 
 #: accounts/models.py:57
-msgid "year of birth"
+msgid "nickname"
 msgstr ""
 
 #: accounts/models.py:58
-msgid "where I am from"
+msgid "year of birth"
 msgstr ""
 
 #: accounts/models.py:59
-msgid "job"
+msgid "where I am from"
 msgstr ""
 
 #: accounts/models.py:60
-msgid "hobbies"
+msgid "job"
 msgstr ""
 
 #: accounts/models.py:61
-msgid "photo"
+msgid "hobbies"
 msgstr ""
 
 #: accounts/models.py:62
+msgid "photo"
+msgstr ""
+
+#: accounts/models.py:63
 msgid "language"
 msgstr ""
 
-#: accounts/models.py:65
+#: accounts/models.py:66
 msgid "preferred way of contact"
 msgstr ""
 
-#: accounts/models.py:67
+#: accounts/models.py:68
 msgid "phone number"
 msgstr ""
 
-#: accounts/models.py:68 templates/accounts/_account_status.html:1
+#: accounts/models.py:69 templates/accounts/_account_status.html:1
 msgid "approved"
 msgstr ""
 
@@ -606,45 +610,55 @@ msgid "Last name"
 msgstr ""
 
 #: templates/accounts/profile.html:28
-msgid "Year of birth"
+msgid "Nickname"
 msgstr ""
 
 #: templates/accounts/profile.html:29
-msgid "Where I am from"
+msgid ""
+"Shows in the board instead of your name. Arnold had the Austrian Oak; what's "
+"yours?"
 msgstr ""
 
-#: templates/accounts/profile.html:31 templates/challenges/board.html:58
-msgid "Job"
-msgstr ""
-
-#: templates/accounts/profile.html:32 templates/challenges/board.html:59
-msgid "Hobbies"
+#: templates/accounts/profile.html:33
+msgid "Year of birth"
 msgstr ""
 
 #: templates/accounts/profile.html:34
+msgid "Where I am from"
+msgstr ""
+
+#: templates/accounts/profile.html:36 templates/challenges/board.html:58
+msgid "Job"
+msgstr ""
+
+#: templates/accounts/profile.html:37 templates/challenges/board.html:59
+msgid "Hobbies"
+msgstr ""
+
+#: templates/accounts/profile.html:39
 msgid "Way of contact"
 msgstr ""
 
-#: templates/accounts/profile.html:35
+#: templates/accounts/profile.html:40
 msgid "Phone number"
 msgstr ""
 
-#: templates/accounts/profile.html:37
+#: templates/accounts/profile.html:42
 msgid ""
 "Only admins see these, to let you know what's going on in the challenge. "
 "WhatsApp and SMS need a phone number, email goes to the address you sign in "
 "with."
 msgstr ""
 
-#: templates/accounts/profile.html:39
+#: templates/accounts/profile.html:44
 msgid "Language"
 msgstr ""
 
-#: templates/accounts/profile.html:40
+#: templates/accounts/profile.html:45
 msgid "Saved to your account. Browser and system settings are ignored."
 msgstr ""
 
-#: templates/accounts/profile.html:42
+#: templates/accounts/profile.html:47
 msgid "Save profile"
 msgstr ""
 

@@ -24,6 +24,11 @@
     <div class="field"><label for="{{ form.first_name.id_for_label }}">{% trans "First name" %} <span class="required">*</span></label>{{ form.first_name }}{{ form.first_name.errors }}</div>
     <div class="field"><label for="{{ form.last_name.id_for_label }}">{% trans "Last name" %} <span class="required">*</span></label>{{ form.last_name }}{{ form.last_name.errors }}</div>
   </div>
+  <div class="field">
+    <label for="{{ form.nickname.id_for_label }}">{% trans "Nickname" %}</label>{{ form.nickname }}
+    <span class="hint">{% trans "Shows in the board instead of your name. Arnold had the Austrian Oak; what's yours?" %}</span>
+    {{ form.nickname.errors }}
+  </div>
   <div class="two-fields">
     <div class="field"><label for="{{ form.birth_year.id_for_label }}">{% trans "Year of birth" %} <span class="required">*</span></label>{{ form.birth_year }}{{ form.birth_year.errors }}</div>
     <div class="field"><label for="{{ form.hometown.id_for_label }}">{% trans "Where I am from" %}</label>{{ form.hometown }}{{ form.hometown.errors }}</div>

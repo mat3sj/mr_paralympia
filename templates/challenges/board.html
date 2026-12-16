@@ -47,11 +47,11 @@
               <td class="who">
                 <button type="button" data-tip>
                   {% include "partials/avatar.html" %}
-                  <span><b>{{ user }}</b><small>{{ user.hometown }}</small></span>
+                  <span><b>{{ user.display_name }}</b><small>{{ user.hometown }}</small></span>
                   <template class="tip-content">
                     <div class="bio">
                       {% include "partials/avatar.html" %}
-                      <div><h4>{{ user }}</h4><span class="hint">{% blocktrans with year=user.birth_year %}born {{ year }}{% endblocktrans %}</span></div>
+                      <div><h4>{{ user }}{% if user.nickname %} „{{ user.nickname }}“{% endif %}</h4><span class="hint">{% blocktrans with year=user.birth_year %}born {{ year }}{% endblocktrans %}</span></div>
                     </div>
                     <dl>
                       <dt>{% trans "From" %}</dt><dd>{{ user.hometown|default:"–" }}</dd>
@@ -70,7 +70,7 @@
                     <button type="button" class="cell {{ cell.state }}" data-tip>
                       {% if cell.entries %}{{ cell.points|floatformat:"0" }}{% else %}–{% endif %}
                       <template class="tip-content">
-                        <h4>{{ user }} · {% if cell.column.is_warmup %}{% trans "warm-up" %}{% else %}{% blocktrans with number=cell.column.day_number %}day {{ number }}{% endblocktrans %}{% endif %} ({{ cell.column.date|date:"j. n." }})</h4>
+                        <h4>{{ user.display_name }} · {% if cell.column.is_warmup %}{% trans "warm-up" %}{% else %}{% blocktrans with number=cell.column.day_number %}day {{ number }}{% endblocktrans %}{% endif %} ({{ cell.column.date|date:"j. n." }})</h4>
                         {% if cell.entries %}
                           <table>
                             {% for entry in cell.entries %}

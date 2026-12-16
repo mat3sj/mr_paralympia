@@ -64,7 +64,7 @@ class ProfileForm(forms.ModelForm):
     class Meta:
         model = User
         fields = [
-            'photo', 'first_name', 'last_name', 'birth_year', 'hometown', 'job', 'hobbies', 'contact_method', 'phone',
+            'photo', 'first_name', 'last_name', 'nickname', 'birth_year', 'hometown', 'job', 'hobbies', 'contact_method', 'phone',
             'language',
         ]
         widgets = {

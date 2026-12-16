@@ -365,3 +365,13 @@ class WarmupTests(TestCase):
         self.assertTrue(all(column['is_warmup'] and column['minimum'] == 10 for column in columns))
         cells = response.context['rows'][0]['cells']
         self.assertEqual([cell['state'] for cell in cells[:2]], ['ok', 'warmup'])
+
+    def test_board_shows_the_nickname_instead_of_the_name(self):
+        self.assertContains(self.client.get(reverse('board')), '<b>Anna Nová</b>')
+
+        self.anna.nickname = 'Kulturistka'
+        self.anna.save(update_fields=['nickname'])
+
+        response = self.client.get(reverse('board'))
+        self.assertContains(response, '<b>Kulturistka</b>')
+        self.assertContains(response, '<h4>Anna Nová „Kulturistka“</h4>')
