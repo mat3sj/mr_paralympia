@@ -124,3 +124,36 @@ class EmailTests(TestCase):
         self.assertEqual((message.to, message.subject), (['anna@example.cz'], 'Your account is approved'))
         self.assertIn('Go to the challenge: https://paralympia.example.cz/', message.body)
         self.assertIn('href="https://paralympia.example.cz/"', html_of(message))
+
+
+class AdminLoginTests(TestCase):
+    """Django admin signs in on the app's sign-in page, which has the Google button."""
+
+    def test_sends_anonymous_visitors_to_the_apps_sign_in_page(self):
+        response = self.client.get('/admin/')
+        response = self.client.get(response.url)
+
+        self.assertRedirects(response, '/accounts/login/?next=/admin/', fetch_redirect_response=False)
+
+    def test_takes_admins_on_to_where_they_were_going(self):
+        self.client.force_login(get_user_model().objects.create_superuser('admin@example.cz'))
+
+        response = self.client.get('/admin/login/', {'next': '/admin/accounts/user/'})
+
+        self.assertRedirects(response, '/admin/accounts/user/', fetch_redirect_response=False)
+
+    def test_never_leaves_the_site(self):
+        self.client.force_login(get_user_model().objects.create_superuser('admin@example.cz'))
+
+        response = self.client.get('/admin/login/', {'next': 'https://evil.example.com/'})
+
+        self.assertRedirects(response, '/admin/', fetch_redirect_response=False)
+
+    def test_sends_users_who_are_not_admins_home(self):
+        user = get_user_model().objects.create_user('anna@example.cz', is_approved=True)
+        EmailAddress.objects.create(user=user, email=user.email, verified=True, primary=True)
+        self.client.force_login(user)
+
+        response = self.client.get('/admin/login/', {'next': '/admin/'})
+
+        self.assertRedirects(response, reverse('home'), fetch_redirect_response=False)
