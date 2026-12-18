@@ -29,6 +29,7 @@ PATHS_ALLOWED_BEFORE_APPROVAL = (
     '/waiting-for-approval/',
     '/language/',
     '/admin/',
+    '/favicon.ico',
     settings.MEDIA_URL,
     settings.STATIC_URL,
 )
