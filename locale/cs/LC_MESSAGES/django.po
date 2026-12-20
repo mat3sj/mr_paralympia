@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 11:30+0100\n"
+"POT-Creation-Date: 2026-12-20 23:11+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -140,59 +140,63 @@ msgstr "pravidla česky"
 msgid "rules in English"
 msgstr "pravidla anglicky"
 
-#: challenges/models.py:104
+#: challenges/models.py:110
 msgid "repetitions"
 msgstr "opakování"
 
-#: challenges/models.py:105
+#: challenges/models.py:111
 msgid "kilometres"
 msgstr "kilometry"
 
-#: challenges/models.py:106
+#: challenges/models.py:112
+msgid "metres"
+msgstr "metry"
+
+#: challenges/models.py:113
 msgid "seconds"
 msgstr "sekundy"
 
-#: challenges/models.py:112
+#: challenges/models.py:119
 msgid "name in Czech"
 msgstr "název česky"
 
-#: challenges/models.py:113
+#: challenges/models.py:120
 msgid "name in English"
 msgstr "název anglicky"
 
-#: challenges/models.py:114
+#: challenges/models.py:121
 msgid "key"
 msgstr ""
 
-#: challenges/models.py:115
+#: challenges/models.py:122
 msgid "points per unit"
 msgstr "body za jednotku"
 
-#: challenges/models.py:116
+#: challenges/models.py:123
 msgid "unit"
 msgstr "jednotka"
 
-#: challenges/models.py:118
+#: challenges/models.py:125
 msgid "whole points only"
 msgstr "jen celé body"
 
-#: challenges/models.py:122
+#: challenges/models.py:129
 msgid "order"
 msgstr "pořadí"
 
-#: challenges/models.py:154
+#: challenges/models.py:163
 msgid "paid"
 msgstr "zaplaceno"
 
-#: challenges/models.py:155
+#: challenges/models.py:164
 msgid "paid at"
 msgstr "zaplaceno dne"
 
-#: challenges/models.py:171
+#: challenges/models.py:180
 msgid "date"
 msgstr "datum"
 
-#: challenges/models.py:172
+#: challenges/models.py:181
 msgid "amount"
 msgstr "množství"
 
@@ -788,6 +792,11 @@ msgstr "b."
 #, python-format
 msgid "%(points)s pts per km"
 msgstr "%(points)s b. za km"
+
+#: templates/challenges/_day_panel.html:75
+#, python-format
+msgid "%(points)s pts per 100 m"
+msgstr "%(points)s b. za 100 m"
 
 #: templates/challenges/_day_panel.html:75
 #, python-format

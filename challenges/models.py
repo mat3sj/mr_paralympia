@@ -99,14 +99,21 @@ class Challenge(models.Model):
         return self.rules_en if get_language() == 'en' else self.rules_cs
 
 
+def format_points(points):
+    """4 or 0,2 in the active language: floatformat would show 0.20 as 0,20."""
+    plain = points.quantize(Decimal(1)) if points == points.to_integral_value() else points.normalize()
+    return formats.number_format(plain)
+
+
 class Exercise(models.Model):
     UNIT_CHOICES = [
         ('reps', _('repetitions')),
         ('km', _('kilometres')),
+        ('m', _('metres')),
         ('s', _('seconds')),
     ]
     # How much the − and + buttons of a day change the amount by.
-    UNIT_2_STEP = {'reps': Decimal(5), 'km': Decimal('0.5'), 's': Decimal(15)}
+    UNIT_2_STEP = {'reps': Decimal(5), 'km': Decimal('0.5'), 'm': Decimal(50), 's': Decimal(15)}
 
     challenge = models.ForeignKey(Challenge, on_delete=models.CASCADE, related_name='exercises')
     name_cs = models.CharField(_('name in Czech'), max_length=50)
@@ -133,10 +140,12 @@ class Exercise(models.Model):
 
     @property
     def points_per_unit_text(self):
-        """4 or 0,2 in the active language: floatformat would show 0.20 as 0,20."""
-        points = self.points_per_unit
-        plain = points.quantize(Decimal(1)) if points == points.to_integral_value() else points.normalize()
-        return formats.number_format(plain)
+        return format_points(self.points_per_unit)
+
+    @property
+    def points_per_100_units_text(self):
+        """For metres, whose single point a metre would read 0,1."""
+        return format_points(self.points_per_unit * 100)
 
     @property
     def step(self):
@@ -144,7 +153,7 @@ class Exercise(models.Model):
 
     @property
     def decimal_places(self):
-        """Kilometres to one decimal place, repetitions and seconds whole."""
+        """Kilometres to one decimal place, repetitions, metres and seconds whole."""
         return 1 if self.unit == 'km' else 0
 
 

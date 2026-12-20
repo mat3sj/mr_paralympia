@@ -30,6 +30,7 @@ class ExerciseMigrationTests(TestCase):
             ('plank', Decimal('0.2'), 's', False),
             ('calfraises', Decimal('0.5'), 'reps', True),
             ('burpees', Decimal(3), 'reps', False),
+            ('swimming', Decimal('0.1'), 'm', False),
             ('running', Decimal(20), 'km', False),
         ])
 
@@ -49,7 +50,11 @@ class EntryPointsTests(TestCase):
     def test_whole_points_round_down(self):
         calf_raises = Exercise.objects.get(challenge__name='Výzva 2027', key='calfraises')
         plank = Exercise.objects.get(challenge__name='Výzva 2027', key='plank')
-        cases = [(calf_raises, '3', 1), (calf_raises, '4', 2), (calf_raises, '1', 0), (plank, '7', Decimal('1.4'))]
+        swimming = Exercise.objects.get(challenge__name='Výzva 2027', key='swimming')
+        cases = [
+            (calf_raises, '3', 1), (calf_raises, '4', 2), (calf_raises, '1', 0), (plank, '7', Decimal('1.4')),
+            (swimming, '1000', 100), (swimming, '25', Decimal('2.5')),
+        ]
         for exercise, amount, points in cases:
             with self.subTest(exercise=exercise.key, amount=amount):
                 self.assertEqual(Entry(exercise=exercise, amount=Decimal(amount)).points, points)
