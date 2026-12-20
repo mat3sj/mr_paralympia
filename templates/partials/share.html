@@ -1,0 +1,14 @@
+{% load i18n emails %}
+{% comment %}
+  An invitation for friends while they can still join. Phones offer their own share sheet (Messenger, WhatsApp, SMS…);
+  elsewhere the page offers WhatsApp and copying the link (static/js/app.js picks which).
+{% endcomment %}
+{% absolute_url 'home' as share_url %}
+{% blocktrans with year=challenge.start_date|date:"Y" date=challenge.last_join_date|date:"j. n." asvar share_text %}I'm in for Mr. Paralympia, an exercise challenge for {{ year }}. Will you join me? Sign-ups until {{ date }}{% endblocktrans %}
+<div class="share" data-share-url="{{ share_url }}" data-share-text="{{ share_text }}">
+  <button type="button" class="btn primary share-native" data-share>{% trans "Invite friends" %}</button>
+  <span class="share-fallback">
+    <a class="btn" href="https://wa.me/?text={{ share_text|urlencode }}%20{{ share_url|urlencode }}" target="_blank" rel="noopener">{% trans "Send on WhatsApp" %}</a>
+    <button type="button" class="btn" data-copy data-copied-text="{% trans 'Link copied' %}">{% trans "Copy the link" %}</button>
+  </span>
+</div>

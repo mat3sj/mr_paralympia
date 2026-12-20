@@ -227,3 +227,13 @@ class FaviconTests(TestCase):
         response = self.client.get('/favicon.ico')
 
         self.assertRedirects(response, '/static/icons/favicon.ico', fetch_redirect_response=False)
+
+
+@override_settings(SITE_URL='https://paralympia.example.cz')
+class LinkPreviewTests(TestCase):
+    def test_signed_out_pages_describe_the_link(self):
+        response = self.client.get(reverse('account_login'))
+
+        self.assertContains(response, '<meta property="og:title" content="Mr. Paralympia">')
+        self.assertContains(response, '<meta property="og:image" content="https://paralympia.example.cz/static/og.jpg">')
+        self.assertContains(response, '<meta property="og:url" content="https://paralympia.example.cz/">')

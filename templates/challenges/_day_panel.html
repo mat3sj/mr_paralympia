@@ -63,6 +63,13 @@
         {% endif %}
       </div>
       <div class="bar"><i id="day-bar" class="{% if points >= minimum %}full{% endif %}" style="width: {{ progress }}%"></i></div>
+      {# Right after today's minimum is the proudest moment to invite someone; it comes with the autosave's answer. #}
+      {% if can_invite and date == today and points >= minimum %}
+        <div class="summary-share">
+          <span class="hint">{% trans "Done for today. Who else should suffer with you?" %}</span>
+          {% include "partials/share.html" %}
+        </div>
+      {% endif %}
     </div>
   </div>
 
