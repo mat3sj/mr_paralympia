@@ -3,6 +3,30 @@ const decimalSeparator = document.documentElement.lang === 'cs' ? ',' : '.';
 const parseNumber = (text) => Math.max(0, parseFloat(text.replace(',', '.')) || 0);
 const formatNumber = (number) => String(Math.round(number * 10) / 10).replace('.', decimalSeparator);
 
+// "Invite friends": the phone's own share sheet where there is one, else WhatsApp and copying the link.
+if (navigator.share) document.documentElement.classList.add('can-share');
+document.addEventListener('click', async (event) => {
+  const button = event.target.closest('[data-share], [data-copy]');
+  if (!button) return;
+  const { shareUrl: url, shareText: text } = button.closest('.share').dataset;
+  if ('share' in button.dataset) {
+    try {
+      await navigator.share({ title: 'Mr. Paralympia', text, url });
+    } catch (error) {
+      // Closing the share sheet rejects too, and needs nothing.
+    }
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(`${text} ${url}`);
+    const label = button.textContent;
+    button.textContent = button.dataset.copiedText;
+    setTimeout(() => { button.textContent = label; }, 2000);
+  } catch (error) {
+    window.prompt('', url);
+  }
+});
+
 document.addEventListener('click', (event) => {
   const button = event.target.closest('[data-step]');
   if (!button) return;

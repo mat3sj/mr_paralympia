@@ -77,6 +77,7 @@ def day_context(scoreboard, form):
         'missing': max(minimum - points, 0),
         'surplus': max(points - minimum, 0),
         'progress': min(int(points * 100 / minimum), 100),
+        'can_invite': scoreboard.today <= challenge.last_join_date,
     }
 
 
@@ -162,6 +163,7 @@ def join(request):
         'participant': participant,
         'can_join': can_join,
         'is_closed': participant is None and not can_join,
+        'can_invite': timezone.localdate() <= challenge.last_join_date,
         'is_warmup': challenge.is_warmup(timezone.localdate()),
         'exercises': challenge.exercises.all(),
         'qr_svg': payment_qr_svg(challenge, request.user),

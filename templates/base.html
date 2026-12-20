@@ -1,4 +1,4 @@
-{% load i18n static %}{% get_current_language as LANGUAGE_CODE %}<!doctype html>
+{% load i18n static emails %}{% get_current_language as LANGUAGE_CODE %}<!doctype html>
 <html lang="{{ LANGUAGE_CODE }}">
 <head>
   <meta charset="utf-8">
@@ -6,6 +6,16 @@
   <meta name="theme-color" content="#3f0e40">
   <title>{% block title %}{% endblock %} · Mr. Paralympia</title>
   {% include "partials/favicon.html" %}
+  {# The link preview in Messenger, WhatsApp and the like, whose crawlers see the page of a signed-out visitor. #}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mr. Paralympia">
+  <meta property="og:title" content="Mr. Paralympia">
+  <meta property="og:description" content="{% trans "Mr. Olympia for people whose muscles mostly just ache." %} {% trans "Schwarzenegger has buns. I'm just dough." %}">
+  <meta property="og:url" content="{% absolute_url 'home' %}">
+  <meta property="og:image" content="{% absolute_static 'og.jpg' %}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap">

@@ -53,6 +53,13 @@
         <p class="hint">{% trans "Scan the QR code in your banking app. Every Czech bank reads it." %}</p>
       {% endif %}
     {% endif %}
+    {% if can_invite %}
+      <div class="invite">
+        <b>{% trans "Better with friends" %}</b>
+        <p class="hint">{% trans "Send the challenge to someone who should finally get moving too." %}</p>
+        {% include "partials/share.html" %}
+      </div>
+    {% endif %}
   </section>
 </div>
 {% endif %}

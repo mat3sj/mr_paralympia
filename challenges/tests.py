@@ -380,3 +380,63 @@ class WarmupTests(TestCase):
         response = self.client.get(reverse('board'))
         self.assertContains(response, '<b>Kulturistka</b>')
         self.assertContains(response, '<h4>Anna Nová „Kulturistka“</h4>')
+
+
+class InviteTests(TestCase):
+    """Players can invite friends while they can still join: on the rules and once today's minimum is done."""
+
+    def setUp(self):
+        Challenge.objects.all().delete()
+        self.challenge = Challenge.objects.create(
+            name='Test',
+            start_date=days_ago(2),
+            first_day_minimum=10,
+            minimum_increment=0,
+            adaptation_days=10,
+            edit_days=5,
+            entry_fee=50,
+            bank_account='670100-2210457032/6210',
+            rules_cs='-',
+            rules_en='-',
+        )
+        self.pushups = Exercise.objects.create(
+            challenge=self.challenge, name_cs='Kliky', name_en='Push-ups', points_per_unit=1,
+        )
+        anna = get_user_model().objects.create_user(
+            'anna@example.cz', is_approved=True, first_name='Anna', last_name='Nová', birth_year=1990,
+            contact_method='email',
+        )
+        self.participant = Participant.objects.create(
+            challenge=self.challenge, user=anna, has_paid=True, paid_at=timezone.now(),
+        )
+        self.client.force_login(anna)
+
+    def log_today(self, amount):
+        Entry.objects.create(participant=self.participant, exercise=self.pushups, date=days_ago(0), amount=amount)
+
+    def close_joining(self):
+        self.challenge.start_date = days_ago(16)
+        self.challenge.save()
+
+    def test_rules_invite_while_joining_is_open(self):
+        self.assertContains(self.client.get(reverse('join')), 'data-share')
+
+        self.close_joining()
+
+        self.assertNotContains(self.client.get(reverse('join')), 'data-share')
+
+    def test_my_day_invites_once_todays_minimum_is_done(self):
+        self.log_today(9)
+        self.assertNotContains(self.client.get(reverse('day')), 'data-share')
+
+        Entry.objects.update(amount=10)
+        response = self.client.get(reverse('day'))
+
+        self.assertContains(response, 'data-share')
+        self.assertContains(response, 'https://wa.me/?text=')
+
+    def test_my_day_stops_inviting_once_joining_is_closed(self):
+        self.close_joining()
+        self.log_today(10)
+
+        self.assertNotContains(self.client.get(reverse('day')), 'data-share')

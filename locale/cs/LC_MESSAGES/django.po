@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 23:11+0100\n"
+"POT-Creation-Date: 2026-12-20 23:55+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -200,19 +200,19 @@ msgstr "datum"
 msgid "amount"
 msgstr "množství"
 
-#: challenges/views.py:158
+#: challenges/views.py:159
 msgid ""
 "You joined. Pay the entry fee; you can log exercise once an admin confirms "
 "it."
 msgstr ""
 "Jsi přihlášený. Zaplať startovné, zapisovat můžeš, jakmile ho admin potvrdí."
 
-#: challenges/views.py:182
+#: challenges/views.py:184
 #, python-format
 msgid "%(user)s approved."
 msgstr "%(user)s schválen."
 
-#: challenges/views.py:186
+#: challenges/views.py:188
 #, python-format
 msgid "Registration %(email)s deleted."
 msgstr "Registrace %(email)s smazána."
@@ -715,6 +715,15 @@ msgstr "Upravit profil"
 msgid "Sign out"
 msgstr "Odhlásit"
 
+#: templates/base.html:13 templates/layouts/entrance.html:6
+msgid "Mr. Olympia for people whose muscles mostly just ache."
+msgstr "Mr. Olympia pro ty, kdo ze svalů znají hlavně svalovku."
+
+#: templates/base.html:13 templates/emails/layout.html:40
+#: templates/layouts/app.html:7 templates/layouts/entrance.html:6
+msgid "Schwarzenegger has buns. I'm just dough."
+msgstr "Schwarzenegger buchty, já jen těsto."
+
 #: templates/challenges/_day_panel.html:11
 msgid "The challenge is over."
 msgstr "Výzva skončila."
@@ -788,99 +797,103 @@ msgstr "%(number)s. den"
 msgid "pts"
 msgstr "b."
 
-#: templates/challenges/_day_panel.html:75
+#: templates/challenges/_day_panel.html:69
+msgid "Done for today. Who else should suffer with you?"
+msgstr "Dnešek máš. Koho přibereš do party?"
+
+#: templates/challenges/_day_panel.html:82
 #, python-format
 msgid "%(points)s pts per km"
 msgstr "%(points)s b. za km"
 
-#: templates/challenges/_day_panel.html:75
+#: templates/challenges/_day_panel.html:82
 #, python-format
 msgid "%(points)s pts per 100 m"
 msgstr "%(points)s b. za 100 m"
 
-#: templates/challenges/_day_panel.html:75
+#: templates/challenges/_day_panel.html:82
 #, python-format
 msgid "%(points)s pts per second"
 msgstr "%(points)s b. za sekundu"
 
-#: templates/challenges/_day_panel.html:75
+#: templates/challenges/_day_panel.html:82
 #, python-format
 msgid "%(points)s pts per rep, whole points only"
 msgstr "%(points)s b. za kus, počítají se celé body"
 
-#: templates/challenges/_day_panel.html:75
+#: templates/challenges/_day_panel.html:82
 #, python-format
 msgid "%(points)s pts per rep"
 msgstr "%(points)s b. za kus"
 
-#: templates/challenges/_day_panel.html:78
+#: templates/challenges/_day_panel.html:85
 msgid "Less"
 msgstr "Méně"
 
-#: templates/challenges/_day_panel.html:80
+#: templates/challenges/_day_panel.html:87
 msgid "More"
 msgstr "Více"
 
-#: templates/challenges/_day_panel.html:82
+#: templates/challenges/_day_panel.html:89
 msgid "points"
 msgstr "bodů"
 
-#: templates/challenges/_day_panel.html:86
+#: templates/challenges/_day_panel.html:93
 msgid "Save"
 msgstr "Uložit"
 
-#: templates/challenges/_day_panel.html:88
+#: templates/challenges/_day_panel.html:95
 msgid "Not saved yet, trying again…"
 msgstr "Zatím neuloženo, zkouším to znovu…"
 
-#: templates/challenges/_day_panel.html:92 templates/challenges/board.html:35
+#: templates/challenges/_day_panel.html:99 templates/challenges/board.html:35
 msgid "Strikes"
 msgstr "Striky"
 
-#: templates/challenges/_day_panel.html:96
+#: templates/challenges/_day_panel.html:103
 msgid "You won! Schwarzenegger has seven titles, you have your first."
 msgstr "Výhra je tvoje! Schwarzenegger má sedm titulů, ty zatím jeden."
 
-#: templates/challenges/_day_panel.html:98
+#: templates/challenges/_day_panel.html:105
 #, python-format
 msgid "You are out since %(date)s. As Arnold says: I'll be back."
 msgstr "Jsi venku od %(date)s. Jak říká Arnold: I'll be back."
 
-#: templates/challenges/_day_panel.html:100
+#: templates/challenges/_day_panel.html:107
 msgid ""
 "Third strike. Fill in a missed day before it locks, or you are out. No "
 "pressure."
 msgstr ""
 "Třetí strike. Doplň zmeškaný den, než se zamkne, jinak končíš. Žádný stres."
 
-#: templates/challenges/_day_panel.html:102
+#: templates/challenges/_day_panel.html:109
 msgid "Strike days:"
 msgstr "Striky ve dnech:"
 
-#: templates/challenges/_day_panel.html:104
+#: templates/challenges/_day_panel.html:111
 msgid "All your strikes have healed. Clean slate."
 msgstr "Všechny tvoje striky se vyléčily. Čistý štít."
 
-#: templates/challenges/_day_panel.html:106
+#: templates/challenges/_day_panel.html:113
 #, python-format
 msgid "Warm-up: strikes count from %(date)s."
 msgstr "Rozcvička: striky se počítají od %(date)s."
 
-#: templates/challenges/_day_panel.html:108
+#: templates/challenges/_day_panel.html:115
 #, python-format
 msgid "Adaptation period: strikes count from %(date)s."
 msgstr "Adaptační období: striky se počítají od %(date)s."
 
-#: templates/challenges/_day_panel.html:110
+#: templates/challenges/_day_panel.html:117
 msgid "No strike so far. Suspicious."
 msgstr "Zatím žádný strike. Podezřelé."
 
-#: templates/challenges/_day_panel.html:117
+#: templates/challenges/_day_panel.html:124
 #, python-format
 msgid "Saved automatically. You can edit this day until the end of %(date)s."
 msgstr "Ukládá se automaticky. Tento den můžeš upravovat do konce %(date)s."
 
-#: templates/challenges/_day_panel.html:119
+#: templates/challenges/_day_panel.html:126
 msgid "This day is locked. Only an admin can change it, if you ask nicely."
 msgstr ""
 "Tento den je zamčený. Změnit ho může jen admin, když ho hezky poprosíš."
@@ -1141,6 +1154,14 @@ msgstr "Přidat se do výzvy"
 msgid "Scan the QR code in your banking app. Every Czech bank reads it."
 msgstr "Naskenuj QR kód v bankovní aplikaci. Přečte ho každá česká banka."
 
+#: templates/challenges/join.html:58
+msgid "Better with friends"
+msgstr "S kámoši to líp bolí"
+
+#: templates/challenges/join.html:59
+msgid "Send the challenge to someone who should finally get moving too."
+msgstr "Pošli výzvu někomu, kdo by se taky konečně měl hýbat."
+
 #: templates/challenges/manage_participants.html:3
 #: templates/challenges/manage_participants.html:37
 msgid "Participants"
@@ -1217,11 +1238,6 @@ msgstr "Zatím se nikdo nepřihlásil."
 msgid "If the button doesn't work, copy this link into your browser:"
 msgstr "Kdyby tlačítko nefungovalo, zkopíruj si tenhle odkaz do prohlížeče:"
 
-#: templates/emails/layout.html:40 templates/layouts/app.html:7
-#: templates/layouts/entrance.html:6
-msgid "Schwarzenegger has buns. I'm just dough."
-msgstr "Schwarzenegger buchty, já jen těsto."
-
 #: templates/layouts/app.html:9
 msgid "Challenge"
 msgstr "Výzva"
@@ -1230,6 +1246,27 @@ msgstr "Výzva"
 msgid "Me"
 msgstr "Já"
 
-#: templates/layouts/entrance.html:6
-msgid "Mr. Olympia for people whose muscles mostly just ache."
-msgstr "Mr. Olympia pro ty, kdo ze svalů znají hlavně svalovku."
+#: templates/partials/share.html:7
+#, python-format
+msgid ""
+"I'm in for Mr. Paralympia, an exercise challenge for %(year)s. Will you join "
+"me? Sign-ups until %(date)s"
+msgstr ""
+"Jdu do Mr. Paralympia, cvičební výzvy na rok %(year)s. Přidáš se? Přihlášky "
+"do %(date)s"
+
+#: templates/partials/share.html:9
+msgid "Invite friends"
+msgstr "Pozvi kámoše"
+
+#: templates/partials/share.html:11
+msgid "Send on WhatsApp"
+msgstr "Poslat přes WhatsApp"
+
+#: templates/partials/share.html:12
+msgid "Link copied"
+msgstr "Odkaz zkopírován"
+
+#: templates/partials/share.html:12
+msgid "Copy the link"
+msgstr "Zkopírovat odkaz"

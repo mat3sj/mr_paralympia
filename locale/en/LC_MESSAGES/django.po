@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 23:11+0100\n"
+"POT-Creation-Date: 2026-12-20 23:55+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -199,18 +199,18 @@ msgstr ""
 msgid "amount"
 msgstr ""
 
-#: challenges/views.py:158
+#: challenges/views.py:159
 msgid ""
 "You joined. Pay the entry fee; you can log exercise once an admin confirms "
 "it."
 msgstr ""
 
-#: challenges/views.py:182
+#: challenges/views.py:184
 #, python-format
 msgid "%(user)s approved."
 msgstr ""
 
-#: challenges/views.py:186
+#: challenges/views.py:188
 #, python-format
 msgid "Registration %(email)s deleted."
 msgstr ""
@@ -689,6 +689,15 @@ msgstr ""
 msgid "Sign out"
 msgstr ""
 
+#: templates/base.html:13 templates/layouts/entrance.html:6
+msgid "Mr. Olympia for people whose muscles mostly just ache."
+msgstr ""
+
+#: templates/base.html:13 templates/emails/layout.html:40
+#: templates/layouts/app.html:7 templates/layouts/entrance.html:6
+msgid "Schwarzenegger has buns. I'm just dough."
+msgstr ""
+
 #: templates/challenges/_day_panel.html:11
 msgid "The challenge is over."
 msgstr ""
@@ -761,98 +770,102 @@ msgstr ""
 msgid "pts"
 msgstr ""
 
-#: templates/challenges/_day_panel.html:75
+#: templates/challenges/_day_panel.html:69
+msgid "Done for today. Who else should suffer with you?"
+msgstr ""
+
+#: templates/challenges/_day_panel.html:82
 #, python-format
 msgid "%(points)s pts per km"
 msgstr ""
 
-#: templates/challenges/_day_panel.html:75
+#: templates/challenges/_day_panel.html:82
 #, python-format
 msgid "%(points)s pts per 100 m"
 msgstr ""
 
-#: templates/challenges/_day_panel.html:75
+#: templates/challenges/_day_panel.html:82
 #, python-format
 msgid "%(points)s pts per second"
 msgstr ""
 
-#: templates/challenges/_day_panel.html:75
+#: templates/challenges/_day_panel.html:82
 #, python-format
 msgid "%(points)s pts per rep, whole points only"
 msgstr ""
 
-#: templates/challenges/_day_panel.html:75
+#: templates/challenges/_day_panel.html:82
 #, python-format
 msgid "%(points)s pts per rep"
 msgstr ""
 
-#: templates/challenges/_day_panel.html:78
+#: templates/challenges/_day_panel.html:85
 msgid "Less"
 msgstr ""
 
-#: templates/challenges/_day_panel.html:80
+#: templates/challenges/_day_panel.html:87
 msgid "More"
 msgstr ""
 
-#: templates/challenges/_day_panel.html:82
+#: templates/challenges/_day_panel.html:89
 msgid "points"
 msgstr ""
 
-#: templates/challenges/_day_panel.html:86
+#: templates/challenges/_day_panel.html:93
 msgid "Save"
 msgstr ""
 
-#: templates/challenges/_day_panel.html:88
+#: templates/challenges/_day_panel.html:95
 msgid "Not saved yet, trying again…"
 msgstr ""
 
-#: templates/challenges/_day_panel.html:92 templates/challenges/board.html:35
+#: templates/challenges/_day_panel.html:99 templates/challenges/board.html:35
 msgid "Strikes"
 msgstr ""
 
-#: templates/challenges/_day_panel.html:96
+#: templates/challenges/_day_panel.html:103
 msgid "You won! Schwarzenegger has seven titles, you have your first."
 msgstr ""
 
-#: templates/challenges/_day_panel.html:98
+#: templates/challenges/_day_panel.html:105
 #, python-format
 msgid "You are out since %(date)s. As Arnold says: I'll be back."
 msgstr ""
 
-#: templates/challenges/_day_panel.html:100
+#: templates/challenges/_day_panel.html:107
 msgid ""
 "Third strike. Fill in a missed day before it locks, or you are out. No "
 "pressure."
 msgstr ""
 
-#: templates/challenges/_day_panel.html:102
+#: templates/challenges/_day_panel.html:109
 msgid "Strike days:"
 msgstr ""
 
-#: templates/challenges/_day_panel.html:104
+#: templates/challenges/_day_panel.html:111
 msgid "All your strikes have healed. Clean slate."
 msgstr ""
 
-#: templates/challenges/_day_panel.html:106
+#: templates/challenges/_day_panel.html:113
 #, python-format
 msgid "Warm-up: strikes count from %(date)s."
 msgstr ""
 
-#: templates/challenges/_day_panel.html:108
+#: templates/challenges/_day_panel.html:115
 #, python-format
 msgid "Adaptation period: strikes count from %(date)s."
 msgstr ""
 
-#: templates/challenges/_day_panel.html:110
+#: templates/challenges/_day_panel.html:117
 msgid "No strike so far. Suspicious."
 msgstr ""
 
-#: templates/challenges/_day_panel.html:117
+#: templates/challenges/_day_panel.html:124
 #, python-format
 msgid "Saved automatically. You can edit this day until the end of %(date)s."
 msgstr ""
 
-#: templates/challenges/_day_panel.html:119
+#: templates/challenges/_day_panel.html:126
 msgid "This day is locked. Only an admin can change it, if you ask nicely."
 msgstr ""
 
@@ -1102,6 +1115,14 @@ msgstr ""
 msgid "Scan the QR code in your banking app. Every Czech bank reads it."
 msgstr ""
 
+#: templates/challenges/join.html:58
+msgid "Better with friends"
+msgstr ""
+
+#: templates/challenges/join.html:59
+msgid "Send the challenge to someone who should finally get moving too."
+msgstr ""
+
 #: templates/challenges/manage_participants.html:3
 #: templates/challenges/manage_participants.html:37
 msgid "Participants"
@@ -1176,11 +1197,6 @@ msgstr ""
 msgid "If the button doesn't work, copy this link into your browser:"
 msgstr ""
 
-#: templates/emails/layout.html:40 templates/layouts/app.html:7
-#: templates/layouts/entrance.html:6
-msgid "Schwarzenegger has buns. I'm just dough."
-msgstr ""
-
 #: templates/layouts/app.html:9
 msgid "Challenge"
 msgstr ""
@@ -1189,6 +1205,25 @@ msgstr ""
 msgid "Me"
 msgstr ""
 
-#: templates/layouts/entrance.html:6
-msgid "Mr. Olympia for people whose muscles mostly just ache."
+#: templates/partials/share.html:7
+#, python-format
+msgid ""
+"I'm in for Mr. Paralympia, an exercise challenge for %(year)s. Will you join "
+"me? Sign-ups until %(date)s"
+msgstr ""
+
+#: templates/partials/share.html:9
+msgid "Invite friends"
+msgstr ""
+
+#: templates/partials/share.html:11
+msgid "Send on WhatsApp"
+msgstr ""
+
+#: templates/partials/share.html:12
+msgid "Link copied"
+msgstr ""
+
+#: templates/partials/share.html:12
+msgid "Copy the link"
 msgstr ""

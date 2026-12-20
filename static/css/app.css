@@ -130,6 +130,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .chip .dot.ok { background: var(--ok); }
 .chip .dot.today { background: var(--cell); }
 .summary { padding: 16px; display: grid; gap: 10px; }
+.summary-share { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.invite { display: grid; gap: 6px; width: 100%; border-top: 1px solid var(--border); padding-top: 14px; margin-top: 4px; }
+.invite p { margin: 0 0 4px; }
+.invite .share { justify-content: center; }
+.share, .share-fallback { display: flex; gap: 8px; flex-wrap: wrap; }
+/* Phones share through their own sheet; elsewhere WhatsApp and copying the link stand in (see app.js). */
+.share-native { display: none; }
+.can-share .share-native { display: inline-flex; }
+.can-share .share-fallback { display: none; }
 .summary-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
 .summary-head .big { font-size: 30px; font-weight: 900; }
 .summary-head .big small { font-size: 16px; color: var(--muted); font-weight: 700; }
