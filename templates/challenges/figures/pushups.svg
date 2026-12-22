@@ -1,0 +1,6 @@
+<svg class="figure" viewBox="0 0 160 100" aria-hidden="true">
+  <path class="ground" d="M16 91H150"/>
+  <g class="ghost"><path d="M34 88L118 79M118 79L106 70L117 89"/><circle cx="129" cy="77" r="7"/></g>
+  <path d="M34 88L118 60M118 60V89"/><circle cx="129" cy="56" r="7"/>
+  <path class="move" d="M148 50V84M143 55L148 50L153 55M143 79L148 84L153 79"/>
+</svg>

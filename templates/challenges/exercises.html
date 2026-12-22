@@ -1,0 +1,48 @@
+{% extends "layouts/app.html" %}
+{% load i18n %}
+{% block title %}{% trans "Exercises" %}{% endblock %}
+{% block heading %}# {% trans "exercises" %}{% endblock %}
+{% block subheading %}{% trans "How to do them right, and how to start when you can't yet" %}{% endblock %}
+{% block main %}
+<div class="stack">
+  <div class="card banner">
+    <b>{% trans "Every rep done right counts. Ten sloppy ones mostly count towards a sore back." %}</b>
+    <span class="hint">{% trans "An easier variant is logged as the exercise itself, so don't be shy about starting with it." %}</span>
+  </div>
+
+  <nav class="filters" aria-label="{% trans 'Exercises' %}">
+    {% for card in cards %}
+      <a href="#exercise-{{ card.exercise.id }}">{{ card.exercise.name }}</a>
+    {% endfor %}
+  </nav>
+
+  <div class="guides">
+    {% for card in cards %}
+      {% with exercise=card.exercise %}
+        <article class="card guide" id="exercise-{{ exercise.id }}">
+          {% if card.figure %}<div class="guide-figure">{% include card.figure %}</div>{% endif %}
+          <div class="guide-head">
+            <h2>{{ exercise.name }}</h2>
+            <span class="pill neutral">{% include "challenges/_points_per_unit.html" %}</span>
+          </div>
+          {% if exercise.technique %}
+            <h3>{% trans "How to" %}</h3>
+            <ol>{% for step in exercise.technique %}<li>{{ step }}</li>{% endfor %}</ol>
+          {% endif %}
+          {% if exercise.tips %}
+            <h3>{% trans "Beginner tips" %}</h3>
+            <ul>{% for tip in exercise.tips %}<li>{{ tip }}</li>{% endfor %}</ul>
+          {% endif %}
+          {% if exercise.easier_variants %}
+            <h3>{% trans "Easier variants" %} <span class="pill ok">{% trans "they count" %}</span></h3>
+            <ul>{% for variant in exercise.easier_variants %}<li>{{ variant }}</li>{% endfor %}</ul>
+          {% endif %}
+          {% if not exercise.technique and not exercise.tips and not exercise.easier_variants %}
+            <p class="hint">{% trans "No guide for this one yet. Do it the way your PE teacher would approve of." %}</p>
+          {% endif %}
+        </article>
+      {% endwith %}
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

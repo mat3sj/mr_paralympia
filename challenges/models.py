@@ -105,6 +105,11 @@ def format_points(points):
     return formats.number_format(plain)
 
 
+def lines(text):
+    """The non-empty lines of a text typed in the admin."""
+    return [line.strip() for line in text.splitlines() if line.strip()]
+
+
 class Exercise(models.Model):
     UNIT_CHOICES = [
         ('reps', _('repetitions')),
@@ -127,6 +132,21 @@ class Exercise(models.Model):
         help_text='A day\'s points for the exercise are rounded down, e.g. 3 reps at 0.5 make 1 point.',
     )
     order = models.PositiveSmallIntegerField(_('order'), default=0)
+    # The exercise guide; one item per line.
+    technique_cs = models.TextField(_('technique in Czech'), blank=True, help_text='One step per line.')
+    technique_en = models.TextField(_('technique in English'), blank=True, help_text='One step per line.')
+    tips_cs = models.TextField(_('beginner tips in Czech'), blank=True, help_text='One tip per line.')
+    tips_en = models.TextField(_('beginner tips in English'), blank=True, help_text='One tip per line.')
+    easier_cs = models.TextField(
+        _('easier variants in Czech'),
+        blank=True,
+        help_text='One per line. They are logged as the exercise itself.',
+    )
+    easier_en = models.TextField(
+        _('easier variants in English'),
+        blank=True,
+        help_text='One per line. They are logged as the exercise itself.',
+    )
 
     class Meta:
         ordering = ['order', 'id']
@@ -137,6 +157,18 @@ class Exercise(models.Model):
     @property
     def name(self):
         return self.name_en if get_language() == 'en' else self.name_cs
+
+    @property
+    def technique(self):
+        return lines(self.technique_en if get_language() == 'en' else self.technique_cs)
+
+    @property
+    def tips(self):
+        return lines(self.tips_en if get_language() == 'en' else self.tips_cs)
+
+    @property
+    def easier_variants(self):
+        return lines(self.easier_en if get_language() == 'en' else self.easier_cs)
 
     @property
     def points_per_unit_text(self):

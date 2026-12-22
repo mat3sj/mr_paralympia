@@ -1,0 +1,5 @@
+<svg class="figure" viewBox="0 0 160 100" aria-hidden="true">
+  <path class="ground" d="M16 91H150"/>
+  <path class="move dashed" d="M30 78L112 64"/>
+  <path d="M30 88L112 74V90H128"/><circle cx="123" cy="72" r="7"/>
+</svg>

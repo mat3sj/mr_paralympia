@@ -27,8 +27,23 @@ class ChallengeForm(forms.ModelForm):
 
 
 class ExerciseInline(admin.TabularInline):
+    """The guide texts are too long for a table row; they are edited on the exercise's own page."""
     model = Exercise
+    fields = ['name_cs', 'name_en', 'key', 'points_per_unit', 'unit', 'whole_points', 'order']
     extra = 0
+    show_change_link = True
+
+
+@admin.register(Exercise)
+class ExerciseAdmin(admin.ModelAdmin):
+    list_display = ['name_cs', 'challenge', 'key', 'points_per_unit', 'unit']
+    list_filter = ['challenge']
+    fieldsets = [
+        (None, {'fields': [
+            'challenge', 'name_cs', 'name_en', 'key', 'points_per_unit', 'unit', 'whole_points', 'order',
+        ]}),
+        ('Guide', {'fields': ['technique_cs', 'technique_en', 'tips_cs', 'tips_en', 'easier_cs', 'easier_en']}),
+    ]
 
 
 @admin.register(Challenge)

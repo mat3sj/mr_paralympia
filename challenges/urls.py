@@ -8,6 +8,7 @@ urlpatterns = [
     path('day/<str:date_text>/', views.day, name='day'),
     path('board/', views.board, name='board'),
     path('join/', views.join, name='join'),
+    path('exercises/', views.exercises, name='exercises'),
     path('participants/', views.manage_participants, name='manage_participants'),
     path('api/sync/', api.sync, name='api_sync'),
 ]
