@@ -6,6 +6,8 @@ from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
+from django.template import TemplateDoesNotExist
+from django.template.loader import get_template
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
@@ -168,6 +170,32 @@ def join(request):
         'exercises': challenge.exercises.all(),
         'qr_svg': payment_qr_svg(challenge, request.user),
         'payment_message': payment_message(challenge, request.user),
+    })
+
+
+def figure_template(exercise):
+    """The drawing of an exercise, if one was drawn for its key."""
+    if not exercise.key:
+        return None
+    name = f'challenges/figures/{exercise.key}.svg'
+    try:
+        get_template(name)
+    except TemplateDoesNotExist:
+        return None
+    return name
+
+
+@login_required
+def exercises(request):
+    challenge = Challenge.current()
+    if challenge is None:
+        return redirect('join')
+    return render(request, 'challenges/exercises.html', {
+        'challenge': challenge,
+        'cards': [
+            {'exercise': exercise, 'figure': figure_template(exercise)}
+            for exercise in challenge.exercises.all()
+        ],
     })
 
 

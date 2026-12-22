@@ -440,3 +440,59 @@ class InviteTests(TestCase):
         self.log_today(10)
 
         self.assertNotContains(self.client.get(reverse('day')), 'data-share')
+
+
+class ExerciseGuideTests(TestCase):
+    """The exercises page shows how to do each exercise of the current challenge, in the player's language."""
+
+    def setUp(self):
+        self.user = get_user_model().objects.create_user(
+            'anna@example.cz', is_approved=True, first_name='Anna', last_name='Nová', birth_year=1990,
+            contact_method='email',
+        )
+        self.client.force_login(self.user)
+
+    def test_every_2027_exercise_has_a_guide_and_a_drawing(self):
+        response = self.client.get(reverse('exercises'))
+
+        for card in response.context['cards']:
+            exercise = card['exercise']
+            with self.subTest(exercise=exercise.key):
+                for field in ['technique_cs', 'technique_en', 'tips_cs', 'tips_en', 'easier_cs', 'easier_en']:
+                    self.assertTrue(getattr(exercise, field), field)
+                self.assertEqual(card['figure'], f'challenges/figures/{exercise.key}.svg')
+        self.assertEqual(len(response.context['cards']), 10)
+        self.assertContains(response, 'class="figure"', count=10)
+
+    def test_guide_in_the_players_language(self):
+        self.assertContains(self.client.get(reverse('exercises')), '<li>Kliky z kolen: tělo zůstává rovné')
+
+        self.user.language = 'en'
+        self.user.save()
+
+        self.assertContains(self.client.get(reverse('exercises')), '<li>Knee push-ups: keep your body straight')
+
+    def test_exercise_without_a_guide_or_drawing(self):
+        Challenge.objects.all().delete()
+        challenge = Challenge.objects.create(
+            name='Test', start_date=days_ago(0), entry_fee=50, bank_account='670100-2210457032/6210',
+            rules_cs='-', rules_en='-',
+        )
+        Exercise.objects.create(
+            challenge=challenge, name_cs='Hvězdy', name_en='Jumping jacks', key='jacks', points_per_unit=1,
+            tips_cs='Skákej.\n\n  Mávej.  \n',
+        )
+
+        response = self.client.get(reverse('exercises'))
+
+        self.assertIsNone(response.context['cards'][0]['figure'])
+        self.assertContains(response, '<ul><li>Skákej.</li><li>Mávej.</li></ul>', html=False)
+        self.assertNotContains(response, 'Jak na to')
+        self.assertNotContains(response, 'class="figure"')
+
+    def test_signed_out_visitors_sign_in_first(self):
+        self.client.logout()
+
+        self.assertRedirects(
+            self.client.get(reverse('exercises')), f'{reverse("account_login")}?next={reverse("exercises")}',
+        )
