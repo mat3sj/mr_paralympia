@@ -1,6 +1,8 @@
 import datetime
+import importlib
 from decimal import Decimal
 
+from django.apps import apps as django_apps
 from django.contrib.auth import get_user_model
 from django.test import TestCase, override_settings
 from django.urls import reverse
@@ -463,6 +465,22 @@ class ExerciseGuideTests(TestCase):
                 self.assertEqual(card['figure'], f'challenges/figures/{exercise.key}.svg')
         self.assertEqual(len(response.context['cards']), 10)
         self.assertContains(response, 'class="figure"', count=10)
+
+    def test_bulgarian_split_squat_from_production_gets_a_guide_and_a_drawing(self):
+        """Production has it, added by hand; the tests' database does not."""
+        migration = importlib.import_module('challenges.migrations.0014_bulgarian_split_squat_guide')
+        Exercise.objects.create(
+            challenge=Challenge.objects.get(name='Výzva 2027'), name_cs='Bulharský dřep', name_en='Bulgarian split squat',
+            key='bulgariansquats', points_per_unit=2,
+        )
+
+        migration.add_guide(django_apps, None)
+        response = self.client.get(reverse('exercises'))
+
+        card = next(card for card in response.context['cards'] if card['exercise'].key == 'bulgariansquats')
+        self.assertEqual(len(card['exercise'].technique), 4)
+        self.assertEqual(card['figure'], 'challenges/figures/bulgariansquats.svg')
+        self.assertContains(response, 'každá noha se počítá zvlášť')
 
     def test_guide_in_the_players_language(self):
         self.assertContains(self.client.get(reverse('exercises')), '<li>Kliky z kolen: tělo zůstává rovné')
