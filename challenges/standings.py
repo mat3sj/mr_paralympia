@@ -46,7 +46,12 @@ class Standing:
 
     @property
     def total_points(self):
-        return sum_points(entry for entries in self.date_2_entries.values() for entry in entries)
+        """Before the start the warm-up's points; from the start only the challenge's, without the warm-up."""
+        if self.challenge.is_warmup(self.today):
+            dates = list(self.date_2_entries)
+        else:
+            dates = [date for date in self.date_2_entries if not self.challenge.is_warmup(date)]
+        return sum_points(entry for date in dates for entry in self.date_2_entries[date])
 
     @property
     def strikes(self):

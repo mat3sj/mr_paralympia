@@ -36,6 +36,7 @@ class ExerciseMigrationTests(TestCase):
             ('calfraises', Decimal('0.5'), 'reps', True),
             ('burpees', Decimal(3), 'reps', False),
             ('swimming', Decimal('0.1'), 'm', False),
+            ('cycling', Decimal(5), 'km', False),
             ('running', Decimal(20), 'km', False),
         ])
 
@@ -56,9 +57,10 @@ class EntryPointsTests(TestCase):
         calf_raises = Exercise.objects.get(challenge__name='Výzva 2027', key='calfraises')
         plank = Exercise.objects.get(challenge__name='Výzva 2027', key='plank')
         swimming = Exercise.objects.get(challenge__name='Výzva 2027', key='swimming')
+        cycling = Exercise.objects.get(challenge__name='Výzva 2027', key='cycling')
         cases = [
             (calf_raises, '3', 1), (calf_raises, '4', 2), (calf_raises, '1', 0), (plank, '7', Decimal('1.4')),
-            (swimming, '1000', 100), (swimming, '25', Decimal('2.5')),
+            (swimming, '1000', 100), (swimming, '25', Decimal('2.5')), (cycling, '12.5', Decimal('62.5')),
         ]
         for exercise, amount, points in cases:
             with self.subTest(exercise=exercise.key, amount=amount):
@@ -376,6 +378,28 @@ class WarmupTests(TestCase):
         cells = response.context['rows'][0]['cells']
         self.assertEqual([cell['state'] for cell in cells[:2]], ['ok', 'warmup'])
 
+    def test_total_counts_the_warmup_until_the_start(self):
+        self.log(days_ago(2), 20)
+        self.log(days_ago(1), 30)
+
+        self.assertEqual(self.standing().total_points, 50)
+
+    def test_total_counts_only_challenge_days_from_the_start(self):
+        self.challenge.start_date = days_ago(1)
+        self.challenge.save()
+        self.log(days_ago(2), 20)  # warm-up
+        self.log(days_ago(1), 30)
+        self.log(days_ago(0), 40)
+
+        response = self.client.get(reverse('board'))
+
+        standing = response.context['rows'][0]['standing']
+        self.assertEqual(standing.total_points, 70)
+        # The warm-up day stays on the board, only out of the total.
+        self.assertIn(days_ago(2), [column['date'] for column in response.context['columns']])
+        self.assertEqual(standing.points_on(days_ago(2)), 20)
+        self.assertContains(response, 'Celkem počítá jen dny výzvy, rozcvičku ne.')
+
     def test_board_shows_the_nickname_instead_of_the_name(self):
         self.assertContains(self.client.get(reverse('board')), '<b>Anna Nová</b>')
 
@@ -466,8 +490,8 @@ class ExerciseGuideTests(TestCase):
                 for field in ['technique_cs', 'technique_en', 'tips_cs', 'tips_en', 'easier_cs', 'easier_en']:
                     self.assertTrue(getattr(exercise, field), field)
                 self.assertEqual(card['figure'], f'challenges/figures/{exercise.key}.svg')
-        self.assertEqual(len(response.context['cards']), 10)
-        self.assertContains(response, 'class="figure"', count=10)
+        self.assertEqual(len(response.context['cards']), 11)
+        self.assertContains(response, 'class="figure"', count=11)
 
     def test_bulgarian_split_squat_from_production_gets_a_guide_and_a_drawing(self):
         """Production has it, added by hand; the tests' database does not."""
