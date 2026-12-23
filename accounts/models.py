@@ -67,6 +67,10 @@ class User(AbstractUser):
     )
     phone = models.CharField(_('phone number'), max_length=20, blank=True)
     is_approved = models.BooleanField(_('approved'), default=False)
+    # Which newsletters with the player's stats come by email (the newsletters app); each email can stop its own.
+    gets_monthly_newsletter = models.BooleanField(_('monthly stats'), default=True)
+    gets_quarterly_newsletter = models.BooleanField(_('quarterly stats'), default=False)
+    gets_yearly_newsletter = models.BooleanField(_('yearly stats'), default=True)
 
     USERNAME_FIELD = 'email'
     REQUIRED_FIELDS = []

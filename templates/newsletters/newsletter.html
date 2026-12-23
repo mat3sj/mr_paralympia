@@ -1,0 +1,70 @@
+{% extends "emails/layout.html" %}
+{% load i18n %}
+{% comment %}
+  A player's stats of a month, quarter or year (newsletters/emails.py). Email clients take tables and inline styles,
+  so the chart is a row of table cells with a coloured block in each.
+{% endcomment %}
+{% block preheader %}{{ eyebrow }}{% if comparison %} · {{ comparison }}{% endif %}{% endblock %}
+{% block heading %}{{ heading }}{% endblock %}
+{% block content %}
+  <p class="muted" style="{{ small }}margin:-6px 0 14px;{{ font }}">{{ eyebrow }}{% if comparison %} · {{ comparison }}{% endif %}{% if warmup_note %}<br>{{ warmup_note }}{% endif %}</p>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 18px;">
+    <tr>
+      {% for tile in tiles %}
+        <td width="50%" valign="top" style="padding:8px {% cycle '8px 8px 0' '0 8px 8px' %};">
+          <div class="line" style="border:1px solid #e2dee4;border-radius:8px;padding:10px 12px;">
+            <div class="text" style="font-size:20px;line-height:1.2;font-weight:900;color:#1d1c1d;{{ font }}">{{ tile.value }}</div>
+            <div class="muted" style="{{ small }}{{ font }}">{{ tile.label }}</div>
+          </div>
+        </td>
+        {% if forloop.counter == 2 %}</tr><tr>{% endif %}
+      {% endfor %}
+    </tr>
+  </table>
+
+  {% if chart %}
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 4px;">
+      <tr>
+        <td class="text" style="font-size:14px;font-weight:700;color:#1d1c1d;{{ font }}">{% if chart.step == 'day' %}{% trans "Points by day" %}{% elif chart.step == 'week' %}{% trans "Points by week" %}{% else %}{% trans "Points by month" %}{% endif %}</td>
+        <td align="right" class="muted" style="{{ small }}font-size:12px;{{ font }}">
+          {% if chart.has_warmup and chart.has_challenge %}<span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:{{ challenge_color }};"></span> {% trans "challenge" %} &nbsp; <span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:{{ warmup_color }};"></span> {% trans "warm-up" %} &nbsp; {% endif %}{% blocktrans with top=chart.top %}top {{ top }}{% endblocktrans %}
+        </td>
+      </tr>
+    </table>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed;margin:0 0 18px;">
+      <tr>
+        {% for column in chart.columns %}
+          <td valign="bottom" align="center" title="{{ column.title }}" class="line" style="height:{{ chart.height }}px;padding:0 1px;border-bottom:1px solid #e2dee4;font-size:0;line-height:0;">
+            {% if column.warmup %}<div style="max-width:24px;margin:0 auto;height:{{ column.warmup }}px;background:{{ warmup_color }};border-radius:3px 3px 0 0;{% if column.challenge %}margin-bottom:2px;{% endif %}"></div>{% endif %}
+            {% if column.challenge %}<div style="max-width:24px;margin:0 auto;height:{{ column.challenge }}px;background:{{ challenge_color }};{% if not column.warmup %}border-radius:3px 3px 0 0;{% endif %}"></div>{% endif %}
+          </td>
+        {% endfor %}
+      </tr>
+      <tr>
+        {% for column in chart.columns %}<td class="muted" style="padding-top:4px;font-size:10px;line-height:1.2;color:#616061;white-space:nowrap;overflow:visible;{{ font }}">{{ column.label }}</td>{% endfor %}
+      </tr>
+    </table>
+  {% endif %}
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 18px;">
+    <tr>
+      <td class="muted" style="{{ small }}font-weight:700;padding:0 0 4px;{{ font }}">{% trans "Exercise" %}</td>
+      <td align="right" class="muted" style="{{ small }}font-weight:700;padding:0 0 4px;{{ font }}">{% trans "Altogether" %}</td>
+      <td align="right" class="muted" style="{{ small }}font-weight:700;padding:0 0 4px 12px;{{ font }}">{% trans "Points" %}</td>
+    </tr>
+    {% for row in exercises %}
+      <tr>
+        <td class="text line" style="padding:6px 0;border-top:1px solid #e2dee4;font-size:14px;color:#1d1c1d;{{ font }}"><b>{{ row.name }}</b></td>
+        <td align="right" class="text line" style="padding:6px 0;border-top:1px solid #e2dee4;font-size:14px;color:#1d1c1d;white-space:nowrap;{{ font }}">{{ row.amount }}</td>
+        <td align="right" class="text line" style="padding:6px 0 6px 12px;border-top:1px solid #e2dee4;font-size:14px;font-weight:700;color:#1d1c1d;white-space:nowrap;{{ font }}">{{ row.points }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+
+  {% for challenge in challenges %}
+    <p class="text" style="{{ p }}{{ font }}"><b>{{ challenge.name }}:</b> {{ challenge.status }}{% if challenge.position %}, {{ challenge.position }}.{% endif %}</p>
+  {% endfor %}
+{% endblock %}
+{% block action %}{% trans "All my stats" as label %}{% include "emails/_button.html" with url=stats_url %}{% endblock %}
+{% block note %}<p class="muted line" style="{{ note }}{{ font }}">{{ schedule }} <a class="link" href="{{ profile_url }}" style="{{ link }}">{% trans "Change it in your profile" %}</a> · <a class="link" href="{{ unsubscribe_url }}" style="{{ link }}">{% trans "Stop these emails" %}</a></p>{% endblock %}

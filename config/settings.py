@@ -31,6 +31,7 @@ INSTALLED_APPS = [
     'allauth.socialaccount.providers.google',
     'accounts',
     'challenges',
+    'newsletters',
 ]
 
 MIDDLEWARE = [

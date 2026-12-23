@@ -37,6 +37,23 @@ Kdo zůstane poslední, je Mr. Paralympia.
   cviku a období. Stejný cvik z různých výzev se sčítá podle klíče, cvik bez klíče podle českého jména.
 - Čeština je výchozí, angličtinu si uživatel přepne ručně. Jazyk prohlížeče se ignoruje.
 
+## Statistiky e-mailem
+
+Hráči dostávají e-mailem svoje statistiky za uplynulý měsíc, čtvrtletí nebo rok (`newsletters/`). Které chtějí,
+si vyberou v profilu (výchozí je měsíční a roční), a každý e-mail jde jedním klikem odhlásit, i přes
+`List-Unsubscribe`. Odchází první den po skončení období od 7:00 a ještě týden poté, každý jednou (`SentNewsletter`).
+Na Nový rok přijde jen ten největší a za období bez jediného záznamu nepřijde nic.
+
+Posílá je příkaz `send_newsletters`, který na dropletu spouští cron každou hodinu (`crontab -e`):
+
+```
+5 * * * * cd /srv/mr_paralympia && docker compose exec -T web python manage.py send_newsletters
+```
+
+Na zkoušku pošle jeden e-mail komukoli, bez ohledu na nastavení hráče a na to, jestli už odešel:
+`docker compose exec web python manage.py send_newsletters --user hrac@example.cz --kind month --to ja@example.cz`
+(`--kind` je `month`, `quarter` nebo `year`, `--date` libovolný den v období, výchozí je to poslední).
+
 ## API pro Čárky
 
 Čárky (aplikace na sledování návyků) si přes `/api/sync/` (`challenges/api.py`) každou minutu vyměňují
