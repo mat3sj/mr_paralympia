@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 16:40+0100\n"
+"POT-Creation-Date: 2026-12-23 19:33+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1074,6 +1074,10 @@ msgstr ""
 "Každý sloupec je den a jeho minimum. Najeď na číslo pro rozpad po cvicích a "
 "na jméno pro profil (na mobilu ťukni)."
 
+#: templates/challenges/board.html:114
+msgid "The total counts the challenge days only, not the warm-up."
+msgstr "Celkem počítá jen dny výzvy, rozcvičku ne."
+
 #: templates/challenges/day.html:3 templates/layouts/app.html:40
 msgid "My day"
 msgstr "Můj den"
@@ -1099,13 +1103,16 @@ msgstr "Jak je dělat pořádně a jak začít, když to ještě nejde"
 msgid ""
 "Every rep done right counts. Ten sloppy ones mostly count towards a sore "
 "back."
-msgstr "Počítá se každé pořádné opakování. Deset odfláknutých se počítá hlavně do bolavých zad."
+msgstr ""
+"Počítá se každé pořádné opakování. Deset odfláknutých se počítá hlavně do "
+"bolavých zad."
 
 #: templates/challenges/exercises.html:10
 msgid ""
 "An easier variant is logged as the exercise itself, so don't be shy about "
 "starting with it."
-msgstr "Lehčí varianta se zapisuje jako plnohodnotný cvik, tak se nestyď začít s ní."
+msgstr ""
+"Lehčí varianta se zapisuje jako plnohodnotný cvik, tak se nestyď začít s ní."
 
 #: templates/challenges/exercises.html:29
 msgid "How to"
@@ -1126,7 +1133,9 @@ msgstr "počítají se"
 #: templates/challenges/exercises.html:41
 msgid ""
 "No guide for this one yet. Do it the way your PE teacher would approve of."
-msgstr "Návod k tomuhle zatím chybí. Dělej ho tak, jak by to schválil tvůj tělocvikář."
+msgstr ""
+"Návod k tomuhle zatím chybí. Dělej ho tak, jak by to schválil tvůj "
+"tělocvikář."
 
 #: templates/challenges/join.html:3 templates/layouts/app.html:42
 msgid "Rules"

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 16:40+0100\n"
+"POT-Creation-Date: 2026-12-23 19:33+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1039,6 +1039,10 @@ msgstr ""
 msgid ""
 "Each column is a day with its minimum. Hover over a number for the breakdown "
 "and over a name for the profile (on a phone, tap)."
+msgstr ""
+
+#: templates/challenges/board.html:114
+msgid "The total counts the challenge days only, not the warm-up."
 msgstr ""
 
 #: templates/challenges/day.html:3 templates/layouts/app.html:40
