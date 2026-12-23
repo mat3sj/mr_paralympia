@@ -33,6 +33,7 @@ class ExerciseMigrationTests(TestCase):
             ('calfraises', Decimal('0.5'), 'reps', True),
             ('burpees', Decimal(3), 'reps', False),
             ('swimming', Decimal('0.1'), 'm', False),
+            ('cycling', Decimal(5), 'km', False),
             ('running', Decimal(20), 'km', False),
         ])
 
@@ -53,9 +54,10 @@ class EntryPointsTests(TestCase):
         calf_raises = Exercise.objects.get(challenge__name='Výzva 2027', key='calfraises')
         plank = Exercise.objects.get(challenge__name='Výzva 2027', key='plank')
         swimming = Exercise.objects.get(challenge__name='Výzva 2027', key='swimming')
+        cycling = Exercise.objects.get(challenge__name='Výzva 2027', key='cycling')
         cases = [
             (calf_raises, '3', 1), (calf_raises, '4', 2), (calf_raises, '1', 0), (plank, '7', Decimal('1.4')),
-            (swimming, '1000', 100), (swimming, '25', Decimal('2.5')),
+            (swimming, '1000', 100), (swimming, '25', Decimal('2.5')), (cycling, '12.5', Decimal('62.5')),
         ]
         for exercise, amount, points in cases:
             with self.subTest(exercise=exercise.key, amount=amount):
@@ -463,8 +465,8 @@ class ExerciseGuideTests(TestCase):
                 for field in ['technique_cs', 'technique_en', 'tips_cs', 'tips_en', 'easier_cs', 'easier_en']:
                     self.assertTrue(getattr(exercise, field), field)
                 self.assertEqual(card['figure'], f'challenges/figures/{exercise.key}.svg')
-        self.assertEqual(len(response.context['cards']), 10)
-        self.assertContains(response, 'class="figure"', count=10)
+        self.assertEqual(len(response.context['cards']), 11)
+        self.assertContains(response, 'class="figure"', count=11)
 
     def test_bulgarian_split_squat_from_production_gets_a_guide_and_a_drawing(self):
         """Production has it, added by hand; the tests' database does not."""
