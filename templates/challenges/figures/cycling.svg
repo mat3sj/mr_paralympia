@@ -1,0 +1,6 @@
+<svg class="figure" viewBox="0 0 160 100" aria-hidden="true">
+  <path class="ground" d="M16 91H150"/>
+  <path class="move" d="M12 44H28M6 56H24M12 68H26"/>
+  <path class="prop" d="M32 73a18 18 0 1 0 36 0a18 18 0 1 0-36 0M94 73a18 18 0 1 0 36 0a18 18 0 1 0-36 0M50 73L78 76L70 47L50 73M70 47H104L78 76M104 47L112 73M104 47L106 39H114M63 44H77M69 80L87 72"/>
+  <path d="M70 42L98 26L110 39M70 42L90 54L87 72M70 42L80 60L69 80"/><circle cx="105" cy="18" r="7"/>
+</svg>
