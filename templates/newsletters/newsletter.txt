@@ -1,0 +1,16 @@
+{% extends "emails/layout.txt" %}
+{% load i18n %}
+{% block heading %}{{ heading }}{% endblock %}
+{% block content %}{{ eyebrow }}{% if comparison %} · {{ comparison }}{% endif %}{% if warmup_note %}
+{{ warmup_note }}{% endif %}
+
+{% for tile in tiles %}{{ tile.value }} – {{ tile.label }}
+{% endfor %}
+{% trans "Exercises" %}:
+{% for row in exercises %}- {{ row.name }}: {{ row.amount }}, {{ row.points }} {% trans "pts" %}
+{% endfor %}{% for challenge in challenges %}
+{{ challenge.name }}: {{ challenge.status }}{% if challenge.position %}, {{ challenge.position }}.{% endif %}{% endfor %}{% endblock %}
+{% block action %}{% trans "All my stats" %}: {{ stats_url }}{% endblock %}
+{% block note %}{{ schedule }}
+{% trans "Change it in your profile" %}: {{ profile_url }}
+{% trans "Stop these emails" %}: {{ unsubscribe_url }}{% endblock %}

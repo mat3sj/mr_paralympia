@@ -6,10 +6,13 @@ from django.apps import apps as django_apps
 from django.contrib.auth import get_user_model
 from django.test import TestCase, override_settings
 from django.urls import reverse
-from django.utils import timezone
+from django.utils import timezone, translation
 
 from challenges.models import Challenge, Entry, Exercise, Participant
 from challenges.standings import build_scoreboard
+from challenges.stats import (
+    CHALLENGE, MONTH, QUARTER, WARMUP, YEAR, Filters, Stats, format_amount, period_bounds, previous_bounds, ranking,
+)
 
 TOKEN = 'test-token'
 
@@ -538,3 +541,212 @@ class ExerciseGuideTests(TestCase):
         self.assertRedirects(
             self.client.get(reverse('exercises')), f'{reverse("account_login")}?next={reverse("exercises")}',
         )
+
+
+class StatsTests(TestCase):
+    """Every player's stats across all challenges, warm-ups included, with filters."""
+
+    def setUp(self):
+        Challenge.objects.all().delete()
+        self.old = self.create_challenge('Old', datetime.date(2025, 9, 1))
+        self.new = self.create_challenge('New', datetime.date(2026, 9, 1))
+        User = get_user_model()
+        self.anna = User.objects.create_user(
+            'anna@example.cz', is_approved=True, first_name='Anna', last_name='Nová', birth_year=1990,
+            contact_method='email',
+        )
+        self.boris = User.objects.create_user(
+            'boris@example.cz', is_approved=True, first_name='Boris', last_name='Malý', birth_year=1990,
+            contact_method='email', nickname='Bořek',
+        )
+        anna_old = self.join(self.old, self.anna)
+        anna_new = self.join(self.new, self.anna)
+        boris_new = self.join(self.new, self.boris)
+        self.log(anna_old, 'pushups', datetime.date(2025, 8, 30), 10)  # warm-up
+        self.log(anna_old, 'pushups', datetime.date(2025, 9, 1), 20)
+        self.log(anna_old, 'pushups', datetime.date(2025, 9, 2), 30)
+        self.log(anna_old, 'running', datetime.date(2025, 9, 2), '5.5')
+        self.log(anna_old, 'pushups', datetime.date(2025, 9, 4), 5)
+        self.log(anna_new, 'pushups', datetime.date(2026, 8, 31), 40)  # warm-up
+        self.log(anna_new, 'running', datetime.date(2026, 9, 1), 2)
+        self.log(boris_new, 'pushups', datetime.date(2026, 9, 1), 100)
+        self.today = datetime.date(2026, 12, 20)
+        self.client.force_login(self.anna)
+
+    def create_challenge(self, name, start_date):
+        challenge = Challenge.objects.create(
+            name=name, start_date=start_date, entry_fee=50, bank_account='670100-2210457032/6210',
+            rules_cs='-', rules_en='-',
+        )
+        # The same exercises in both, with other names in the new one, as admins rename them.
+        suffix = ' (km)' if name == 'New' else ''
+        Exercise.objects.create(
+            challenge=challenge, name_cs='Kliky', name_en='Push-ups', key='pushups', points_per_unit=1, order=0,
+        )
+        Exercise.objects.create(
+            challenge=challenge, name_cs=f'Běh{suffix}', name_en='Running', key='running', points_per_unit=20,
+            unit='km', order=1,
+        )
+        return challenge
+
+    def join(self, challenge, user):
+        return Participant.objects.create(challenge=challenge, user=user, has_paid=True, paid_at=timezone.now())
+
+    def log(self, participant, key, date, amount):
+        exercise = participant.challenge.exercises.get(key=key)
+        Entry.objects.create(participant=participant, exercise=exercise, date=date, amount=Decimal(amount))
+
+    def stats(self, **filters):
+        return Stats(self.anna, Filters(**filters), self.today)
+
+    def test_all_time(self):
+        stats = self.stats()
+
+        self.assertEqual((stats.points, stats.challenge_points, stats.warmup_points), (255, 205, 50))
+        self.assertEqual(len(stats.days), 6)
+        self.assertEqual(stats.best_day, {'date': datetime.date(2025, 9, 2), 'points': 140})
+        self.assertEqual(stats.longest_streak, (2, datetime.date(2025, 9, 1), datetime.date(2025, 9, 2)))
+        self.assertEqual(stats.average, Decimal('42.5'))
+
+    def test_exercises_add_up_across_challenges_by_key(self):
+        with translation.override('cs'):
+            rows = self.stats().exercises
+
+        self.assertEqual(
+            [(row['name'], row['amount'], row['points'], row['days']) for row in rows],
+            [('Běh (km)', '7,5 km', 150, 2), ('Kliky', '105×', 105, 5)],
+        )
+        self.assertEqual((rows[0]['best_amount'], rows[0]['best_date']), ('5,5 km', datetime.date(2025, 9, 2)))
+
+    def test_challenges(self):
+        rows = self.stats().challenges
+
+        self.assertEqual(
+            [(row['challenge'].name, row['challenge_points'], row['warmup_points'], row['days']) for row in rows],
+            [('New', 40, 40, 2), ('Old', 165, 10, 4)],
+        )
+        self.assertEqual((rows[0]['players'], rows[1]['players']), (2, 1))
+
+    def test_filters(self):
+        cases = [
+            ({'phase': WARMUP}, 50),
+            ({'phase': CHALLENGE}, 205),
+            ({'challenge': self.old}, 175),
+            ({'exercise': 'running'}, 150),
+            ({'first_date': datetime.date(2026, 1, 1)}, 80),
+            ({'first_date': datetime.date(2025, 9, 2), 'last_date': datetime.date(2025, 9, 2)}, 140),
+            ({'challenge': self.new, 'phase': WARMUP, 'exercise': 'pushups'}, 40),
+        ]
+        for filters, points in cases:
+            with self.subTest(filters=filters):
+                self.assertEqual(self.stats(**filters).points, points)
+
+    def test_ranking(self):
+        rows = ranking(Filters())
+        self.assertEqual(
+            [(row['user'], row['points'], row['days']) for row in rows], [(self.anna, 255, 6), (self.boris, 100, 1)],
+        )
+
+        rows = ranking(Filters(challenge=self.new))
+        self.assertEqual([(row['user'], row['points']) for row in rows], [(self.boris, 100), (self.anna, 80)])
+
+    def test_chart_goes_by_day_week_or_month(self):
+        cases = [
+            ({'first_date': datetime.date(2025, 8, 30), 'last_date': datetime.date(2025, 9, 10)}, 'day', 12),
+            ({'first_date': datetime.date(2025, 8, 1), 'last_date': datetime.date(2025, 10, 31)}, 'week', 14),
+            ({}, 'month', 17),  # August 2025 to today, December 2026
+        ]
+        for filters, step, count in cases:
+            with self.subTest(step=step):
+                chart = self.stats(**filters).chart
+                self.assertEqual((chart['step'], len(chart['buckets'])), (step, count))
+
+        chart = self.stats(first_date=datetime.date(2025, 8, 30), last_date=datetime.date(2025, 9, 10)).chart
+        buckets = chart['buckets']
+        self.assertEqual((buckets[0]['warmup'], buckets[0]['challenge']), (10, 0))
+        self.assertEqual(
+            (buckets[3]['first_date'], buckets[3]['challenge'], buckets[3]['total']), (datetime.date(2025, 9, 2), 140, 140),
+        )
+        self.assertEqual(buckets[3]['challenge_height'], 70.0)  # of a top of 200
+
+    def test_chart_never_goes_past_today(self):
+        chart = self.stats(first_date=datetime.date(2026, 12, 1), last_date=datetime.date(2026, 12, 31)).chart
+        self.assertIsNone(chart)  # nothing logged in December
+
+        self.log(self.anna.participants.get(challenge=self.new), 'pushups', self.today, 10)
+        chart = self.stats(first_date=datetime.date(2026, 12, 1), last_date=datetime.date(2026, 12, 31)).chart
+        self.assertEqual(chart['buckets'][-1]['first_date'], self.today)
+
+    def test_periods(self):
+        cases = [
+            (period_bounds(MONTH, datetime.date(2026, 2, 14)), ('2026-02-01', '2026-02-28')),
+            (period_bounds(QUARTER, datetime.date(2026, 5, 5)), ('2026-04-01', '2026-06-30')),
+            (period_bounds(YEAR, datetime.date(2026, 5, 5)), ('2026-01-01', '2026-12-31')),
+            (previous_bounds(MONTH, datetime.date(2026, 1, 1)), ('2025-12-01', '2025-12-31')),
+            (previous_bounds(QUARTER, datetime.date(2026, 1, 10)), ('2025-10-01', '2025-12-31')),
+        ]
+        for (first_date, last_date), expected in cases:
+            self.assertEqual((first_date.isoformat(), last_date.isoformat()), expected)
+
+    def test_amounts(self):
+        cases = [
+            ((Decimal(3725), 's'), '1 h 2 min'), ((Decimal(90), 's'), '1 min 30 s'), ((Decimal(120), 's'), '2 min'),
+            ((Decimal(45), 's'), '45 s'), ((Decimal('42.2'), 'km'), '42,2 km'), ((Decimal(10), 'km'), '10 km'),
+            ((Decimal(1500), 'm'), '1\xa0500 m'), ((Decimal(1234), 'reps'), '1\xa0234×'),
+        ]
+        with translation.override('cs'):
+            for (amount, unit), text in cases:
+                self.assertEqual(format_amount(amount, unit), text)
+
+    def test_page_shows_my_stats_and_everyone_else(self):
+        response = self.client.get(reverse('stats'))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.context['player'], self.anna)
+        self.assertEqual(response.context['stats'].points, 255)
+        self.assertEqual([row['user'] for row in response.context['ranking']], [self.anna, self.boris])
+        self.assertContains(response, '<option value="%s">Bořek</option>' % self.boris.pk, html=True)
+        self.assertContains(response, 'Body po měsících')
+
+    def test_page_shows_another_player_with_the_filters(self):
+        response = self.client.get(reverse('stats'), {'player': self.boris.pk, 'challenge': self.new.pk})
+
+        self.assertEqual(response.context['player'], self.boris)
+        self.assertEqual(response.context['stats'].points, 100)
+        self.assertEqual(response.context['challenges'][0]['challenge'], self.new)
+        ranking_url = response.context['ranking'][1]['url']
+        self.assertIn(f'challenge={self.new.pk}', ranking_url)
+        self.assertIn(f'player={self.anna.pk}', ranking_url)
+
+    def test_page_ignores_filters_that_are_not_valid(self):
+        response = self.client.get(
+            reverse('stats'), {'player': 999, 'challenge': 'x', 'phase': 'all', 'since': 'nope'},
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.context['player'], self.anna)
+        self.assertEqual(response.context['stats'].points, 255)
+
+    def test_period_presets_keep_the_other_filters(self):
+        today = timezone.localdate()
+        first_date, last_date = period_bounds(MONTH, today)
+
+        response = self.client.get(reverse('stats'), {'exercise': 'pushups', 'since': first_date, 'until': last_date})
+
+        presets = response.context['presets']
+        self.assertEqual([preset['is_on'] for preset in presets], [False, True, False, False, False])
+        self.assertEqual(presets[0]['url'], '?exercise=pushups')
+        self.assertContains(response, 'Tady zatím nic zapsaného není.')
+
+    def test_a_player_who_never_played_sees_the_others(self):
+        cyril = get_user_model().objects.create_user(
+            'cyril@example.cz', is_approved=True, first_name='Cyril', last_name='Nový', birth_year=1990,
+            contact_method='email',
+        )
+        self.client.force_login(cyril)
+
+        response = self.client.get(reverse('stats'))
+
+        self.assertEqual(response.context['player'], cyril)
+        self.assertTrue(response.context['stats'].is_empty)
+        self.assertEqual(len(response.context['ranking']), 2)

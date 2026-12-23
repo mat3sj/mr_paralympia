@@ -12,10 +12,11 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 
 from accounts.emails import send_approval_email
-from challenges.forms import DayForm
+from challenges.forms import DayForm, StatsFilterForm
 from challenges.models import Challenge, Participant
 from challenges.payments import payment_message, payment_qr_svg
 from challenges.standings import build_scoreboard, date_range
+from challenges.stats import MONTH, YEAR, Filters, Stats, period_bounds, previous_bounds, ranking
 
 
 @login_required
@@ -196,6 +197,68 @@ def exercises(request):
             {'exercise': exercise, 'figure': figure_template(exercise)}
             for exercise in challenge.exercises.all()
         ],
+    })
+
+
+def with_query(query, **changes):
+    """The address of this page with some of its filters changed; None removes one."""
+    query = query.copy()
+    for name, value in changes.items():
+        query.pop(name, None)
+        if value is not None:
+            query[name] = value
+    return f'?{query.urlencode()}'
+
+
+def period_presets(query, filters, today):
+    """Links to the usual periods, keeping the other filters."""
+    periods = [
+        (_('All time'), (None, None)),
+        (_('This month'), period_bounds(MONTH, today)),
+        (_('Last month'), previous_bounds(MONTH, today)),
+        (_('This year'), period_bounds(YEAR, today)),
+        (_('Last year'), previous_bounds(YEAR, today)),
+    ]
+    return [
+        {
+            'label': label,
+            'url': with_query(
+                query,
+                since=first_date.isoformat() if first_date else None,
+                until=last_date.isoformat() if last_date else None,
+            ),
+            'is_on': (filters.first_date, filters.last_date) == (first_date, last_date),
+        }
+        for label, (first_date, last_date) in periods
+    ]
+
+
+@login_required
+def stats(request):
+    """Anyone's statistics across all challenges, the warm-ups included, which the board leaves out from the start."""
+    form = StatsFilterForm(request.GET, user=request.user)
+    player = form.value_of('player') or request.user
+    filters = Filters(
+        challenge=form.value_of('challenge'),
+        phase=form.value_of('phase') or '',
+        exercise=form.value_of('exercise') or '',
+        first_date=form.value_of('since'),
+        last_date=form.value_of('until'),
+    )
+    today = timezone.localdate()
+    player_stats = Stats(player, filters, today)
+    rows = ranking(filters)
+    for row in rows:
+        row['url'] = with_query(request.GET, player=str(row['user'].pk))
+    return render(request, 'challenges/stats.html', {
+        'form': form,
+        'player': player,
+        'stats': player_stats,
+        'chart': player_stats.chart,
+        'exercises': player_stats.exercises,
+        'challenges': player_stats.challenges,
+        'ranking': rows,
+        'presets': period_presets(request.GET, filters, today),
     })
 
 

@@ -65,7 +65,7 @@ class ProfileForm(forms.ModelForm):
         model = User
         fields = [
             'photo', 'first_name', 'last_name', 'nickname', 'birth_year', 'hometown', 'job', 'hobbies', 'contact_method', 'phone',
-            'language',
+            'language', 'gets_monthly_newsletter', 'gets_quarterly_newsletter', 'gets_yearly_newsletter',
         ]
         widgets = {
             'photo': forms.FileInput(attrs={'accept': 'image/*'}),

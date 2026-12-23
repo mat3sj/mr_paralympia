@@ -1,0 +1,177 @@
+{% extends "layouts/app.html" %}
+{% load i18n %}
+{% block title %}{% trans "Stats" %}{% endblock %}
+{% block heading %}# {% trans "stats" %}{% endblock %}
+{% block subheading %}{% trans "Every challenge, warm-ups included" %}{% endblock %}
+{% block main %}
+<div class="stack stats">
+  <form class="card stats-filters" method="get" data-autosubmit>
+    {% for field in form %}
+      <div class="field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}</div>
+    {% endfor %}
+    <noscript><div class="field"><span class="hint">&nbsp;</span><button class="btn primary" type="submit">{% trans "Show" %}</button></div></noscript>
+  </form>
+  <nav class="filters" aria-label="{% trans 'Period' %}">
+    {% for preset in presets %}<a class="{% if preset.is_on %}on{% endif %}" href="{{ preset.url }}">{{ preset.label }}</a>{% endfor %}
+  </nav>
+
+  {% if stats.is_empty %}
+    <div class="card banner">
+      <b>{% if player == user %}{% trans "Nothing logged here yet." %}{% else %}{% blocktrans with name=player.display_name %}{{ name }} has nothing logged here yet.{% endblocktrans %}{% endif %}</b>
+      <span class="hint">{% trans "Try another period or another exercise." %}</span>
+    </div>
+  {% else %}
+    <div class="tiles">
+      <div class="card tile">
+        <span class="label">{% trans "Points" %}</span>
+        <b class="value">{{ stats.points|floatformat:"-1g" }}</b>
+        {% if stats.warmup_points and stats.challenge_points %}
+          <span class="note">{% blocktrans with challenge=stats.challenge_points|floatformat:"-1g" warmup=stats.warmup_points|floatformat:"-1g" %}{{ challenge }} in challenges, {{ warmup }} in warm-ups{% endblocktrans %}</span>
+        {% elif stats.warmup_points %}
+          <span class="note">{% trans "all in warm-ups" %}</span>
+        {% endif %}
+      </div>
+      <div class="card tile">
+        <span class="label">{% trans "Days with a record" %}</span>
+        <b class="value">{{ stats.days|length }}</b>
+        {% with streak=stats.longest_streak %}
+          <span class="note">{% blocktrans count days=streak.0 %}longest streak {{ days }} day{% plural %}longest streak {{ days }} days{% endblocktrans %}{% if streak.0 > 1 %} ({{ streak.1|date:"j. n." }}–{{ streak.2|date:"j. n. Y" }}){% endif %}</span>
+        {% endwith %}
+      </div>
+      <div class="card tile">
+        <span class="label">{% trans "Best day" %}</span>
+        <b class="value">{{ stats.best_day.points|floatformat:"-1g" }}</b>
+        <span class="note">{{ stats.best_day.date|date:"l j. n. Y" }}</span>
+      </div>
+      <div class="card tile">
+        <span class="label">{% trans "Average day" %}</span>
+        <b class="value">{{ stats.average|floatformat:"0g" }}</b>
+        <span class="note">{% trans "points a day with a record" %}</span>
+      </div>
+    </div>
+
+    {% if chart %}
+      <section class="card chart-card">
+        <div class="chart-head">
+          <h2>{% if chart.step == 'day' %}{% trans "Points by day" %}{% elif chart.step == 'week' %}{% trans "Points by week" %}{% else %}{% trans "Points by month" %}{% endif %}</h2>
+          {% if chart.has_warmup and chart.has_challenge %}
+            <div class="legend">
+              <span><i class="key challenge"></i>{% trans "challenge" %}</span>
+              <span><i class="key warmup"></i>{% trans "warm-up" %}</span>
+            </div>
+          {% endif %}
+        </div>
+        <div class="chart">
+          <div class="chart-ticks" aria-hidden="true">
+            {% for tick in chart.ticks %}<span style="top: {% cycle '0' '50' '100' %}%">{{ tick|floatformat:"-1g" }}</span>{% endfor %}
+          </div>
+          <div class="chart-plot">
+            {% for bucket in chart.buckets %}
+              <button type="button" class="chart-col" data-tip aria-label="{{ bucket.title }}: {{ bucket.total|floatformat:'-1g' }}">
+                {% if bucket.warmup %}<i class="seg warmup" style="height: {{ bucket.warmup_height|stringformat:'.2f' }}%"></i>{% endif %}
+                {% if bucket.challenge %}<i class="seg challenge" style="height: {{ bucket.challenge_height|stringformat:'.2f' }}%"></i>{% endif %}
+                <template class="tip-content">
+                  <h4>{{ bucket.title }}</h4>
+                  {% if bucket.total %}
+                    <table>
+                      {% if bucket.challenge %}<tr><td><i class="key challenge"></i>{% trans "challenge" %}</td><td>{{ bucket.challenge|floatformat:"-1g" }}</td></tr>{% endif %}
+                      {% if bucket.warmup %}<tr><td><i class="key warmup"></i>{% trans "warm-up" %}</td><td>{{ bucket.warmup|floatformat:"-1g" }}</td></tr>{% endif %}
+                      {% if bucket.challenge and bucket.warmup %}<tr class="total"><td>{% trans "Total" %}</td><td>{{ bucket.total|floatformat:"-1g" }}</td></tr>{% endif %}
+                    </table>
+                  {% else %}
+                    <p class="hint">{% trans "Nothing logged." %}</p>
+                  {% endif %}
+                </template>
+              </button>
+            {% endfor %}
+          </div>
+          <div class="chart-axis" aria-hidden="true">
+            {% for bucket in chart.buckets %}<span>{% if bucket.is_labeled %}{{ bucket.label }}{% endif %}</span>{% endfor %}
+          </div>
+        </div>
+        <details>
+          <summary class="hint">{% trans "As a table" %}</summary>
+          <table class="participants stats-table">
+            <thead><tr><th>{% trans "Period" %}</th><th class="n">{% trans "Challenge" %}</th><th class="n">{% trans "Warm-up" %}</th><th class="n">{% trans "Total" %}</th></tr></thead>
+            <tbody>
+              {% for bucket in chart.buckets %}
+                <tr><td>{{ bucket.title }}</td><td class="n">{{ bucket.challenge|floatformat:"-1g" }}</td><td class="n">{{ bucket.warmup|floatformat:"-1g" }}</td><td class="n"><b>{{ bucket.total|floatformat:"-1g" }}</b></td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </details>
+      </section>
+    {% endif %}
+
+    <section class="card admin-card">
+      <h2>{% trans "Exercises" %}</h2>
+      <div class="table-wrap">
+        <table class="participants stats-table">
+          <thead><tr><th>{% trans "Exercise" %}</th><th class="n">{% trans "Altogether" %}</th><th class="n">{% trans "Points" %}</th><th class="n">{% trans "Days" %}</th><th class="n">{% trans "Best day" %}</th></tr></thead>
+          <tbody>
+            {% for row in exercises %}
+              <tr>
+                <td><b>{{ row.name }}</b></td>
+                <td class="n">{{ row.amount }}</td>
+                <td class="n">{{ row.points|floatformat:"-1g" }}</td>
+                <td class="n">{{ row.days }}</td>
+                <td class="n">{{ row.best_amount }} <small class="hint">{{ row.best_date|date:"j. n. Y" }}</small></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card admin-card">
+      <h2>{% trans "Challenges" %}</h2>
+      <div class="table-wrap">
+        <table class="participants stats-table">
+          <thead><tr><th>{% trans "Challenge" %}</th><th class="n">{% trans "Challenge" %}</th><th class="n">{% trans "Warm-up" %}</th><th class="n">{% trans "Days" %}</th><th>{% trans "Result" %}</th></tr></thead>
+          <tbody>
+            {% for row in challenges %}
+              <tr>
+                <td><b>{{ row.challenge.name }}</b></td>
+                <td class="n">{{ row.challenge_points|floatformat:"-1g" }}</td>
+                <td class="n">{{ row.warmup_points|floatformat:"-1g" }}</td>
+                <td class="n">{{ row.days }}</td>
+                <td>
+                  {% with standing=row.standing %}
+                    {% if standing is None %}<span class="pill neutral">{% trans "not playing" %}</span>
+                    {% elif standing.status == 'winner' %}<span class="pill ok">{% trans "winner" %}</span>
+                    {% elif standing.status == 'out' %}<span class="pill neutral">{% blocktrans with number=standing.third_strike_day_number %}out on day {{ number }}{% endblocktrans %}</span>
+                    {% elif row.scoreboard.today < row.challenge.start_date %}<span class="pill neutral">{% trans "warm-up" %}</span>
+                    {% else %}<span class="pill ok">{% trans "playing" %}</span>{% endif %}
+                    {% if standing and standing.status != 'winner' %}<small class="hint">{% blocktrans with position=row.position players=row.players %}{{ position }}. of {{ players }}{% endblocktrans %}</small>{% endif %}
+                  {% endwith %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  {% endif %}
+
+  {% if ranking %}
+    <section class="card admin-card">
+      <h2>{% trans "All players" %}<span class="hint">{% trans "with the filters above" %}</span></h2>
+      <div class="table-wrap">
+        <table class="participants stats-table">
+          <thead><tr><th class="n rank">#</th><th>{% trans "Player" %}</th><th class="n">{% trans "Points" %}</th><th class="n">{% trans "Days" %}</th></tr></thead>
+          <tbody>
+            {% for row in ranking %}
+              <tr class="{% if row.user == player %}on{% endif %}">
+                <td class="n rank">{{ forloop.counter }}.</td>
+                <td><a href="{{ row.url }}">{{ row.user.display_name }}</a></td>
+                <td class="n">{{ row.points|floatformat:"-1g" }}</td>
+                <td class="n">{{ row.days }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  {% endif %}
+</div>
+{% endblock %}

@@ -28,6 +28,7 @@ PATHS_ALLOWED_BEFORE_APPROVAL = (
     '/profile/',
     '/waiting-for-approval/',
     '/language/',
+    '/newsletters/',
     '/admin/',
     '/favicon.ico',
     settings.MEDIA_URL,

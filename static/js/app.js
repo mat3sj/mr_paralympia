@@ -1,4 +1,4 @@
-// "My day" (steppers and autosave) and hover cards on the board.
+// "My day" (steppers and autosave), hover cards on the board and the stats chart, and the stats filters.
 const decimalSeparator = document.documentElement.lang === 'cs' ? ',' : '.';
 const parseNumber = (text) => Math.max(0, parseFloat(text.replace(',', '.')) || 0);
 const formatNumber = (number) => String(Math.round(number * 10) / 10).replace('.', decimalSeparator);
@@ -25,6 +25,12 @@ document.addEventListener('click', async (event) => {
   } catch (error) {
     window.prompt('', url);
   }
+});
+
+// The stats page's filters apply as soon as one changes.
+document.addEventListener('change', (event) => {
+  const form = event.target.closest('form[data-autosubmit]');
+  if (form) form.requestSubmit();
 });
 
 document.addEventListener('click', (event) => {

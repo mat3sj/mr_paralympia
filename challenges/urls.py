@@ -9,6 +9,7 @@ urlpatterns = [
     path('board/', views.board, name='board'),
     path('join/', views.join, name='join'),
     path('exercises/', views.exercises, name='exercises'),
+    path('stats/', views.stats, name='stats'),
     path('participants/', views.manage_participants, name='manage_participants'),
     path('api/sync/', api.sync, name='api_sync'),
 ]

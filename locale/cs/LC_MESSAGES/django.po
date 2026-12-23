@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 19:33+0100\n"
+"POT-Creation-Date: 2026-12-23 21:47+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -15,13 +15,13 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=(n == 1 && n % 1 == 0) ? 0 : (n >= 2 && n "
-"<= 4 && n % 1 == 0) ? 1: (n % 1 != 0 ) ? 2 : 3;\n"
+"Plural-Forms: nplurals=4; plural=(n == 1 && n % 1 == 0) ? 0 : (n >= 2 && n <= 4 && n % 1 == 0) ? 1: (n % 1 != 0 ) ? 2 : 3;\n"
 
 #: accounts/forms.py:47
 msgid "The anti-bot check failed. Reload the page and try again."
 msgstr ""
-"Ověření proti botům se nepovedlo. Načti stránku znovu a zkus to ještě jednou."
+"Ověření proti botům se nepovedlo. Načti stránku znovu a zkus to ještě "
+"jednou."
 
 #: accounts/forms.py:84
 msgid "Enter a real year of birth."
@@ -79,6 +79,18 @@ msgstr "telefonní číslo"
 msgid "approved"
 msgstr "schválen"
 
+#: accounts/models.py:71
+msgid "monthly stats"
+msgstr "měsíční statistiky"
+
+#: accounts/models.py:72
+msgid "quarterly stats"
+msgstr "čtvrtletní statistiky"
+
+#: accounts/models.py:73
+msgid "yearly stats"
+msgstr "roční statistiky"
+
 #: accounts/views.py:29
 msgid "Profile saved."
 msgstr "Profil uložen."
@@ -91,6 +103,58 @@ msgstr "Účet %(email)s je smazaný."
 #: accounts/views.py:119
 msgid "Django admin is for admins only."
 msgstr "Django admin je jen pro adminy."
+
+#: challenges/forms.py:71 templates/challenges/board.html:34
+#: templates/challenges/manage_participants.html:41
+#: templates/challenges/stats.html:161
+msgid "Player"
+msgstr "Hráč"
+
+#: challenges/forms.py:74
+msgid "All challenges"
+msgstr "Všechny výzvy"
+
+#: challenges/forms.py:74 templates/challenges/stats.html:95
+#: templates/challenges/stats.html:130 templates/layouts/app.html:9
+msgid "Challenge"
+msgstr "Výzva"
+
+#: challenges/forms.py:77
+msgid "Warm-up and challenge"
+msgstr "Rozcvička i výzva"
+
+#: challenges/forms.py:77
+msgid "Challenge only"
+msgstr "Jen výzva"
+
+#: challenges/forms.py:77
+msgid "Warm-up only"
+msgstr "Jen rozcvička"
+
+#: challenges/forms.py:79 templates/challenges/_day_panel.html:21
+#: templates/challenges/stats.html:110 templates/challenges/stats.html:130
+#: templates/challenges/stats.html:161
+msgid "Days"
+msgstr "Dny"
+
+#: challenges/forms.py:81 templates/challenges/stats.html:110
+#: templates/newsletters/newsletter.html:52
+msgid "Exercise"
+msgstr "Cvik"
+
+#: challenges/forms.py:83
+msgctxt "date range"
+msgid "From"
+msgstr "Od"
+
+#: challenges/forms.py:86
+msgctxt "date range"
+msgid "To"
+msgstr "Do"
+
+#: challenges/forms.py:97
+msgid "All exercises"
+msgstr "Všechny cviky"
 
 #: challenges/models.py:13
 msgid "name"
@@ -166,7 +230,7 @@ msgstr "název anglicky"
 
 #: challenges/models.py:126
 msgid "key"
-msgstr ""
+msgstr "klíč"
 
 #: challenges/models.py:127
 msgid "points per unit"
@@ -224,30 +288,198 @@ msgstr "datum"
 msgid "amount"
 msgstr "množství"
 
-#: challenges/views.py:161
+#: challenges/views.py:162
 msgid ""
 "You joined. Pay the entry fee; you can log exercise once an admin confirms "
 "it."
 msgstr ""
 "Jsi přihlášený. Zaplať startovné, zapisovat můžeš, jakmile ho admin potvrdí."
 
-#: challenges/views.py:212
+#: challenges/views.py:216
+msgid "All time"
+msgstr "Celá doba"
+
+#: challenges/views.py:217
+msgid "This month"
+msgstr "Tento měsíc"
+
+#: challenges/views.py:218
+msgid "Last month"
+msgstr "Minulý měsíc"
+
+#: challenges/views.py:219
+msgid "This year"
+msgstr "Letos"
+
+#: challenges/views.py:220
+msgid "Last year"
+msgstr "Loni"
+
+#: challenges/views.py:275
 #, python-format
 msgid "%(user)s approved."
 msgstr "%(user)s schválen."
 
-#: challenges/views.py:216
+#: challenges/views.py:279
 #, python-format
 msgid "Registration %(email)s deleted."
 msgstr "Registrace %(email)s smazána."
 
-#: config/settings.py:107
+#: config/settings.py:108
 msgid "Czech"
 msgstr "Čeština"
 
-#: config/settings.py:108
+#: config/settings.py:109
 msgid "English"
 msgstr "Angličtina"
+
+#: newsletters/emails.py:96
+#, python-format
+msgid "Q%(number)s %(year)s"
+msgstr "%(number)s. čtvrtletí %(year)s"
+
+#: newsletters/emails.py:103
+#, python-format
+msgid "%(count)s point"
+msgid_plural "%(count)s points"
+msgstr[0] "%(count)s bod"
+msgstr[1] "%(count)s body"
+msgstr[2] "%(count)s bodu"
+msgstr[3] "%(count)s bodů"
+
+#: newsletters/emails.py:107
+#, python-format
+msgid "%(count)s day"
+msgid_plural "%(count)s days"
+msgstr[0] "%(count)s den"
+msgstr[1] "%(count)s dny"
+msgstr[2] "%(count)s dne"
+msgstr[3] "%(count)s dní"
+
+#: newsletters/emails.py:113
+#, python-format
+msgid "Your %(period)s in Mr. Paralympia: %(points)s"
+msgstr "Tvůj rok %(period)s v Mr. Paralympia: %(points)s"
+
+#: newsletters/emails.py:114
+#, python-format
+msgid "%(period)s in Mr. Paralympia: %(points)s"
+msgstr "%(period)s v Mr. Paralympia: %(points)s"
+
+#: newsletters/emails.py:123
+msgid "The same as last month."
+msgstr "Stejně jako minulý měsíc."
+
+#: newsletters/emails.py:123
+msgid "The same as last quarter."
+msgstr "Stejně jako minulé čtvrtletí."
+
+#: newsletters/emails.py:124
+msgid "The same as last year."
+msgstr "Stejně jako loni."
+
+#: newsletters/emails.py:125
+msgid "compared with last month"
+msgstr "oproti minulému měsíci"
+
+#: newsletters/emails.py:125
+msgid "compared with last quarter"
+msgstr "oproti minulému čtvrtletí"
+
+#: newsletters/emails.py:126
+msgid "compared with last year"
+msgstr "oproti loňsku"
+
+#: newsletters/emails.py:135
+#, python-format
+msgid "day with a record of %(total)s"
+msgid_plural "days with a record of %(total)s"
+msgstr[0] "den se záznamem z %(total)s"
+msgstr[1] "dny se záznamem z %(total)s"
+msgstr[2] "dne se záznamem z %(total)s"
+msgstr[3] "dní se záznamem z %(total)s"
+
+#: newsletters/emails.py:142
+#, python-format
+msgid "best day, %(date)s"
+msgstr "nejlepší den, %(date)s"
+
+#: newsletters/emails.py:145
+msgid "longest streak"
+msgstr "nejdelší série"
+
+#: newsletters/emails.py:146 templates/challenges/stats.html:49
+msgid "points a day with a record"
+msgstr "bodů za den se záznamem"
+
+#: newsletters/emails.py:181
+msgid "you won!"
+msgstr "vítězství!"
+
+#: newsletters/emails.py:183 templates/challenges/board.html:103
+#: templates/challenges/stats.html:142
+#, python-format
+msgid "out on day %(number)s"
+msgstr "venku od %(number)s. dne"
+
+#: newsletters/emails.py:185
+#, python-format
+msgid "warm-up, it starts on %(date)s"
+msgstr "rozcvička, začíná %(date)s"
+
+#: newsletters/emails.py:187
+#, python-format
+msgid "still in, %(count)s strike"
+msgid_plural "still in, %(count)s strikes"
+msgstr[0] "ve hře, %(count)s strike"
+msgstr[1] "ve hře, %(count)s striky"
+msgstr[2] "ve hře, %(count)s striku"
+msgstr[3] "ve hře, %(count)s striků"
+
+#: newsletters/emails.py:192
+#, python-format
+msgid "%(position)s. of %(players)s on the board"
+msgstr "%(position)s. místo z %(players)s v tabulce"
+
+#: newsletters/emails.py:205
+#, python-format
+msgid "%(challenge)s in the challenge, %(warmup)s in the warm-up"
+msgstr "%(challenge)s ve výzvě, %(warmup)s v rozcvičce"
+
+#: newsletters/emails.py:209
+msgid "All of them in the warm-up."
+msgstr "Všechny v rozcvičce."
+
+#: newsletters/emails.py:216
+msgid "Monthly stats"
+msgstr "Měsíční statistiky"
+
+#: newsletters/emails.py:216
+msgid "Quarterly stats"
+msgstr "Čtvrtletní statistiky"
+
+#: newsletters/emails.py:216
+msgid "Yearly stats"
+msgstr "Roční statistiky"
+
+#: newsletters/emails.py:218
+#, python-format
+msgid "%(period)s: %(points)s"
+msgstr "%(period)s: %(points)s"
+
+#: newsletters/emails.py:239
+msgid "The monthly stats come on the first day of a month."
+msgstr "Měsíční statistiky chodí prvního dne v měsíci."
+
+#: newsletters/emails.py:240
+msgid ""
+"The quarterly stats come on the first day of January, April, July and "
+"October."
+msgstr "Čtvrtletní statistiky chodí 1. ledna, dubna, července a října."
+
+#: newsletters/emails.py:241
+msgid "The yearly stats come on the first of January."
+msgstr "Roční statistiky chodí 1. ledna."
 
 #: templates/account/_google_button.html:4
 msgid "Continue with Google"
@@ -435,8 +667,8 @@ msgstr "Někdo, nejspíš ty, chce nové heslo k účtu %(email)s."
 #: templates/account/email/password_reset_key_message.html:9
 #: templates/account/email/password_reset_key_message.txt:6
 msgid ""
-"If you don't know what this is about, do nothing and your password stays the "
-"same."
+"If you don't know what this is about, do nothing and your password stays the"
+" same."
 msgstr "Jestli nevíš, o co jde, nic nedělej a heslo zůstane stejné."
 
 #: templates/account/email/unknown_account_message.html:3
@@ -456,8 +688,8 @@ msgid ""
 "Someone, probably you, asked for a new password for %(email)s, but there is "
 "no account with this address."
 msgstr ""
-"Někdo, nejspíš ty, chtěl nové heslo pro %(email)s, ale účet s touhle adresou "
-"neexistuje."
+"Někdo, nejspíš ty, chtěl nové heslo pro %(email)s, ale účet s touhle adresou"
+" neexistuje."
 
 #: templates/account/email/unknown_account_message.html:7
 #: templates/account/email/unknown_account_message.txt:6
@@ -491,8 +723,8 @@ msgid ""
 "No account yet? <a href=\"%(signup_url)s\">Sign up</a>. Forgot your "
 "password? Happens to the best of us, <a href=\"%(reset_url)s\">reset it</a>."
 msgstr ""
-"Nemáš účet? <a href=\"%(signup_url)s\">Zaregistruj se</a>. Zapomenuté heslo? "
-"Stává se i nejlepším, <a href=\"%(reset_url)s\">obnov si ho</a>."
+"Nemáš účet? <a href=\"%(signup_url)s\">Zaregistruj se</a>. Zapomenuté heslo?"
+" Stává se i nejlepším, <a href=\"%(reset_url)s\">obnov si ho</a>."
 
 #: templates/account/signup.html:3 templates/account/signup.html:6
 #: templates/account/signup.html:16
@@ -537,13 +769,13 @@ msgstr "deaktivovaný"
 msgid "Users"
 msgstr "Uživatelé"
 
-#: templates/accounts/manage_users.html:4 templates/layouts/app.html:19
+#: templates/accounts/manage_users.html:4 templates/layouts/app.html:20
 msgid "users"
 msgstr "uživatelé"
 
 #: templates/accounts/manage_users.html:5
 #: templates/challenges/manage_participants.html:5
-#: templates/layouts/app.html:17
+#: templates/layouts/app.html:18
 msgid "Admin only"
 msgstr "Jen pro admina"
 
@@ -618,11 +850,11 @@ msgstr "Smazat"
 msgid "Nobody here."
 msgstr "Nikdo tu není."
 
-#: templates/accounts/profile.html:3 templates/layouts/app.html:44
+#: templates/accounts/profile.html:3 templates/layouts/app.html:46
 msgid "Profile"
 msgstr "Profil"
 
-#: templates/accounts/profile.html:4 templates/layouts/app.html:15
+#: templates/accounts/profile.html:4 templates/layouts/app.html:16
 msgid "profile"
 msgstr "profil"
 
@@ -664,8 +896,8 @@ msgstr "Přezdívka"
 
 #: templates/accounts/profile.html:29
 msgid ""
-"Shows in the board instead of your name. Arnold had the Austrian Oak; what's "
-"yours?"
+"Shows in the board instead of your name. Arnold had the Austrian Oak; what's"
+" yours?"
 msgstr "V tabulce se ukáže místo jména. Arnold byl Rakouský dub, co ty?"
 
 #: templates/accounts/profile.html:33
@@ -710,7 +942,21 @@ msgstr "Jazyk"
 msgid "Saved to your account. Browser and system settings are ignored."
 msgstr "Uloží se k účtu. Nastavení prohlížeče ani systému se nebere v potaz."
 
-#: templates/accounts/profile.html:47
+#: templates/accounts/profile.html:48
+msgid "My stats by email"
+msgstr "Moje statistiky e-mailem"
+
+#: templates/accounts/profile.html:50
+msgid ""
+"Points, days, the best day and every exercise of the past month, quarter or "
+"year, on the first day of the next. Nothing comes for a period with nothing "
+"logged."
+msgstr ""
+"Body, dny, nejlepší den a všechny cviky za uplynulý měsíc, čtvrtletí nebo "
+"rok, vždy první den toho dalšího. Za období bez jediného záznamu nepřijde "
+"nic."
+
+#: templates/accounts/profile.html:52
 msgid "Save profile"
 msgstr "Uložit profil"
 
@@ -725,8 +971,8 @@ msgstr "Skoro hotovo"
 
 #: templates/accounts/waiting_for_approval.html:6
 msgid ""
-"An admin has to approve your account. You will get an email once it happens. "
-"Meanwhile, a few push-ups off the record won't hurt."
+"An admin has to approve your account. You will get an email once it happens."
+" Meanwhile, a few push-ups off the record won't hurt."
 msgstr ""
 "Tvůj účet musí schválit admin. Až se to stane, přijde ti e-mail. Mezitím "
 "neuškodí pár kliků nanečisto."
@@ -735,7 +981,8 @@ msgstr ""
 msgid "Edit profile"
 msgstr "Upravit profil"
 
-#: templates/accounts/waiting_for_approval.html:8 templates/layouts/app.html:26
+#: templates/accounts/waiting_for_approval.html:8
+#: templates/layouts/app.html:27
 msgid "Sign out"
 msgstr "Odhlásit"
 
@@ -767,10 +1014,6 @@ msgid ""
 "Until then the minimum stays at %(minimum)s points and there are no strikes."
 msgstr ""
 "Do té doby zůstává minimum na %(minimum)s bodech a striky se nepočítají."
-
-#: templates/challenges/_day_panel.html:21
-msgid "Days"
-msgstr "Dny"
 
 #: templates/challenges/_day_panel.html:24
 msgid "today"
@@ -808,7 +1051,8 @@ msgstr "Nesplněno, adaptace (bez striku)"
 msgid "Strike, %(missing)s pts missing"
 msgstr "Strike, chybí %(missing)s b."
 
-#: templates/challenges/_day_panel.html:50
+#: templates/challenges/_day_panel.html:50 templates/challenges/stats.html:95
+#: templates/challenges/stats.html:130
 msgid "Warm-up"
 msgstr "Rozcvička"
 
@@ -818,6 +1062,7 @@ msgid "Day %(number)s"
 msgstr "%(number)s. den"
 
 #: templates/challenges/_day_panel.html:51
+#: templates/newsletters/newsletter.txt:10
 msgid "pts"
 msgstr "b."
 
@@ -922,7 +1167,7 @@ msgstr "%(points)s b. za kus, počítají se celé body"
 msgid "%(points)s pts per rep"
 msgstr "%(points)s b. za kus"
 
-#: templates/challenges/board.html:3 templates/layouts/app.html:41
+#: templates/challenges/board.html:3 templates/layouts/app.html:42
 msgid "Board"
 msgstr "Tabulka"
 
@@ -983,16 +1228,15 @@ msgstr "vyléčený strike"
 msgid "today (still running)"
 msgstr "dnes (ještě běží)"
 
-#: templates/challenges/board.html:34
-#: templates/challenges/manage_participants.html:41
-msgid "Player"
-msgstr "Hráč"
-
 #: templates/challenges/board.html:37 templates/challenges/board.html:73
+#: templates/challenges/stats.html:60 templates/challenges/stats.html:78
+#: templates/challenges/stats.html:143
+#: templates/newsletters/newsletter.html:31
 msgid "warm-up"
 msgstr "rozcvička"
 
-#: templates/challenges/board.html:39
+#: templates/challenges/board.html:39 templates/challenges/stats.html:79
+#: templates/challenges/stats.html:95
 msgid "Total"
 msgstr "Celkem"
 
@@ -1015,7 +1259,7 @@ msgstr "%(number)s. den"
 msgid "Total (minimum %(minimum)s)"
 msgstr "Celkem (minimum %(minimum)s)"
 
-#: templates/challenges/board.html:82
+#: templates/challenges/board.html:82 templates/challenges/stats.html:82
 msgid "Nothing logged."
 msgstr "Nic nezapsáno."
 
@@ -1045,14 +1289,9 @@ msgstr "Adaptační období, bez striku."
 msgid "The day is still running."
 msgstr "Den ještě běží."
 
-#: templates/challenges/board.html:102
+#: templates/challenges/board.html:102 templates/challenges/stats.html:141
 msgid "winner"
 msgstr "vítěz"
-
-#: templates/challenges/board.html:103
-#, python-format
-msgid "out on day %(number)s"
-msgstr "venku od %(number)s. dne"
 
 #: templates/challenges/board.html:104
 msgid "being eliminated"
@@ -1062,14 +1301,14 @@ msgstr "vypadává"
 msgid "at risk"
 msgstr "ohrožen"
 
-#: templates/challenges/board.html:106
+#: templates/challenges/board.html:106 templates/challenges/stats.html:144
 msgid "playing"
 msgstr "ve hře"
 
 #: templates/challenges/board.html:114
 msgid ""
-"Each column is a day with its minimum. Hover over a number for the breakdown "
-"and over a name for the profile (on a phone, tap)."
+"Each column is a day with its minimum. Hover over a number for the breakdown"
+" and over a name for the profile (on a phone, tap)."
 msgstr ""
 "Každý sloupec je den a jeho minimum. Najeď na číslo pro rozpad po cvicích a "
 "na jméno pro profil (na mobilu ťukni)."
@@ -1078,7 +1317,7 @@ msgstr ""
 msgid "The total counts the challenge days only, not the warm-up."
 msgstr "Celkem počítá jen dny výzvy, rozcvičku ne."
 
-#: templates/challenges/day.html:3 templates/layouts/app.html:40
+#: templates/challenges/day.html:3 templates/layouts/app.html:41
 msgid "My day"
 msgstr "Můj den"
 
@@ -1086,8 +1325,9 @@ msgstr "Můj den"
 msgid "my-day"
 msgstr "můj-den"
 
-#: templates/challenges/exercises.html:3 templates/challenges/exercises.html:13
-#: templates/layouts/app.html:43
+#: templates/challenges/exercises.html:3
+#: templates/challenges/exercises.html:13 templates/challenges/stats.html:107
+#: templates/layouts/app.html:44 templates/newsletters/newsletter.txt:9
 msgid "Exercises"
 msgstr "Cviky"
 
@@ -1137,7 +1377,7 @@ msgstr ""
 "Návod k tomuhle zatím chybí. Dělej ho tak, jak by to schválil tvůj "
 "tělocvikář."
 
-#: templates/challenges/join.html:3 templates/layouts/app.html:42
+#: templates/challenges/join.html:3 templates/layouts/app.html:43
 msgid "Rules"
 msgstr "Pravidla"
 
@@ -1247,7 +1487,7 @@ msgid "Participants"
 msgstr "Účastníci"
 
 #: templates/challenges/manage_participants.html:4
-#: templates/layouts/app.html:18
+#: templates/layouts/app.html:19
 msgid "participants"
 msgstr "účastníci"
 
@@ -1293,8 +1533,8 @@ msgid ""
 "Without a confirmed entry fee a player cannot log exercise. Variable symbol "
 "= user number."
 msgstr ""
-"Bez potvrzeného startovného hráč nemůže zapisovat. Variabilní symbol = číslo "
-"uživatele."
+"Bez potvrzeného startovného hráč nemůže zapisovat. Variabilní symbol = číslo"
+" uživatele."
 
 #: templates/challenges/manage_participants.html:41
 msgid "VS"
@@ -1313,23 +1553,204 @@ msgstr "Zaplaceno"
 msgid "Nobody has joined yet."
 msgstr "Zatím se nikdo nepřihlásil."
 
+#: templates/challenges/stats.html:3 templates/layouts/app.html:45
+msgid "Stats"
+msgstr "Statistiky"
+
+#: templates/challenges/stats.html:4 templates/layouts/app.html:14
+msgid "stats"
+msgstr "statistiky"
+
+#: templates/challenges/stats.html:5
+msgid "Every challenge, warm-ups included"
+msgstr "Všechny výzvy včetně rozcviček"
+
+#: templates/challenges/stats.html:12
+msgid "Show"
+msgstr "Zobrazit"
+
+#: templates/challenges/stats.html:14 templates/challenges/stats.html:95
+msgid "Period"
+msgstr "Období"
+
+#: templates/challenges/stats.html:20
+msgid "Nothing logged here yet."
+msgstr "Tady zatím nic zapsaného není."
+
+#: templates/challenges/stats.html:20
+#, python-format
+msgid "%(name)s has nothing logged here yet."
+msgstr "%(name)s tu zatím nemá nic zapsaného."
+
+#: templates/challenges/stats.html:21
+msgid "Try another period or another exercise."
+msgstr "Zkus jiné období nebo jiný cvik."
+
+#: templates/challenges/stats.html:26 templates/challenges/stats.html:110
+#: templates/challenges/stats.html:161
+#: templates/newsletters/newsletter.html:54
+msgid "Points"
+msgstr "Body"
+
+#: templates/challenges/stats.html:29
+#, python-format
+msgid "%(challenge)s in challenges, %(warmup)s in warm-ups"
+msgstr "%(challenge)s ve výzvách, %(warmup)s v rozcvičkách"
+
+#: templates/challenges/stats.html:31
+msgid "all in warm-ups"
+msgstr "všechny v rozcvičkách"
+
+#: templates/challenges/stats.html:35
+msgid "Days with a record"
+msgstr "Dny se záznamem"
+
+#: templates/challenges/stats.html:38
+#, python-format
+msgid "longest streak %(days)s day"
+msgid_plural "longest streak %(days)s days"
+msgstr[0] "nejdelší série %(days)s den"
+msgstr[1] "nejdelší série %(days)s dny"
+msgstr[2] "nejdelší série %(days)s dne"
+msgstr[3] "nejdelší série %(days)s dní"
+
+#: templates/challenges/stats.html:42 templates/challenges/stats.html:110
+msgid "Best day"
+msgstr "Nejlepší den"
+
+#: templates/challenges/stats.html:47
+msgid "Average day"
+msgstr "Průměrný den"
+
+#: templates/challenges/stats.html:56 templates/newsletters/newsletter.html:29
+msgid "Points by day"
+msgstr "Body po dnech"
+
+#: templates/challenges/stats.html:56 templates/newsletters/newsletter.html:29
+msgid "Points by week"
+msgstr "Body po týdnech"
+
+#: templates/challenges/stats.html:56 templates/newsletters/newsletter.html:29
+msgid "Points by month"
+msgstr "Body po měsících"
+
+#: templates/challenges/stats.html:59 templates/challenges/stats.html:77
+#: templates/newsletters/newsletter.html:31
+msgid "challenge"
+msgstr "výzva"
+
+#: templates/challenges/stats.html:93
+msgid "As a table"
+msgstr "Jako tabulka"
+
+#: templates/challenges/stats.html:110
+#: templates/newsletters/newsletter.html:53
+msgid "Altogether"
+msgstr "Celkem"
+
+#: templates/challenges/stats.html:127
+msgid "Challenges"
+msgstr "Výzvy"
+
+#: templates/challenges/stats.html:130
+msgid "Result"
+msgstr "Výsledek"
+
+#: templates/challenges/stats.html:140
+msgid "not playing"
+msgstr "nehraje"
+
+#: templates/challenges/stats.html:145
+#, python-format
+msgid "%(position)s. of %(players)s"
+msgstr "%(position)s. z %(players)s"
+
+#: templates/challenges/stats.html:158
+msgid "All players"
+msgstr "Všichni hráči"
+
+#: templates/challenges/stats.html:158
+msgid "with the filters above"
+msgstr "podle filtrů nahoře"
+
 #: templates/emails/_button.html:8
 msgid "If the button doesn't work, copy this link into your browser:"
 msgstr "Kdyby tlačítko nefungovalo, zkopíruj si tenhle odkaz do prohlížeče:"
 
-#: templates/layouts/app.html:9
-msgid "Challenge"
-msgstr "Výzva"
-
-#: templates/layouts/app.html:14
+#: templates/layouts/app.html:15
 msgid "Me"
 msgstr "Já"
+
+#: templates/newsletters/newsletter.html:31
+#, python-format
+msgid "top %(top)s"
+msgstr "max. %(top)s"
+
+#: templates/newsletters/newsletter.html:69
+#: templates/newsletters/newsletter.txt:13
+msgid "All my stats"
+msgstr "Všechny moje statistiky"
+
+#: templates/newsletters/newsletter.html:70
+#: templates/newsletters/newsletter.txt:15
+msgid "Change it in your profile"
+msgstr "Změnit v profilu"
+
+#: templates/newsletters/newsletter.html:70
+#: templates/newsletters/newsletter.txt:16
+msgid "Stop these emails"
+msgstr "Už neposílat"
+
+#: templates/newsletters/unsubscribe.html:3
+msgid "Stats by email"
+msgstr "Statistiky e-mailem"
+
+#: templates/newsletters/unsubscribe.html:6
+msgid "No more monthly stats"
+msgstr "Měsíční statistiky už chodit nebudou"
+
+#: templates/newsletters/unsubscribe.html:6
+msgid "No more quarterly stats"
+msgstr "Čtvrtletní statistiky už chodit nebudou"
+
+#: templates/newsletters/unsubscribe.html:6
+msgid "No more yearly stats"
+msgstr "Roční statistiky už chodit nebudou"
+
+#: templates/newsletters/unsubscribe.html:7
+msgid ""
+"Done. You can switch it on again, or change the others, in your profile."
+msgstr "Hotovo. Znovu je zapneš, nebo nastavíš ty ostatní, v profilu."
+
+#: templates/newsletters/unsubscribe.html:8
+msgid "Open the profile"
+msgstr "Otevřít profil"
+
+#: templates/newsletters/unsubscribe.html:10
+msgid "Stop the monthly stats?"
+msgstr "Zastavit měsíční statistiky?"
+
+#: templates/newsletters/unsubscribe.html:10
+msgid "Stop the quarterly stats?"
+msgstr "Zastavit čtvrtletní statistiky?"
+
+#: templates/newsletters/unsubscribe.html:10
+msgid "Stop the yearly stats?"
+msgstr "Zastavit roční statistiky?"
+
+#: templates/newsletters/unsubscribe.html:11
+msgid "The other emails keep coming. You can change them all in your profile."
+msgstr "Ostatní e-maily budou chodit dál. Všechny si nastavíš v profilu."
+
+#: templates/newsletters/unsubscribe.html:12
+msgid "Stop it"
+msgstr "Zastavit"
 
 #: templates/partials/share.html:7
 #, python-format
 msgid ""
-"I'm in for Mr. Paralympia, an exercise challenge for %(year)s. Will you join "
-"me? Sign-ups until %(date)s"
+"I'm in for Mr. Paralympia, an exercise challenge for %(year)s. Will you join"
+" me? Sign-ups until %(date)s"
 msgstr ""
 "Jdu do Mr. Paralympia, cvičební výzvy na rok %(year)s. Přidáš se? Přihlášky "
 "do %(date)s"
