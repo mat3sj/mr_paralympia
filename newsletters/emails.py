@@ -10,7 +10,7 @@ from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core import signing
 from django.core.mail import EmailMultiAlternatives
-from django.db.models import Q
+from django.db.models import Min, Q
 from django.template.defaultfilters import capfirst
 from django.template.loader import render_to_string
 from django.urls import reverse
@@ -19,6 +19,7 @@ from django.utils.dateformat import format as format_date
 from django.utils.translation import gettext as _
 from django.utils.translation import ngettext
 
+from challenges.models import Entry
 from challenges.stats import MONTH, QUARTER, YEAR, Filters, Stats, number, period_bounds, previous_bounds
 from newsletters.models import SentNewsletter
 
@@ -41,16 +42,22 @@ CHART_HEIGHT = 90
 
 
 class Newsletter:
-    """A user's stats of the month, quarter or year the date is in, against the one before."""
+    """A user's stats of the month, quarter or year the date is in, against the one before.
+
+    A player who started during the period counts from their first record, so the first year isn't 365 days of
+    mostly nothing. The challenges are as they stood on the period's last day, as the board showed them then.
+    """
 
     def __init__(self, user, kind, date, today=None):
         self.user = user
         self.kind = kind
         self.first_date, self.last_date = period_bounds(kind, date)
-        today = today or timezone.localdate()
-        self.stats = Stats(user, Filters(first_date=self.first_date, last_date=self.last_date), today)
+        as_of = min(today or timezone.localdate(), self.last_date)
+        first_record = Entry.objects.filter(participant__user=user).aggregate(date=Min('date'))['date']
+        self.counted_from = max(self.first_date, first_record) if first_record else self.first_date
+        self.stats = Stats(user, Filters(first_date=self.counted_from, last_date=self.last_date), as_of)
         previous_first, previous_last = previous_bounds(kind, date)
-        self.previous = Stats(user, Filters(first_date=previous_first, last_date=previous_last), today)
+        self.previous = Stats(user, Filters(first_date=previous_first, last_date=previous_last), as_of)
 
     @property
     def is_empty(self):
@@ -122,7 +129,7 @@ def comparison(newsletter):
 
 def tiles(newsletter):
     stats = newsletter.stats
-    period_days = (newsletter.last_date - newsletter.first_date).days + 1
+    period_days = (newsletter.last_date - newsletter.counted_from).days + 1
     result = [{
         'value': number(len(stats.days)),
         'label': ngettext('day with a record of %(total)s', 'days with a record of %(total)s', len(stats.days)) % {
@@ -268,14 +275,16 @@ def due_periods(today):
 
 def send_due_newsletters(now=None):
     """Sends every user the newsletters they want that are due and not sent yet. Of those covering the same days (all
-    three on New Year's Day) only the biggest goes. A newsletter with nothing logged is skipped."""
+    three on New Year's Day) only the biggest goes. A newsletter with nothing logged is skipped.
+    Returns [(email, kind, first date)] of those sent."""
+    sent = []
     now = timezone.localtime(now)
     if now.hour < SEND_HOUR:
-        return
+        return sent
     today = now.date()
     due = due_periods(today)
     if not due:
-        return
+        return sent
     users = get_user_model().objects.filter(Q(is_approved=True) | Q(is_staff=True), is_active=True)
     for user in users:
         handled = set(user.sent_newsletters.values_list('kind', 'first_date'))
@@ -298,4 +307,5 @@ def send_due_newsletters(now=None):
                 continue
             SentNewsletter.objects.create(user=user, kind=kind, first_date=first_date)
             sent_last_date = last_date
-            logger.info('Sent the %s newsletter from %s to %s', kind, first_date, user.email)
+            sent.append((user.email, kind, first_date))
+    return sent

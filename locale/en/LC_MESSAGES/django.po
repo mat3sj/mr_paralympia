@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 19:49+0100\n"
+"POT-Creation-Date: 2026-12-23 21:46+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -331,143 +331,143 @@ msgstr ""
 msgid "English"
 msgstr ""
 
-#: newsletters/emails.py:89
+#: newsletters/emails.py:96
 #, python-format
 msgid "Q%(number)s %(year)s"
 msgstr ""
 
-#: newsletters/emails.py:96
+#: newsletters/emails.py:103
 #, python-format
 msgid "%(count)s point"
 msgid_plural "%(count)s points"
 msgstr[0] ""
 msgstr[1] ""
 
-#: newsletters/emails.py:100
+#: newsletters/emails.py:107
 #, python-format
 msgid "%(count)s day"
 msgid_plural "%(count)s days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: newsletters/emails.py:106
+#: newsletters/emails.py:113
 #, python-format
 msgid "Your %(period)s in Mr. Paralympia: %(points)s"
 msgstr ""
 
-#: newsletters/emails.py:107
+#: newsletters/emails.py:114
 #, python-format
 msgid "%(period)s in Mr. Paralympia: %(points)s"
 msgstr ""
 
-#: newsletters/emails.py:116
+#: newsletters/emails.py:123
 msgid "The same as last month."
 msgstr ""
 
-#: newsletters/emails.py:116
+#: newsletters/emails.py:123
 msgid "The same as last quarter."
 msgstr ""
 
-#: newsletters/emails.py:117
+#: newsletters/emails.py:124
 msgid "The same as last year."
 msgstr ""
 
-#: newsletters/emails.py:118
+#: newsletters/emails.py:125
 msgid "compared with last month"
 msgstr ""
 
-#: newsletters/emails.py:118
+#: newsletters/emails.py:125
 msgid "compared with last quarter"
 msgstr ""
 
-#: newsletters/emails.py:119
+#: newsletters/emails.py:126
 msgid "compared with last year"
 msgstr ""
 
-#: newsletters/emails.py:128
+#: newsletters/emails.py:135
 #, python-format
 msgid "day with a record of %(total)s"
 msgid_plural "days with a record of %(total)s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: newsletters/emails.py:135
+#: newsletters/emails.py:142
 #, python-format
 msgid "best day, %(date)s"
 msgstr ""
 
-#: newsletters/emails.py:138
+#: newsletters/emails.py:145
 msgid "longest streak"
 msgstr ""
 
-#: newsletters/emails.py:139 templates/challenges/stats.html:49
+#: newsletters/emails.py:146 templates/challenges/stats.html:49
 msgid "points a day with a record"
 msgstr ""
 
-#: newsletters/emails.py:174
+#: newsletters/emails.py:181
 msgid "you won!"
 msgstr ""
 
-#: newsletters/emails.py:176 templates/challenges/board.html:103
+#: newsletters/emails.py:183 templates/challenges/board.html:103
 #: templates/challenges/stats.html:142
 #, python-format
 msgid "out on day %(number)s"
 msgstr ""
 
-#: newsletters/emails.py:178
+#: newsletters/emails.py:185
 #, python-format
 msgid "warm-up, it starts on %(date)s"
 msgstr ""
 
-#: newsletters/emails.py:180
+#: newsletters/emails.py:187
 #, python-format
 msgid "still in, %(count)s strike"
 msgid_plural "still in, %(count)s strikes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: newsletters/emails.py:185
+#: newsletters/emails.py:192
 #, python-format
 msgid "%(position)s. of %(players)s on the board"
 msgstr ""
 
-#: newsletters/emails.py:198
+#: newsletters/emails.py:205
 #, python-format
 msgid "%(challenge)s in the challenge, %(warmup)s in the warm-up"
 msgstr ""
 
-#: newsletters/emails.py:202
+#: newsletters/emails.py:209
 msgid "All of them in the warm-up."
 msgstr ""
 
-#: newsletters/emails.py:209
+#: newsletters/emails.py:216
 msgid "Monthly stats"
 msgstr ""
 
-#: newsletters/emails.py:209
+#: newsletters/emails.py:216
 msgid "Quarterly stats"
 msgstr ""
 
-#: newsletters/emails.py:209
+#: newsletters/emails.py:216
 msgid "Yearly stats"
 msgstr ""
 
-#: newsletters/emails.py:211
+#: newsletters/emails.py:218
 #, python-format
 msgid "%(period)s: %(points)s"
 msgstr ""
 
-#: newsletters/emails.py:232
+#: newsletters/emails.py:239
 msgid "The monthly stats come on the first day of a month."
 msgstr ""
 
-#: newsletters/emails.py:233
+#: newsletters/emails.py:240
 msgid ""
 "The quarterly stats come on the first day of January, April, July and "
 "October."
 msgstr ""
 
-#: newsletters/emails.py:234
+#: newsletters/emails.py:241
 msgid "The yearly stats come on the first of January."
 msgstr ""
 

@@ -20,7 +20,10 @@ class Command(BaseCommand):
 
     def handle(self, *args, user=None, kind=MONTH, date=None, to=None, **options):
         if user is None:
-            send_due_newsletters()
+            # Quiet when nothing was due, so cron's log holds only what went out (failures go to stderr).
+            now = timezone.localtime()
+            for email, sent_kind, first_date in send_due_newsletters(now):
+                self.stdout.write(f'{now:%Y-%m-%d %H:%M} sent the {sent_kind} newsletter from {first_date} to {email}')
             return
         found = get_user_model().objects.filter(email__iexact=user).first()
         if found is None:

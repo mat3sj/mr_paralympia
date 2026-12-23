@@ -102,6 +102,30 @@ class NewsletterTests(TestCase):
         self.assertIn('100 ve výzvě, 10 v rozcvičce', body)
         self.assertIn('\nTest: ', body)  # how the player stands in the challenge
 
+    def test_a_player_who_started_during_the_period_counts_from_their_first_record(self):
+        Entry.objects.filter(date__lt=datetime.date(2026, 4, 1)).delete()
+
+        send_due_newsletters(at(2027, 1, 1, 8))
+
+        email = mail.outbox[0]
+        self.assertIn('2 – dny se záznamem z 274', email.body)  # 2 April to 31 December
+        html = email.alternatives[0][0]
+        self.assertIn('title="duben 2026: 60"', html)  # the chart starts in April too
+        self.assertNotIn('březen 2026', html)
+
+    def test_challenges_stand_as_on_the_periods_last_day(self):
+        Challenge.objects.update(start_date=datetime.date(2026, 5, 1))
+        self.log(datetime.date(2026, 4, 20), 5)
+
+        send_due_newsletters(at(2026, 5, 1, 7))
+
+        self.assertIn('Test: rozcvička, začíná 1. 5. 2026, 1. místo z 2 v tabulce.', mail.outbox[0].body)
+
+    def test_cron_logs_what_went(self):
+        output = io.StringIO()
+        call_command('send_newsletters', stdout=output)
+        self.assertEqual(output.getvalue(), '')
+
     def test_only_what_the_player_wants(self):
         self.anna.gets_monthly_newsletter = False
         self.anna.save()

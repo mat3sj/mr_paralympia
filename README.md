@@ -47,8 +47,10 @@ Na Nový rok přijde jen ten největší a za období bez jediného záznamu nep
 Posílá je příkaz `send_newsletters`, který na dropletu spouští cron každou hodinu (`crontab -e`):
 
 ```
-5 * * * * cd /srv/mr_paralympia && docker compose exec -T web python manage.py send_newsletters
+5 * * * * cd /srv/mr_paralympia && docker compose exec -T web python manage.py send_newsletters >> /var/log/mr-paralympia-newsletters.log 2>&1
 ```
+
+Do logu se zapíše každý odeslaný e-mail a každá chyba.
 
 Na zkoušku pošle jeden e-mail komukoli, bez ohledu na nastavení hráče a na to, jestli už odešel:
 `docker compose exec web python manage.py send_newsletters --user hrac@example.cz --kind month --to ja@example.cz`
