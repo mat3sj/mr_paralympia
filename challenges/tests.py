@@ -373,6 +373,28 @@ class WarmupTests(TestCase):
         cells = response.context['rows'][0]['cells']
         self.assertEqual([cell['state'] for cell in cells[:2]], ['ok', 'warmup'])
 
+    def test_total_counts_the_warmup_until_the_start(self):
+        self.log(days_ago(2), 20)
+        self.log(days_ago(1), 30)
+
+        self.assertEqual(self.standing().total_points, 50)
+
+    def test_total_counts_only_challenge_days_from_the_start(self):
+        self.challenge.start_date = days_ago(1)
+        self.challenge.save()
+        self.log(days_ago(2), 20)  # warm-up
+        self.log(days_ago(1), 30)
+        self.log(days_ago(0), 40)
+
+        response = self.client.get(reverse('board'))
+
+        standing = response.context['rows'][0]['standing']
+        self.assertEqual(standing.total_points, 70)
+        # The warm-up day stays on the board, only out of the total.
+        self.assertIn(days_ago(2), [column['date'] for column in response.context['columns']])
+        self.assertEqual(standing.points_on(days_ago(2)), 20)
+        self.assertContains(response, 'Celkem počítá jen dny výzvy, rozcvičku ne.')
+
     def test_board_shows_the_nickname_instead_of_the_name(self):
         self.assertContains(self.client.get(reverse('board')), '<b>Anna Nová</b>')
 

@@ -111,7 +111,7 @@
         </tbody>
       </table>
     </div>
-    <p class="hint">{% trans "Each column is a day with its minimum. Hover over a number for the breakdown and over a name for the profile (on a phone, tap)." %}</p>
+    <p class="hint">{% trans "Each column is a day with its minimum. Hover over a number for the breakdown and over a name for the profile (on a phone, tap)." %}{% if scoreboard.today >= challenge.start_date %} {% trans "The total counts the challenge days only, not the warm-up." %}{% endif %}</p>
   {% endif %}
 </div>
 {% endblock %}
