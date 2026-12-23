@@ -535,6 +535,19 @@ class ExerciseGuideTests(TestCase):
         self.assertNotContains(response, 'Jak na to')
         self.assertNotContains(response, 'class="figure"')
 
+    def test_my_day_links_every_exercise_to_its_guide(self):
+        challenge = Challenge.objects.get(name='Výzva 2027')
+        Participant.objects.create(challenge=challenge, user=self.user, has_paid=True, paid_at=timezone.now())
+        Exercise.objects.create(challenge=challenge, name_cs='Hvězdy', name_en='Jumping jacks', points_per_unit=1)
+        pushups = challenge.exercises.get(key='pushups')
+
+        response = self.client.get(reverse('day'))
+
+        self.assertContains(response, f'href="{reverse("exercises")}#exercise-{pushups.id}"')
+        self.assertContains(response, 'aria-label="Jak na to: Kliky"')
+        self.assertContains(response, 'class="guide-link"', count=11)  # not the jumping jacks, which have none
+        self.assertContains(self.client.get(reverse('exercises')), f'id="exercise-{pushups.id}"')
+
     def test_signed_out_visitors_sign_in_first(self):
         self.client.logout()
 
