@@ -31,6 +31,10 @@ Kdo zůstane poslední, je Mr. Paralympia.
 - Stránka `/exercises/` ukazuje u každého cviku aktuální výzvy, jak ho dělat, tipy pro začátečníky a lehčí varianty
   (ty se zapisují jako plný cvik). Texty se upravují v Django adminu u cviku, jedna položka na řádek. Obrázek je
   `templates/challenges/figures/<key>.svg`; cvik bez klíče nebo bez obrázku se ukáže bez něj.
+- Stránka `/stats/` (`challenges/stats.py`) ukazuje statistiky kteréhokoli hráče přes všechny výzvy včetně
+  rozcviček: body, dny se záznamem, nejlepší den, nejdelší sérii, graf bodů po dnech, týdnech nebo měsících (podle
+  délky období), cviky, výzvy s výsledkem a pořadí všech hráčů. Filtruje se podle hráče, výzvy, rozcvičky/výzvy,
+  cviku a období. Stejný cvik z různých výzev se sčítá podle klíče, cvik bez klíče podle českého jména.
 - Čeština je výchozí, angličtinu si uživatel přepne ručně. Jazyk prohlížeče se ignoruje.
 
 ## API pro Čárky
