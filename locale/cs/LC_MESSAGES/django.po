@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 21:47+0100\n"
+"POT-Creation-Date: 2026-12-23 21:59+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -272,19 +272,19 @@ msgstr "lehčí varianty česky"
 msgid "easier variants in English"
 msgstr "lehčí varianty anglicky"
 
-#: challenges/models.py:195
+#: challenges/models.py:200
 msgid "paid"
 msgstr "zaplaceno"
 
-#: challenges/models.py:196
+#: challenges/models.py:201
 msgid "paid at"
 msgstr "zaplaceno dne"
 
-#: challenges/models.py:212
+#: challenges/models.py:217
 msgid "date"
 msgstr "datum"
 
-#: challenges/models.py:213
+#: challenges/models.py:218
 msgid "amount"
 msgstr "množství"
 
@@ -1070,74 +1070,84 @@ msgstr "b."
 msgid "Done for today. Who else should suffer with you?"
 msgstr "Dnešek máš. Koho přibereš do party?"
 
-#: templates/challenges/_day_panel.html:85
+#: templates/challenges/_day_panel.html:88
+#, python-format
+msgid "How to: %(exercise)s"
+msgstr "Jak na to: %(exercise)s"
+
+#: templates/challenges/_day_panel.html:88
+#: templates/challenges/exercises.html:29
+msgid "How to"
+msgstr "Jak na to"
+
+#: templates/challenges/_day_panel.html:92
 msgid "Less"
 msgstr "Méně"
 
-#: templates/challenges/_day_panel.html:87
+#: templates/challenges/_day_panel.html:94
 msgid "More"
 msgstr "Více"
 
-#: templates/challenges/_day_panel.html:89
+#: templates/challenges/_day_panel.html:96
 msgid "points"
 msgstr "bodů"
 
-#: templates/challenges/_day_panel.html:93
+#: templates/challenges/_day_panel.html:100
 msgid "Save"
 msgstr "Uložit"
 
-#: templates/challenges/_day_panel.html:95
+#: templates/challenges/_day_panel.html:102
 msgid "Not saved yet, trying again…"
 msgstr "Zatím neuloženo, zkouším to znovu…"
 
-#: templates/challenges/_day_panel.html:99 templates/challenges/board.html:35
+#: templates/challenges/_day_panel.html:106 templates/challenges/board.html:35
 msgid "Strikes"
 msgstr "Striky"
 
-#: templates/challenges/_day_panel.html:103
+#: templates/challenges/_day_panel.html:110
 msgid "You won! Schwarzenegger has seven titles, you have your first."
 msgstr "Výhra je tvoje! Schwarzenegger má sedm titulů, ty zatím jeden."
 
-#: templates/challenges/_day_panel.html:105
+#: templates/challenges/_day_panel.html:112
 #, python-format
 msgid "You are out since %(date)s. As Arnold says: I'll be back."
 msgstr "Jsi venku od %(date)s. Jak říká Arnold: I'll be back."
 
-#: templates/challenges/_day_panel.html:107
+#: templates/challenges/_day_panel.html:114
 msgid ""
 "Third strike. Fill in a missed day before it locks, or you are out. No "
 "pressure."
 msgstr ""
 "Třetí strike. Doplň zmeškaný den, než se zamkne, jinak končíš. Žádný stres."
 
-#: templates/challenges/_day_panel.html:109
+#: templates/challenges/_day_panel.html:116
 msgid "Strike days:"
 msgstr "Striky ve dnech:"
 
-#: templates/challenges/_day_panel.html:111
+#: templates/challenges/_day_panel.html:118
 msgid "All your strikes have healed. Clean slate."
 msgstr "Všechny tvoje striky se vyléčily. Čistý štít."
 
-#: templates/challenges/_day_panel.html:113
+#: templates/challenges/_day_panel.html:120
 #, python-format
 msgid "Warm-up: strikes count from %(date)s."
 msgstr "Rozcvička: striky se počítají od %(date)s."
 
-#: templates/challenges/_day_panel.html:115
+#: templates/challenges/_day_panel.html:122
 #, python-format
 msgid "Adaptation period: strikes count from %(date)s."
 msgstr "Adaptační období: striky se počítají od %(date)s."
 
-#: templates/challenges/_day_panel.html:117
+#: templates/challenges/_day_panel.html:124
 msgid "No strike so far. Suspicious."
 msgstr "Zatím žádný strike. Podezřelé."
 
-#: templates/challenges/_day_panel.html:124
+#: templates/challenges/_day_panel.html:131
 #, python-format
 msgid "Saved automatically. You can edit this day until the end of %(date)s."
 msgstr "Ukládá se automaticky. Tento den můžeš upravovat do konce %(date)s."
 
-#: templates/challenges/_day_panel.html:126
+#: templates/challenges/_day_panel.html:133
 msgid "This day is locked. Only an admin can change it, if you ask nicely."
 msgstr ""
 "Tento den je zamčený. Změnit ho může jen admin, když ho hezky poprosíš."
@@ -1353,10 +1363,6 @@ msgid ""
 "starting with it."
 msgstr ""
 "Lehčí varianta se zapisuje jako plnohodnotný cvik, tak se nestyď začít s ní."
-
-#: templates/challenges/exercises.html:29
-msgid "How to"
-msgstr "Jak na to"
 
 #: templates/challenges/exercises.html:33
 msgid "Beginner tips"

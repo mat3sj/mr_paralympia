@@ -171,6 +171,11 @@ class Exercise(models.Model):
         return lines(self.easier_en if get_language() == 'en' else self.easier_cs)
 
     @property
+    def has_guide(self):
+        """Whether the exercise gallery says how to do it."""
+        return bool(self.technique or self.tips or self.easier_variants)
+
+    @property
     def points_per_unit_text(self):
         return format_points(self.points_per_unit)
 

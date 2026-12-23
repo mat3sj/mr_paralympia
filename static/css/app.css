@@ -149,6 +149,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .exercise:first-child { border-top: 0; }
 .exercise label b { display: block; }
 .exercise label span { font-size: 12px; color: var(--muted); }
+.exercise .guide-link { font-size: 12px; white-space: nowrap; }
+/* The dot ends the points' line, so a guide link that wraps starts its own line cleanly. */
+.exercise-name:has(.guide-link) label span::after { content: "\00a0·"; }
 .exercise .points { text-align: right; font-weight: 900; }
 .exercise .points small { display: block; font-size: 11px; color: var(--muted); font-weight: 400; }
 .exercise .field-errors { grid-column: 1 / -1; }

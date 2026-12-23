@@ -77,10 +77,17 @@
     {% csrf_token %}
     {% for row in rows %}
       <div class="exercise">
-        <label for="{{ row.field.id_for_label }}">
-          <b>{{ row.exercise.name }}</b>
-          <span>{% include "challenges/_points_per_unit.html" with exercise=row.exercise %}</span>
-        </label>
+        {# The guide's link stays out of the label, so it isn't read out as part of the input's name. #}
+        <div class="exercise-name">
+          <label for="{{ row.field.id_for_label }}">
+            <b>{{ row.exercise.name }}</b>
+            <span>{% include "challenges/_points_per_unit.html" with exercise=row.exercise %}</span>
+          </label>
+          {% if row.exercise.has_guide %}
+            <a class="guide-link" href="{% url 'exercises' %}#exercise-{{ row.exercise.id }}"
+               aria-label="{% blocktrans with exercise=row.exercise.name %}How to: {{ exercise }}{% endblocktrans %}">{% trans "How to" %}</a>
+          {% endif %}
+        </div>
         <div class="stepper">
           <button type="button" data-step="-{{ row.exercise.step|stringformat:'s' }}" aria-label="{% trans 'Less' %}"{% if not is_editable %} disabled{% endif %}>−</button>
           {{ row.field }}
