@@ -37,6 +37,7 @@ class ExerciseMigrationTests(TestCase):
             ('burpees', Decimal(3), 'reps', False),
             ('swimming', Decimal('0.1'), 'm', False),
             ('cycling', Decimal(5), 'km', False),
+            ('stretching', Decimal(1), 'min', False),
             ('running', Decimal(20), 'km', False),
         ])
 
@@ -58,9 +59,11 @@ class EntryPointsTests(TestCase):
         plank = Exercise.objects.get(challenge__name='Výzva 2027', key='plank')
         swimming = Exercise.objects.get(challenge__name='Výzva 2027', key='swimming')
         cycling = Exercise.objects.get(challenge__name='Výzva 2027', key='cycling')
+        stretching = Exercise.objects.get(challenge__name='Výzva 2027', key='stretching')
         cases = [
             (calf_raises, '3', 1), (calf_raises, '4', 2), (calf_raises, '1', 0), (plank, '7', Decimal('1.4')),
             (swimming, '1000', 100), (swimming, '25', Decimal('2.5')), (cycling, '12.5', Decimal('62.5')),
+            (stretching, '15', 15),
         ]
         for exercise, amount, points in cases:
             with self.subTest(exercise=exercise.key, amount=amount):
@@ -489,9 +492,14 @@ class ExerciseGuideTests(TestCase):
             with self.subTest(exercise=exercise.key):
                 for field in ['technique_cs', 'technique_en', 'tips_cs', 'tips_en', 'easier_cs', 'easier_en']:
                     self.assertTrue(getattr(exercise, field), field)
+                if exercise.key != 'stretching':
+                    self.assertTrue(exercise.stretches_cs)
+                    self.assertEqual(len(exercise.stretches_cs.splitlines()), len(exercise.stretches_en.splitlines()))
                 self.assertEqual(card['figure'], f'challenges/figures/{exercise.key}.svg')
-        self.assertEqual(len(response.context['cards']), 11)
-        self.assertContains(response, 'class="figure"', count=11)
+        self.assertEqual(len(response.context['cards']), 12)
+        self.assertContains(response, 'class="figure"', count=12)
+        self.assertContains(response, 'Protažení po cviku', count=11)
+        self.assertContains(response, '1 b. za minutu')
 
     def test_bulgarian_split_squat_from_production_gets_a_guide_and_a_drawing(self):
         """Production has it, added by hand; the tests' database does not."""
@@ -545,7 +553,7 @@ class ExerciseGuideTests(TestCase):
 
         self.assertContains(response, f'href="{reverse("exercises")}#exercise-{pushups.id}"')
         self.assertContains(response, 'aria-label="Jak na to: Kliky"')
-        self.assertContains(response, 'class="guide-link"', count=11)  # not the jumping jacks, which have none
+        self.assertContains(response, 'class="guide-link"', count=12)  # not the jumping jacks, which have none
         self.assertContains(self.client.get(reverse('exercises')), f'id="exercise-{pushups.id}"')
 
     def test_signed_out_visitors_sign_in_first(self):
@@ -706,6 +714,7 @@ class StatsTests(TestCase):
             ((Decimal(3725), 's'), '1 h 2 min'), ((Decimal(90), 's'), '1 min 30 s'), ((Decimal(120), 's'), '2 min'),
             ((Decimal(45), 's'), '45 s'), ((Decimal('42.2'), 'km'), '42,2 km'), ((Decimal(10), 'km'), '10 km'),
             ((Decimal(1500), 'm'), '1\xa0500 m'), ((Decimal(1234), 'reps'), '1\xa0234×'),
+            ((Decimal(45), 'min'), '45 min'), ((Decimal(60), 'min'), '1 h'), ((Decimal(95), 'min'), '1 h 35 min'),
         ]
         with translation.override('cs'):
             for (amount, unit), text in cases:

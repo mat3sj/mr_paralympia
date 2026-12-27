@@ -28,8 +28,8 @@ Kdo zůstane poslední, je Mr. Paralympia.
 - První výzvu (start 1. 1. 2027) zakládá datová migrace `challenges/migrations/0002_challenge_2027.py`.
   V produkci se start posunul na 1. 12. 2026, `0008_challenge_2027_starts_in_january.py` ho vrací na 1. 1. 2027
   a prosinec je rozcvička.
-- Stránka `/exercises/` ukazuje u každého cviku aktuální výzvy, jak ho dělat, tipy pro začátečníky a lehčí varianty
-  (ty se zapisují jako plný cvik). Texty se upravují v Django adminu u cviku, jedna položka na řádek. Obrázek je
+- Stránka `/exercises/` ukazuje u každého cviku aktuální výzvy, jak ho dělat, tipy pro začátečníky, lehčí varianty
+  (ty se zapisují jako plný cvik) a jak se po něm protáhnout. Texty se upravují v Django adminu u cviku, jedna položka na řádek. Obrázek je
   `templates/challenges/figures/<key>.svg`; cvik bez klíče nebo bez obrázku se ukáže bez něj.
 - Stránka `/stats/` (`challenges/stats.py`) ukazuje statistiky kteréhokoli hráče přes všechny výzvy včetně
   rozcviček: body, dny se záznamem, nejlepší den, nejdelší sérii, graf bodů po dnech, týdnech nebo měsících (podle

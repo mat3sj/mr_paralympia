@@ -116,9 +116,12 @@ class Exercise(models.Model):
         ('km', _('kilometres')),
         ('m', _('metres')),
         ('s', _('seconds')),
+        ('min', _('minutes')),
     ]
     # How much the − and + buttons of a day change the amount by.
-    UNIT_2_STEP = {'reps': Decimal(5), 'km': Decimal('0.5'), 'm': Decimal(50), 's': Decimal(15)}
+    UNIT_2_STEP = {
+        'reps': Decimal(5), 'km': Decimal('0.5'), 'm': Decimal(50), 's': Decimal(15), 'min': Decimal(5),
+    }
 
     challenge = models.ForeignKey(Challenge, on_delete=models.CASCADE, related_name='exercises')
     name_cs = models.CharField(_('name in Czech'), max_length=50)
@@ -147,6 +150,12 @@ class Exercise(models.Model):
         blank=True,
         help_text='One per line. They are logged as the exercise itself.',
     )
+    stretches_cs = models.TextField(
+        _('stretches afterwards in Czech'), blank=True, help_text='One stretch per line.',
+    )
+    stretches_en = models.TextField(
+        _('stretches afterwards in English'), blank=True, help_text='One stretch per line.',
+    )
 
     class Meta:
         ordering = ['order', 'id']
@@ -171,9 +180,13 @@ class Exercise(models.Model):
         return lines(self.easier_en if get_language() == 'en' else self.easier_cs)
 
     @property
+    def stretches(self):
+        return lines(self.stretches_en if get_language() == 'en' else self.stretches_cs)
+
+    @property
     def has_guide(self):
         """Whether the exercise gallery says how to do it."""
-        return bool(self.technique or self.tips or self.easier_variants)
+        return bool(self.technique or self.tips or self.easier_variants or self.stretches)
 
     @property
     def points_per_unit_text(self):
@@ -190,7 +203,7 @@ class Exercise(models.Model):
 
     @property
     def decimal_places(self):
-        """Kilometres to one decimal place, repetitions, metres and seconds whole."""
+        """Kilometres to one decimal place, the other units whole."""
         return 1 if self.unit == 'km' else 0
 
 

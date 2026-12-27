@@ -37,6 +37,10 @@
             <h3>{% trans "Easier variants" %} <span class="pill ok">{% trans "they count" %}</span></h3>
             <ul>{% for variant in exercise.easier_variants %}<li>{{ variant }}</li>{% endfor %}</ul>
           {% endif %}
+          {% if exercise.stretches %}
+            <h3>{% trans "Stretch afterwards" %}</h3>
+            <ul>{% for stretch in exercise.stretches %}<li>{{ stretch }}</li>{% endfor %}</ul>
+          {% endif %}
           {% if not exercise.has_guide %}
             <p class="hint">{% trans "No guide for this one yet. Do it the way your PE teacher would approve of." %}</p>
           {% endif %}

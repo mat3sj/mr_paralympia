@@ -42,7 +42,9 @@ class ExerciseAdmin(admin.ModelAdmin):
         (None, {'fields': [
             'challenge', 'name_cs', 'name_en', 'key', 'points_per_unit', 'unit', 'whole_points', 'order',
         ]}),
-        ('Guide', {'fields': ['technique_cs', 'technique_en', 'tips_cs', 'tips_en', 'easier_cs', 'easier_en']}),
+        ('Guide', {'fields': [
+            'technique_cs', 'technique_en', 'tips_cs', 'tips_en', 'easier_cs', 'easier_en', 'stretches_cs', 'stretches_en',
+        ]}),
     ]
 
 
