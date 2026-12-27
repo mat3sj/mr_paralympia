@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 21:59+0100\n"
+"POT-Creation-Date: 2026-12-27 07:48+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -15,13 +15,13 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=(n == 1 && n % 1 == 0) ? 0 : (n >= 2 && n <= 4 && n % 1 == 0) ? 1: (n % 1 != 0 ) ? 2 : 3;\n"
+"Plural-Forms: nplurals=4; plural=(n == 1 && n % 1 == 0) ? 0 : (n >= 2 && n "
+"<= 4 && n % 1 == 0) ? 1: (n % 1 != 0 ) ? 2 : 3;\n"
 
 #: accounts/forms.py:47
 msgid "The anti-bot check failed. Reload the page and try again."
 msgstr ""
-"Ověření proti botům se nepovedlo. Načti stránku znovu a zkus to ještě "
-"jednou."
+"Ověření proti botům se nepovedlo. Načti stránku znovu a zkus to ještě jednou."
 
 #: accounts/forms.py:84
 msgid "Enter a real year of birth."
@@ -220,71 +220,83 @@ msgstr "metry"
 msgid "seconds"
 msgstr "sekundy"
 
-#: challenges/models.py:124
+#: challenges/models.py:119
+msgid "minutes"
+msgstr "minuty"
+
+#: challenges/models.py:127
 msgid "name in Czech"
 msgstr "název česky"
 
-#: challenges/models.py:125
+#: challenges/models.py:128
 msgid "name in English"
 msgstr "název anglicky"
 
-#: challenges/models.py:126
+#: challenges/models.py:129
 msgid "key"
 msgstr "klíč"
 
-#: challenges/models.py:127
+#: challenges/models.py:130
 msgid "points per unit"
 msgstr "body za jednotku"
 
-#: challenges/models.py:128
+#: challenges/models.py:131
 msgid "unit"
 msgstr "jednotka"
 
-#: challenges/models.py:130
+#: challenges/models.py:133
 msgid "whole points only"
 msgstr "jen celé body"
 
-#: challenges/models.py:134
+#: challenges/models.py:137
 msgid "order"
 msgstr "pořadí"
 
-#: challenges/models.py:136
+#: challenges/models.py:139
 msgid "technique in Czech"
 msgstr "technika česky"
 
-#: challenges/models.py:137
+#: challenges/models.py:140
 msgid "technique in English"
 msgstr "technika anglicky"
 
-#: challenges/models.py:138
+#: challenges/models.py:141
 msgid "beginner tips in Czech"
 msgstr "tipy pro začátečníky česky"
 
-#: challenges/models.py:139
+#: challenges/models.py:142
 msgid "beginner tips in English"
 msgstr "tipy pro začátečníky anglicky"
 
-#: challenges/models.py:141
+#: challenges/models.py:144
 msgid "easier variants in Czech"
 msgstr "lehčí varianty česky"
 
-#: challenges/models.py:146
+#: challenges/models.py:149
 msgid "easier variants in English"
 msgstr "lehčí varianty anglicky"
 
-#: challenges/models.py:200
+#: challenges/models.py:154
+msgid "stretches afterwards in Czech"
+msgstr "protažení po cviku česky"
+
+#: challenges/models.py:157
+msgid "stretches afterwards in English"
+msgstr "protažení po cviku anglicky"
+
+#: challenges/models.py:213
 msgid "paid"
 msgstr "zaplaceno"
 
-#: challenges/models.py:201
+#: challenges/models.py:214
 msgid "paid at"
 msgstr "zaplaceno dne"
 
-#: challenges/models.py:217
+#: challenges/models.py:230
 msgid "date"
 msgstr "datum"
 
-#: challenges/models.py:218
+#: challenges/models.py:231
 msgid "amount"
 msgstr "množství"
 
@@ -667,8 +679,8 @@ msgstr "Někdo, nejspíš ty, chce nové heslo k účtu %(email)s."
 #: templates/account/email/password_reset_key_message.html:9
 #: templates/account/email/password_reset_key_message.txt:6
 msgid ""
-"If you don't know what this is about, do nothing and your password stays the"
-" same."
+"If you don't know what this is about, do nothing and your password stays the "
+"same."
 msgstr "Jestli nevíš, o co jde, nic nedělej a heslo zůstane stejné."
 
 #: templates/account/email/unknown_account_message.html:3
@@ -688,8 +700,8 @@ msgid ""
 "Someone, probably you, asked for a new password for %(email)s, but there is "
 "no account with this address."
 msgstr ""
-"Někdo, nejspíš ty, chtěl nové heslo pro %(email)s, ale účet s touhle adresou"
-" neexistuje."
+"Někdo, nejspíš ty, chtěl nové heslo pro %(email)s, ale účet s touhle adresou "
+"neexistuje."
 
 #: templates/account/email/unknown_account_message.html:7
 #: templates/account/email/unknown_account_message.txt:6
@@ -723,8 +735,8 @@ msgid ""
 "No account yet? <a href=\"%(signup_url)s\">Sign up</a>. Forgot your "
 "password? Happens to the best of us, <a href=\"%(reset_url)s\">reset it</a>."
 msgstr ""
-"Nemáš účet? <a href=\"%(signup_url)s\">Zaregistruj se</a>. Zapomenuté heslo?"
-" Stává se i nejlepším, <a href=\"%(reset_url)s\">obnov si ho</a>."
+"Nemáš účet? <a href=\"%(signup_url)s\">Zaregistruj se</a>. Zapomenuté heslo? "
+"Stává se i nejlepším, <a href=\"%(reset_url)s\">obnov si ho</a>."
 
 #: templates/account/signup.html:3 templates/account/signup.html:6
 #: templates/account/signup.html:16
@@ -896,8 +908,8 @@ msgstr "Přezdívka"
 
 #: templates/accounts/profile.html:29
 msgid ""
-"Shows in the board instead of your name. Arnold had the Austrian Oak; what's"
-" yours?"
+"Shows in the board instead of your name. Arnold had the Austrian Oak; what's "
+"yours?"
 msgstr "V tabulce se ukáže místo jména. Arnold byl Rakouský dub, co ty?"
 
 #: templates/accounts/profile.html:33
@@ -971,8 +983,8 @@ msgstr "Skoro hotovo"
 
 #: templates/accounts/waiting_for_approval.html:6
 msgid ""
-"An admin has to approve your account. You will get an email once it happens."
-" Meanwhile, a few push-ups off the record won't hurt."
+"An admin has to approve your account. You will get an email once it happens. "
+"Meanwhile, a few push-ups off the record won't hurt."
 msgstr ""
 "Tvůj účet musí schválit admin. Až se to stane, přijde ti e-mail. Mezitím "
 "neuškodí pár kliků nanečisto."
@@ -981,8 +993,7 @@ msgstr ""
 msgid "Edit profile"
 msgstr "Upravit profil"
 
-#: templates/accounts/waiting_for_approval.html:8
-#: templates/layouts/app.html:27
+#: templates/accounts/waiting_for_approval.html:8 templates/layouts/app.html:27
 msgid "Sign out"
 msgstr "Odhlásit"
 
@@ -1169,6 +1180,11 @@ msgstr "%(points)s b. za sekundu"
 
 #: templates/challenges/_points_per_unit.html:1
 #, python-format
+msgid "%(points)s pts per minute"
+msgstr "%(points)s b. za minutu"
+
+#: templates/challenges/_points_per_unit.html:1
+#, python-format
 msgid "%(points)s pts per rep, whole points only"
 msgstr "%(points)s b. za kus, počítají se celé body"
 
@@ -1240,8 +1256,7 @@ msgstr "dnes (ještě běží)"
 
 #: templates/challenges/board.html:37 templates/challenges/board.html:73
 #: templates/challenges/stats.html:60 templates/challenges/stats.html:78
-#: templates/challenges/stats.html:143
-#: templates/newsletters/newsletter.html:31
+#: templates/challenges/stats.html:143 templates/newsletters/newsletter.html:31
 msgid "warm-up"
 msgstr "rozcvička"
 
@@ -1317,8 +1332,8 @@ msgstr "ve hře"
 
 #: templates/challenges/board.html:114
 msgid ""
-"Each column is a day with its minimum. Hover over a number for the breakdown"
-" and over a name for the profile (on a phone, tap)."
+"Each column is a day with its minimum. Hover over a number for the breakdown "
+"and over a name for the profile (on a phone, tap)."
 msgstr ""
 "Každý sloupec je den a jeho minimum. Najeď na číslo pro rozpad po cvicích a "
 "na jméno pro profil (na mobilu ťukni)."
@@ -1335,9 +1350,9 @@ msgstr "Můj den"
 msgid "my-day"
 msgstr "můj-den"
 
-#: templates/challenges/exercises.html:3
-#: templates/challenges/exercises.html:13 templates/challenges/stats.html:107
-#: templates/layouts/app.html:44 templates/newsletters/newsletter.txt:9
+#: templates/challenges/exercises.html:3 templates/challenges/exercises.html:13
+#: templates/challenges/stats.html:107 templates/layouts/app.html:44
+#: templates/newsletters/newsletter.txt:9
 msgid "Exercises"
 msgstr "Cviky"
 
@@ -1377,6 +1392,10 @@ msgid "they count"
 msgstr "počítají se"
 
 #: templates/challenges/exercises.html:41
+msgid "Stretch afterwards"
+msgstr "Protažení po cviku"
+
+#: templates/challenges/exercises.html:45
 msgid ""
 "No guide for this one yet. Do it the way your PE teacher would approve of."
 msgstr ""
@@ -1539,8 +1558,8 @@ msgid ""
 "Without a confirmed entry fee a player cannot log exercise. Variable symbol "
 "= user number."
 msgstr ""
-"Bez potvrzeného startovného hráč nemůže zapisovat. Variabilní symbol = číslo"
-" uživatele."
+"Bez potvrzeného startovného hráč nemůže zapisovat. Variabilní symbol = číslo "
+"uživatele."
 
 #: templates/challenges/manage_participants.html:41
 msgid "VS"
@@ -1593,8 +1612,7 @@ msgid "Try another period or another exercise."
 msgstr "Zkus jiné období nebo jiný cvik."
 
 #: templates/challenges/stats.html:26 templates/challenges/stats.html:110
-#: templates/challenges/stats.html:161
-#: templates/newsletters/newsletter.html:54
+#: templates/challenges/stats.html:161 templates/newsletters/newsletter.html:54
 msgid "Points"
 msgstr "Body"
 
@@ -1649,8 +1667,7 @@ msgstr "výzva"
 msgid "As a table"
 msgstr "Jako tabulka"
 
-#: templates/challenges/stats.html:110
-#: templates/newsletters/newsletter.html:53
+#: templates/challenges/stats.html:110 templates/newsletters/newsletter.html:53
 msgid "Altogether"
 msgstr "Celkem"
 
@@ -1755,8 +1772,8 @@ msgstr "Zastavit"
 #: templates/partials/share.html:7
 #, python-format
 msgid ""
-"I'm in for Mr. Paralympia, an exercise challenge for %(year)s. Will you join"
-" me? Sign-ups until %(date)s"
+"I'm in for Mr. Paralympia, an exercise challenge for %(year)s. Will you join "
+"me? Sign-ups until %(date)s"
 msgstr ""
 "Jdu do Mr. Paralympia, cvičební výzvy na rok %(year)s. Přidáš se? Přihlášky "
 "do %(date)s"

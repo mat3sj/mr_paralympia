@@ -77,6 +77,11 @@ def format_amount(amount, unit):
         if minutes:
             return f'{minutes} min {seconds} s' if seconds else f'{minutes} min'
         return f'{seconds} s'
+    if unit == 'min':
+        hours, minutes = divmod(int(amount), 60)
+        if hours:
+            return f'{hours} h {minutes} min' if minutes else f'{hours} h'
+        return f'{minutes} min'
     if unit == 'km':
         return f'{number(amount)} km'
     if unit == 'm':
