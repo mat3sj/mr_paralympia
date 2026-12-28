@@ -229,8 +229,8 @@ MEDALS = [
         reason=Text('{amount} shyb za celou výzvu', 'Pull-ups over the whole challenge: {amount}'),
         jokes=[
             Text(
-                'Descartovi stačila hlava. Tady se musí dostat nad hrazdu.',
-                'Descartes only needed his head. Here it has to get above the bar.',
+                'Jan Kareš jich dal přes tisíc za hodinu. Junior na to má celou výzvu.',
+                'Jan Kareš did over a thousand in an hour. Junior gets the whole challenge.',
             ),
             Text('Netopýři si dělají poznámky.', 'Bats are taking notes.'),
         ],
