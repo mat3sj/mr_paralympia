@@ -32,6 +32,7 @@ INSTALLED_APPS = [
     'accounts',
     'challenges',
     'newsletters',
+    'medals',
 ]
 
 MIDDLEWARE = [

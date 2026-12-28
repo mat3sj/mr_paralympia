@@ -1,5 +1,5 @@
 {% extends layout %}
-{% load i18n %}
+{% load i18n static %}
 {% block title %}{% trans "Profile" %}{% endblock %}
 {% block heading %}@ {% trans "profile" %}{% endblock %}
 {% block subheading %}{% trans "What the others will see about you" %}{% endblock %}
@@ -7,6 +7,12 @@
 {% if not user.has_complete_profile %}
   <h1>{% trans "Tell the others who you are" %}</h1>
   <p class="hint">{% trans "Name, year of birth and the way of contact are required. The rest shows up when someone hovers over your name." %}</p>
+{% endif %}
+{% if user.has_app_access %}
+  <a class="card my-medals" href="{% url 'player' user.pk %}">
+    <b>{% trans "My profile and medals as the others see them" %}</b>
+    {% if awards %}<span>{% for award in awards %}<img src="{% static award.icon %}" alt="{{ award.title }}" title="{{ award.title }}" width="36" height="36">{% endfor %}</span>{% endif %}
+  </a>
 {% endif %}
 <form class="form" method="post" enctype="multipart/form-data">
   {% csrf_token %}
@@ -45,9 +51,9 @@
     <span class="hint">{% trans "Saved to your account. Browser and system settings are ignored." %}</span>
   </div>
   <fieldset class="field checks">
-    <legend>{% trans "My stats by email" %}</legend>
+    <legend>{% trans "What comes by email" %}</legend>
     {% for field in form %}{% if field.name|slice:":4" == "gets" %}<label>{{ field }} {{ field.label }}</label>{% endif %}{% endfor %}
-    <span class="hint">{% trans "Points, days, the best day and every exercise of the past month, quarter or year, on the first day of the next. Nothing comes for a period with nothing logged." %}</span>
+    <span class="hint">{% trans "Points, days, the best day and every exercise of the past month, quarter or year, on the first day of the next. Nothing comes for a period with nothing logged. A medal comes the morning after you earn it, a low level only on your profile." %}</span>
   </fieldset>
   <div><button class="btn primary" type="submit">{% trans "Save profile" %}</button></div>
 </form>

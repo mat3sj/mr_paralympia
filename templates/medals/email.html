@@ -1,0 +1,21 @@
+{% extends "emails/layout.html" %}
+{% load i18n %}
+{% block preheader %}{{ best.reason }}.{% endblock %}
+{% block heading %}{{ best.title }}{% endblock %}
+{% block content %}
+  <p style="margin:0 0 16px;text-align:center;"><img src="{{ icon_url }}" alt="" width="120" height="120" style="display:inline-block;border:0;"></p>
+  <p class="text" style="{{ p }}{{ font }}">{{ best.reason }}. <b>{{ best.joke }}</b></p>
+  <p class="text" style="{{ p }}{{ font }}">{% if is_potato %}{% trans "The others can see it on the board by now. Appeals are accepted in a squat only." %}{% elif may_have_higher_level %}{% trans "Is there a higher level? You will find out by getting it." %}{% endif %}</p>
+  {% if others %}
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 4px;">
+      {% for other in others %}
+        <tr>
+          <td width="48" valign="top" class="line" style="padding:12px 12px 12px 0;border-top:1px solid #e2dee4;"><img src="{{ other.icon_url }}" alt="" width="48" height="48" style="display:block;border:0;"></td>
+          <td class="text line" style="padding:12px 0;border-top:1px solid #e2dee4;font-size:14px;line-height:1.5;color:#1d1c1d;{{ font }}"><b>{{ other.award.title }}</b><br>{{ other.award.reason }}. {{ other.award.joke }}</td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% endif %}
+{% endblock %}
+{% block action %}{% trans "My medals" as label %}{% include "emails/_button.html" with url=player_url %}{% endblock %}
+{% block note %}<p class="muted line" style="{{ note }}{{ font }}">{% trans "Medals are given in the morning." %} <a class="link" href="{{ profile_url }}" style="{{ link }}">{% trans "Change it in your profile" %}</a> · <a class="link" href="{{ unsubscribe_url }}" style="{{ link }}">{% trans "Stop these emails" %}</a></p>{% endblock %}

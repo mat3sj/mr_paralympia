@@ -146,13 +146,22 @@ document.addEventListener('click', (event) => {
   const tip = document.getElementById('tip');
   if (!tip) return;
   let anchor = null;
+  let hideTimer = null;
   // A tap also fires mouseover and focusin before click, so touch is handled by click alone.
   let pointerType = 'mouse';
   const target = (event) => event.target.closest('[data-tip]');
 
-  function hide() { tip.hidden = true; anchor = null; }
+  function hide() { clearTimeout(hideTimer); tip.hidden = true; anchor = null; }
+  // A card with medals waits a moment, so the pointer can get from the name onto it.
+  function leave() {
+    clearTimeout(hideTimer);
+    if (tip.classList.contains('with-medals')) hideTimer = setTimeout(hide, 200); else hide();
+  }
   function show(element) {
+    clearTimeout(hideTimer);
     tip.innerHTML = element.querySelector('template.tip-content').innerHTML;
+    const hasMedals = tip.querySelector('.tip-medals') !== null;
+    tip.classList.toggle('with-medals', hasMedals);
     tip.hidden = false;
     anchor = element;
     const rect = element.getBoundingClientRect();
@@ -160,9 +169,26 @@ document.addEventListener('click', (event) => {
     let x = rect.left + rect.width / 2 - tipRect.width / 2;
     let y = rect.bottom + 8;
     if (y + tipRect.height > innerHeight - 8) y = rect.top - tipRect.height - 8;
+    // Beside the name, where the way to the medals doesn't lead over the names below.
+    if (hasMedals && rect.right + tipRect.width + 8 < innerWidth) {
+      x = rect.right;
+      y = Math.min(rect.top - 8, innerHeight - tipRect.height - 8);
+    }
     x = Math.max(8, Math.min(x, innerWidth - tipRect.width - 8));
     tip.style.left = x + 'px';
     tip.style.top = Math.max(8, y) + 'px';
+  }
+
+  function showMedal(image) {
+    for (const other of tip.querySelectorAll('.tip-medals img')) other.classList.toggle('on', other === image);
+    const title = document.createElement('h4');
+    title.textContent = image.dataset.title;
+    const reason = document.createElement('p');
+    reason.textContent = image.dataset.reason;
+    const joke = document.createElement('p');
+    joke.className = 'hint';
+    joke.textContent = image.dataset.joke;
+    tip.querySelector('.tip-medal').replaceChildren(title, reason, joke);
   }
 
   document.addEventListener('pointerdown', (event) => { pointerType = event.pointerType; }, { capture: true });
@@ -170,12 +196,19 @@ document.addEventListener('click', (event) => {
 
   document.addEventListener('mouseover', (event) => {
     if (pointerType === 'touch') return;
+    if (tip.contains(event.target)) {
+      clearTimeout(hideTimer);
+      const image = event.target.closest('.tip-medals img');
+      if (image) showMedal(image);
+      return;
+    }
     const element = target(event);
+    if (element && element === anchor) clearTimeout(hideTimer);
     if (element && element !== anchor) show(element);
   });
   document.addEventListener('mouseout', (event) => {
-    const element = target(event);
-    if (element && !element.contains(event.relatedTarget)) hide();
+    const element = tip.contains(event.target) ? tip : target(event);
+    if (element && !element.contains(event.relatedTarget)) leave();
   });
   document.addEventListener('focusin', (event) => {
     if (pointerType === 'touch') return;
@@ -186,6 +219,7 @@ document.addEventListener('click', (event) => {
   document.addEventListener('click', (event) => {
     if (pointerType !== 'touch') return;
     const element = target(event);
+    if (element?.href) return;  // a name opens the profile, which has all the card has
     const isShown = element === anchor && !tip.hidden;
     if (element && !isShown) show(element); else hide();
   });

@@ -17,4 +17,5 @@ urlpatterns = [
     path('', include('accounts.urls')),
     path('', include('challenges.urls')),
     path('', include('newsletters.urls')),
+    path('', include('medals.urls')),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

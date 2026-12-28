@@ -9,6 +9,7 @@
     {% if challenge %}<a class="btn" href="{% url 'admin:challenges_challenge_change' challenge.id %}">{% trans "Edit challenge" %}</a>{% endif %}
     <a class="btn" href="{% url 'admin:challenges_challenge_add' %}">{% trans "New challenge" %}</a>
     <a class="btn" href="{% url 'manage_users' %}">{% trans "All users" %}</a>
+    <a class="btn" href="{% url 'medal_list' %}">{% trans "Medals" %}</a>
   </div>
 
   <section class="card admin-card">

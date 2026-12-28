@@ -212,6 +212,11 @@ class Participant(models.Model):
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='participants')
     has_paid = models.BooleanField(_('paid'), default=False)
     paid_at = models.DateTimeField(_('paid at'), null=True, blank=True)
+    gets_potato_medals = models.BooleanField(
+        _('gets potato medals'),
+        default=True,
+        help_text='Switch off for a player who is ill or injured: no ironic medals, and those given are hidden.',
+    )
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

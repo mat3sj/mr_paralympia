@@ -11,6 +11,7 @@ from decimal import Decimal
 
 from django.utils import formats
 from django.utils.dateformat import format as format_date
+from django.utils.translation import ngettext
 
 from challenges.models import Entry
 from challenges.standings import ONE_DAY, build_scoreboard, date_range, sum_points
@@ -65,6 +66,10 @@ def number(value, decimal_places=None):
     if decimal_places is None:
         decimal_places = 0 if value == value.to_integral_value() else 1
     return formats.number_format(value, decimal_places, force_grouping=True)
+
+
+def days_text(count):
+    return ngettext('%(count)s day', '%(count)s days', count) % {'count': number(count)}
 
 
 def format_amount(amount, unit):

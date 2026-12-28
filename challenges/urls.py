@@ -7,6 +7,7 @@ urlpatterns = [
     path('day/', views.day, name='day'),
     path('day/<str:date_text>/', views.day, name='day'),
     path('board/', views.board, name='board'),
+    path('players/<int:user_id>/', views.player, name='player'),
     path('join/', views.join, name='join'),
     path('exercises/', views.exercises, name='exercises'),
     path('stats/', views.stats, name='stats'),
