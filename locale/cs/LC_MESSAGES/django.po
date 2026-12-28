@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 23:32+0100\n"
+"POT-Creation-Date: 2026-12-28 23:48+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1343,7 +1343,7 @@ msgid "warm-up"
 msgstr "rozcvička"
 
 #: templates/challenges/board.html:39 templates/challenges/stats.html:79
-#: templates/challenges/stats.html:95
+#: templates/challenges/stats.html:95 templates/medals/_overview.html:25
 msgid "Total"
 msgstr "Celkem"
 
@@ -1666,7 +1666,7 @@ msgstr "Statistiky"
 msgid "On the board"
 msgstr "V tabulce"
 
-#: templates/challenges/player.html:31
+#: templates/challenges/player.html:31 templates/medals/_overview.html:12
 #, python-format
 msgid "of %(players)s player"
 msgid_plural "of %(players)s players"
@@ -1690,10 +1690,11 @@ msgid "without the warm-up"
 msgstr "bez rozcvičky"
 
 #: templates/challenges/player.html:64 templates/challenges/player.html:66
+#: templates/medals/medal_list.html:12
 msgid "No medals yet."
 msgstr "Zatím bez medaile."
 
-#: templates/challenges/player.html:64
+#: templates/challenges/player.html:64 templates/medals/medal_list.html:12
 #, python-format
 msgid ""
 "They are given from the start of the challenge, %(date)s. The warm-up "
@@ -1817,6 +1818,22 @@ msgstr "Já"
 msgid "medals"
 msgstr "medaile"
 
+#: templates/medals/_line_name.html:1
+msgid "Metal"
+msgstr "Kov"
+
+#: templates/medals/_line_name.html:1
+msgid "Potato"
+msgstr "Brambora"
+
+#: templates/medals/_line_name.html:1
+msgid "Stamps"
+msgstr "Razítka"
+
+#: templates/medals/_line_name.html:1
+msgid "The finish"
+msgstr "Cílová rovinka"
+
 #: templates/medals/_new_medals.html:4
 #, python-format
 msgid "You have a new medal!"
@@ -1834,6 +1851,39 @@ msgstr "Moje medaile"
 #: templates/medals/_new_medals.html:22
 msgid "I'll take it"
 msgstr "Beru"
+
+#: templates/medals/_overview.html:5
+msgid "Medals given"
+msgstr "Rozdané medaile"
+
+#: templates/medals/_overview.html:7
+msgid "everyone's highest levels"
+msgstr "u každého nejvyšší stupně"
+
+#: templates/medals/_overview.html:10
+msgid "Players with a medal"
+msgstr "Hráči s medailí"
+
+#: templates/medals/_overview.html:15
+msgid "Different medals"
+msgstr "Různé medaile"
+
+#: templates/medals/_overview.html:17
+#, python-format
+msgid "of %(medal_count)s"
+msgstr "z %(medal_count)s"
+
+#: templates/medals/_overview.html:20
+msgid ""
+"Point at a number to see who has the medal (on a phone, tap). Everyone "
+"counts only at their highest level. A name leads to the medal's levels below."
+msgstr ""
+"Najeď na číslo a uvidíš, kdo medaili má (na mobilu ťukni). Každý se počítá "
+"jen u svého nejvyššího stupně. Název vede na stupně medaile níž na stránce."
+
+#: templates/medals/_overview.html:51
+msgid "Levels and jokes"
+msgstr "Stupně a vtipy"
 
 #: templates/medals/email.html:8 templates/medals/email.txt:6
 msgid ""
@@ -1880,22 +1930,6 @@ msgid ""
 msgstr ""
 "Hráči se o medaili dozvědí, až ji dostanou: každé ráno po 7:00 a jen za dny "
 "výzvy. Odebrat medaili nebo ušetřit hráče brambor jde v Django adminu."
-
-#: templates/medals/medal_list.html:11
-msgid "Metal"
-msgstr "Kov"
-
-#: templates/medals/medal_list.html:11
-msgid "Potato"
-msgstr "Brambora"
-
-#: templates/medals/medal_list.html:11
-msgid "Stamps"
-msgstr "Razítka"
-
-#: templates/medals/medal_list.html:11
-msgid "The finish"
-msgstr "Cílová rovinka"
 
 #: templates/newsletters/newsletter.html:31
 #, python-format

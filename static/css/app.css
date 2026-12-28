@@ -232,12 +232,34 @@ table.board { border-collapse: separate; border-spacing: 0; font-size: 13px; wid
 .medals .joke { font-weight: 700; margin-top: 4px; }
 .my-medals { display: grid; gap: 8px; max-width: 560px; padding: 12px 14px; margin-bottom: 14px; font-size: 14px; }
 .my-medals span { display: flex; flex-wrap: wrap; gap: 6px; }
-.medal-rules { padding: 14px 16px; font-size: 14px; }
+.medal-rules { padding: 14px 16px; font-size: 14px; scroll-margin-top: 14px; }
+.medal-rules:target { border-color: var(--link); box-shadow: inset 0 0 0 1px var(--link); }
 .medal-rules h3 { font-size: 16px; font-weight: 900; }
 .medal-rules ol { list-style: none; margin: 8px 0 0; padding: 0; }
 .medal-rules li { display: grid; grid-template-columns: 40px 108px minmax(0, 1fr) minmax(0, 200px); gap: 12px; align-items: center; padding: 5px 0; }
 .medal-rules li span:not(.holders) { grid-column: 3; }
 .medal-rules .holders { grid-column: 4; font-size: 13px; }
+
+/* How many players have which medal (admin) */
+.medal-counts { padding: 4px 16px; font-size: 14px; }
+.medal-counts-row { display: grid; grid-template-columns: minmax(150px, 2fr) repeat(8, minmax(0, 1fr)) 40px; gap: 4px; align-items: center; min-height: 40px; }
+.medal-counts-row + .medal-counts-row { border-top: 1px solid var(--border); }
+.medal-counts h2 { font-size: 15px; font-weight: 900; }
+.medal-counts a { color: var(--fg); text-decoration: none; }
+.medal-counts a:hover { text-decoration: underline; }
+.medal-counts .level { grid-row: 1; grid-column: calc(var(--level) + 1); text-align: center; }
+.medal-counts .head span { font-size: 11px; line-height: 1.25; color: var(--muted); }
+.medal-counts button { display: flex; align-items: center; justify-content: center; gap: 5px; border: 0; border-radius: 8px; background: none; padding: 4px 2px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.medal-counts button:hover { background: var(--cell); }
+.medal-counts .nobody, .medal-counts .nobody a { color: var(--muted); }
+.medal-counts .total { grid-row: 1; grid-column: 10; text-align: right; font-variant-numeric: tabular-nums; }
+.medal-counts.one-level { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); column-gap: 32px; }
+.medal-counts.one-level .medal-counts-row { grid-template-columns: minmax(0, 1fr) 56px; border: 0; }
+.medal-counts.one-level .head { grid-column: 1 / -1; }
+.tip-holders { list-style: none; margin: 8px 0 0; padding: 0; }
+.tip-holders li { break-inside: avoid; }
+.tip-holders.many { columns: 2; column-gap: 16px; }
+#tip:has(.tip-holders.many) { max-width: min(380px, calc(100vw - 16px)); }
 
 /* New medals */
 #new-medals { width: min(440px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); padding: 0; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--fg); box-shadow: var(--shadow); }
@@ -259,12 +281,19 @@ table.board { border-collapse: separate; border-spacing: 0; font-size: 13px; wid
 @media (max-width: 760px) {
   .player { grid-template-columns: auto minmax(0, 1fr); }
   .player-links { grid-column: 1 / -1; }
-  .tiles.player-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  .player-tiles .card.tile { padding: 10px 12px; }
-  .player-tiles .tile .value { font-size: 22px; }
-  .player-tiles .tile .strikes { display: none; }  /* the number says the same */
+  .tiles.compact-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .compact-tiles .card.tile { padding: 10px 12px; }
+  .compact-tiles .tile .value { font-size: 22px; }
+  .compact-tiles .tile .strikes { display: none; }  /* the number says the same */
   .medal-rules li { grid-template-columns: 40px 84px minmax(0, 1fr); }
   .medal-rules .holders { grid-column: 3; }
+  .medal-counts-row { grid-template-columns: repeat(8, minmax(0, 1fr)); min-height: 36px; padding: 4px 0; }
+  .medal-counts-row > a, .medal-counts-row > h2 { grid-row: 1; grid-column: 1 / 8; }
+  .medal-counts .total { grid-column: 8; text-align: center; }
+  .medal-counts:not(.one-level) .level { grid-row: 2; grid-column: var(--level); }
+  .medal-counts .head span, .medal-counts:not(.one-level) .nobody .level { display: none; }
+  .medal-counts:not(.one-level) button { flex-direction: column; gap: 0; }
+  .medal-counts.one-level .medal-counts-row > a, .medal-counts.one-level .medal-counts-row > h2 { grid-column: 1; }
 }
 
 /* Join */

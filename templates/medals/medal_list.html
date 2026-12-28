@@ -6,11 +6,16 @@
 {% block main %}
 <div class="stack">
   <p class="hint">{% trans "Players find out what there is by getting it: every morning after 7:00, for the challenge days only. To take a medal away or spare a player the potatoes, use the Django admin." %}</p>
+  {% if given_count %}
+    {% include "medals/_overview.html" %}
+  {% else %}
+    <div class="card banner"><b>{% trans "No medals yet." %}</b>{% if is_warmup %}<span class="hint">{% blocktrans with date=challenge.start_date|date:"j. n. Y" %}They are given from the start of the challenge, {{ date }}. The warm-up doesn't count.{% endblocktrans %}</span>{% endif %}</div>
+  {% endif %}
   {% for line in lines %}
     <section class="stack">
-      <h2 class="medals-heading">{% if line.line == 'metal' %}{% trans "Metal" %}{% elif line.line == 'potato' %}{% trans "Potato" %}{% elif line.line == 'stamp' %}{% trans "Stamps" %}{% else %}{% trans "The finish" %}{% endif %}</h2>
+      <h2 class="medals-heading">{% include "medals/_line_name.html" %}</h2>
       {% for medal in line.medals %}
-        <article class="card medal-rules">
+        <article class="card medal-rules" id="medal-{{ medal.key }}">
           <h3>{{ medal.name }}</h3>
           <p>{{ medal.condition }}</p>
           <ol>
@@ -19,7 +24,7 @@
                 <img src="{% static level.icon %}" alt="{{ level.name }}" title="{{ level.name }}" width="40" height="40" loading="lazy">
                 {% if medal.has_levels %}<b>{{ level.amount }}</b>{% endif %}
                 <span>{{ level.joke }}</span>
-                {% if level.users %}<span class="holders">{% for user in level.users %}<a href="{% url 'player' user.pk %}">{{ user.display_name }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</span>{% endif %}
+                {% if level.holders %}<span class="holders">{% for holder in level.holders %}<a href="{% url 'player' holder.user.pk %}">{{ holder.user.display_name }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</span>{% endif %}
               </li>
             {% endfor %}
           </ol>

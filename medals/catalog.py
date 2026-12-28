@@ -4,6 +4,7 @@ Both languages sit side by side here instead of in locale/, because the English 
 Nobody is told the gender of a player, so the Czech texts avoid it. Leaving a medal out of MEDALS takes it away from
 everyone who has it; its drawing is in art.py.
 """
+import bisect
 import dataclasses
 import datetime
 from collections.abc import Callable
@@ -64,8 +65,8 @@ LINE_2_LEVEL_NAMES = {
     POTATO: POTATO_LEVELS,
     STAMP: [Text('razítko', 'stamp')],
 }
-# The first four metal levels share one joke, the other four the other.
-LAST_LEVEL_OF_FIRST_JOKE = 4
+# The level each of a metal medal's jokes starts at: the lower levels share them, the two highest have their own.
+METAL_JOKE_FIRST_LEVELS = [1, 5, 7, 8]
 
 # Swimming in metres, cycling and running in kilometres; a threshold of the Tin Man is how many of these a day covers.
 TRIATHLONS = [
@@ -124,7 +125,7 @@ class Medal:
     line: str
     name: Text
     reason: Text  # what a player got it for, with the threshold as {amount}
-    jokes: list  # a stamp has one, a metal medal two, a potato one for each of its levels
+    jokes: list  # a stamp has one, a metal medal four, a potato one for each of its levels
     condition: Text | None = None  # for the admins' list, where the reason doesn't say it all
     thresholds: list = dataclasses.field(default_factory=lambda: [1])  # by level; None where there is no such level
     format_amount: Callable = str
@@ -166,7 +167,7 @@ class Medal:
 
     def _joke(self, level):
         if self.line == METAL:
-            return self.jokes[level > LAST_LEVEL_OF_FIRST_JOKE]
+            return self.jokes[bisect.bisect_right(METAL_JOKE_FIRST_LEVELS, level) - 1]
         return self.jokes[self.levels.index(level)]
 
     def joke_for(self, level, challenge):
@@ -188,6 +189,8 @@ MEDALS = [
                 'At school this would earn you a gold star. Here you get a bit of tin.',
             ),
             Text('Fíkus v kanceláři chybí častěji.', 'The office ficus misses more days than this.'),
+            Text('Píchačky už zdraví jménem.', 'The time clock says hello by name.'),
+            Text('Sto dní. Fíkus mezitím dostal výpověď.', 'A hundred days. The ficus has been let go.'),
         ],
         thresholds=[1, 7, 14, 30, 45, 60, 80, 100], format_amount=stats.days_text,
     ),
@@ -205,6 +208,14 @@ MEDALS = [
                 'A bit of everything, and then nobody can move. Just like a wedding.',
             ),
             Text('Kuchař se přišel podívat, kdo to všechno snědl.', 'The chef came out to see who ate it all.'),
+            Text(
+                'Došlo i na ozdobu. Petržel prý byla výborná.',
+                'Even the garnish is gone. The parsley was excellent, apparently.',
+            ),
+            Text(
+                'Není co sklízet. Kuchař si šel objednat pizzu.',
+                'There is nothing left to clear. The chef is ordering a pizza.',
+            ),
         ],
         thresholds=[3, 5, 6, 7, 8, 9, 11, 13], format_amount=exercises,
     ),
@@ -219,6 +230,11 @@ MEDALS = [
                 'A door takes one push. This takes twenty a day.',
             ),
             Text('Podlaha nabídla tykání.', 'The floor suggested a first-name basis.'),
+            Text('Podlaha už má v telefonu vlastní vyzvánění.', 'The floor has its own ringtone by now.'),
+            Text(
+                'Sto dní v kuse. Dveře se radši otevírají samy.',
+                'A hundred days in a row. Doors now open by themselves, out of respect.',
+            ),
         ],
         thresholds=[5, 10, 20, 30, 45, 60, 80, 100], format_amount=stats.days_text,
     ),
@@ -233,6 +249,11 @@ MEDALS = [
                 'Jan Kareš did over a thousand in an hour. Junior gets the whole challenge.',
             ),
             Text('Netopýři si dělají poznámky.', 'Bats are taking notes.'),
+            Text('Senior začal nervózně zamykat hrazdu.', 'Senior has started locking up the bar.'),
+            Text(
+                'Vzkaz pro pana Kareše: junior chce převzít firmu.',
+                'A message for Mr Kareš: Junior would like to take over the family business.',
+            ),
         ],
         thresholds=[50, 150, 300, 600, 1200, 2500, 4000, 6000], format_amount=times,
     ),
@@ -252,6 +273,14 @@ MEDALS = [
             Text(
                 'Boty mají najeto, prodat už půjdou jen na díly.',
                 'With this mileage, the shoes will only sell for parts.',
+            ),
+            Text(
+                'Splátky doběhly, teď naskakují úroky. V kolenou.',
+                'The instalments are paid off. Now comes the interest, in the knees.',
+            ),
+            Text(
+                'Feidippidés se ptá, jestli by příště nestačila esemeska.',
+                'Pheidippides asks if a text message would do next time.',
             ),
         ],
         thresholds=[10, 21.1, 42.2, 80, 150, 246, 400, 600], format_amount=kilometres,
@@ -273,6 +302,14 @@ MEDALS = [
                 'U moře pořád nikdo. Zato kolem komína už je vyjetá kolej.',
                 'Still no sea. There is a groove around the block, though.',
             ),
+            Text(
+                'Podle tachometru už je vidět moře. Podle výhledu pořád sousedův plot.',
+                "The odometer says that's the sea. The view says it's still next door's fence.",
+            ),
+            Text(
+                'Jadran minutý o 250 kilometrů. Brzdit se mělo dřív.',
+                'Overshot the Adriatic by 250 kilometres. There were brakes.',
+            ),
         ],
         thresholds=[25, 50, 100, 200, 350, 500, 750, 1000], format_amount=kilometres,
     ),
@@ -290,6 +327,11 @@ MEDALS = [
                 'A kilometre is about 670 bathtub lengths. The carp is quietly impressed.',
             ),
             Text('Kapr ukončil kariéru.', 'The carp has retired.'),
+            Text('Kapr se vrátil z důchodu. Dělá manažera.', 'The carp is back from retirement, as a manager.'),
+            Text(
+                'Dvakrát přes La Manche. Mezi prsty už roste blána.',
+                'Twice across the Channel. The webbed toes are coming in nicely.',
+            ),
         ],
         thresholds=[1000, 3000, 6000, 10000, 20000, 34000, 50000, 75000], format_amount=metres_as_kilometres,
     ),
@@ -310,6 +352,11 @@ MEDALS = [
                 'Tohle už je železo. V kovošrotu by za to dali slušnou cenu.',
                 'This is iron now. A scrapyard would pay good money for it.',
             ),
+            Text('Napůl železo, napůl rýže s kuřetem.', 'Half iron, half chicken and rice.'),
+            Text(
+                'Celý Ironman. Letištní rám pípá už z parkoviště.',
+                'A full Ironman. Airport scanners start beeping from the car park.',
+            ),
         ],
         thresholds=[1, 2, 3, None, 4, None, 5, 6], format_amount=triathlon,
     ),
@@ -326,6 +373,14 @@ MEDALS = [
             Text(
                 'Primář svolal konzilium a všichni si šli radši lehnout.',
                 'The consultants held a meeting and then all went for a lie-down.',
+            ),
+            Text(
+                'Volala pojišťovna. Chce vědět, kdo tohle dělá dobrovolně.',
+                'The insurance company called to ask who does this voluntarily.',
+            ),
+            Text(
+                'Dvě stě angličáků na podlaze. Ambasáda žádá vysvětlení.',
+                'Two hundred Englishmen on the floor. The embassy would like a word.',
             ),
         ],
         thresholds=[10, 20, 35, 50, 75, 100, 150, 200], format_amount=times,
@@ -344,6 +399,14 @@ MEDALS = [
                 'Whoever says life flies by has never held a plank.',
             ),
             Text('Na zádech by se dala prostřít večeře pro čtyři.', 'That back could seat four for dinner.'),
+            Text(
+                'Čtvrthodina v prkně. Ikea se ptá na návod.',
+                'Fifteen minutes as a plank. Ikea is asking for the instructions.',
+            ),
+            Text(
+                'Dvacet minut. Kůrovec už si to přišel obhlédnout.',
+                'Twenty minutes. A woodworm has come round for a viewing.',
+            ),
         ],
         thresholds=[120, 180, 300, 420, 600, 720, 900, 1200], format_amount=time,
     ),
@@ -358,6 +421,11 @@ MEDALS = [
         jokes=[
             Text('Účtenka přijde zítra při chůzi ze schodů.', 'The receipt comes tomorrow, on the stairs.'),
             Text('Transakce proběhla, kolena ji reklamují.', 'The payment went through, the knees want a refund.'),
+            Text(
+                'Banka volá, jestli o té platbě tělo ví.',
+                'The bank is calling to check that the body authorised this.',
+            ),
+            Text('Litr za den. A přitom úplně nealko.', 'Ten tons in one day. That usually takes a lorry licence.'),
         ],
         thresholds=[100, 150, 200, 300, 400, 500, 750, 1000], format_amount=times,
     ),
@@ -375,6 +443,8 @@ MEDALS = [
                 'Tkaničky se odteď zavazují v předklonu a s úsměvem.',
                 'Shoelaces are now tied from a forward bend, with a smile.',
             ),
+            Text('Na drbání zad už nejsou potřeba futra.', 'Scratching that back no longer takes a door frame.'),
+            Text('Při kýchnutí hrozí špagát.', 'Sneeze with care, it may end in the splits.'),
         ],
         thresholds=[3, 7, 14, 30, 45, 60, 80, 100], format_amount=stats.days_text,
     ),
@@ -392,6 +462,11 @@ MEDALS = [
                 'Inspekce práce se ptá, jestli je všechno v pořádku.',
                 'The labour inspector is asking if everything is all right.',
             ),
+            Text('Odbory vyhlásily stávku. Nohy se přidaly.', 'The union has called a strike. Not that kind.'),
+            Text(
+                'V kanceláři už je postel, kartáček a trvalé bydliště.',
+                'The office now has a bed, a toothbrush and a registered address.',
+            ),
         ],
         thresholds=[1, 3, 6, 10, 15, 20, 30, 40], format_amount=stats.days_text,
     ),
@@ -408,6 +483,11 @@ MEDALS = [
             Text(
                 'Svatozář je v ceně, leštění si hradí hráč.',
                 "The halo is included, polishing is at the player's expense.",
+            ),
+            Text('Vatikán si vyžádal videozáznam.', 'The Vatican has asked for the footage.'),
+            Text(
+                'Sto dní bez striku. Andělé si stěžují na nekalou konkurenci.',
+                'A hundred days without a strike. The angels are complaining of unfair competition.',
             ),
         ],
         thresholds=[7, 14, 21, 30, 45, 60, 80, 100], format_amount=stats.days_text,
@@ -429,6 +509,11 @@ MEDALS = [
                 'Stone rolled away, tomb returned in its original condition.',
             ),
             Text('Hrobník už to bere osobně.', 'The gravedigger is starting to take it personally.'),
+            Text(
+                'Potřetí. Hrobník začal účtovat storno.',
+                'Third time. The gravedigger now charges a cancellation fee.',
+            ),
+            Text('Počtvrté. Kočky se přihlásily na školení.', 'Fourth time. Cats have signed up for the course.'),
         ],
         thresholds=[None, None, 1, None, 2, None, 3, 4], format_amount=times,
     ),

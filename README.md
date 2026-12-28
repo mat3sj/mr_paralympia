@@ -58,10 +58,10 @@ Na zkoušku pošle jeden e-mail komukoli, bez ohledu na nastavení hráče a na 
 
 ## Medaile
 
-Hráči dostávají medaile (`medals/`): kovové za poctivou práci, bramborové za vychytralost, razítka za jednu
-konkrétní událost a dvě za konec výzvy. Kovové a bramborové mají až osm stupňů. Seznam všech vidí jen admini
-na `/medals/`, hráč se o medaili dozví, až ji dostane. Medaile hráče ukazuje jeho profil `/players/<id>/`
-(klik na jméno v tabulce) a kartička, která se v tabulce objeví po najetí na jméno.
+Hráči dostávají medaile (`medals/`): kovové za poctivou práci, bramborové za vychytralost, razítka za jednu konkrétní
+událost a dvě za konec výzvy. Kovové a bramborové mají až osm stupňů. Seznam všech vidí jen admini na `/medals/`, i s
+tím, kolik hráčů kterou má a kdo to je; hráč se o medaili dozví, až ji dostane. Medaile hráče ukazuje jeho profil
+`/players/<id>/` (klik na jméno v tabulce) a kartička, která se v tabulce objeví po najetí na jméno.
 
 - `catalog.py` má názvy, prahy a vtipy v obou jazycích (vtipy nejsou v `locale/`, protože angličtina má vlastní),
   `rules.py` má pro každou medaili jednu funkci, která ji ze záznamů spočítá.
