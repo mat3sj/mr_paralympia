@@ -38,7 +38,7 @@ class CatalogTests(SimpleTestCase):
     def test_every_level_has_its_texts(self):
         challenge = Challenge(start_date=START, entry_fee=60)
         for medal in MEDALS:
-            self.assertEqual(len(medal.jokes), 2 if medal.line == METAL else len(medal.levels), medal.key)
+            self.assertEqual(len(medal.jokes), 4 if medal.line == METAL else len(medal.levels), medal.key)
             for level in medal.levels:
                 for language in ['cs', 'en']:
                     with translation.override(language):
@@ -46,6 +46,13 @@ class CatalogTests(SimpleTestCase):
                             medal.level_name(level), medal.reason_for(level, challenge), medal.joke_for(level, challenge),
                         ]
                         self.assertTrue(all(texts) and not any('{' in text or 'None' in text for text in texts), texts)
+
+    def test_the_two_highest_metal_levels_have_their_own_jokes(self):
+        challenge = Challenge(start_date=START, entry_fee=60)
+        carp = KEY_2_MEDAL['carp']
+        jokes = [carp.joke_for(level, challenge) for level in carp.levels]
+        self.assertEqual([jokes.index(joke) + 1 for joke in jokes], [1, 1, 1, 1, 5, 5, 7, 8])
+        self.assertEqual([level for level in carp.levels if carp.is_first_with_joke(level)], [1, 5, 7, 8])
 
     def test_thresholds_grow(self):
         for medal in MEDALS:
