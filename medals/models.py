@@ -2,6 +2,7 @@
 import collections
 
 from django.db import models
+from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 from challenges.models import Participant
@@ -18,6 +19,12 @@ class Award(models.Model):
     level = models.PositiveSmallIntegerField(_('level'))
     awarded_on = models.DateField(_('awarded on'))
     emailed_at = models.DateTimeField(_('emailed at'), null=True, blank=True)
+    seen_at = models.DateTimeField(
+        _('seen at'),
+        null=True,
+        blank=True,
+        help_text='When the player closed the window with their new medals or opened their own page.',
+    )
     is_revoked = models.BooleanField(
         _('taken away'),
         default=False,
@@ -72,12 +79,27 @@ class Award(models.Model):
 
 def best_awards(participants):
     """{participant id: awards to show}: the highest level of every medal, the best first."""
-    awards = Award.objects \
-        .filter(participant__in=participants) \
-        .select_related('participant__challenge') \
-        .order_by('level')
+    return _best_by_participant(Award.objects.filter(participant__in=participants))
+
+
+def unseen_awards(user):
+    """The user's awards to show that they haven't seen on the site yet, the best first."""
+    awards = _best_by_participant(Award.objects.filter(participant__user=user, seen_at=None))
+    return [award for participant_awards in awards.values() for award in participant_awards]
+
+
+def mark_seen(user, last_award_id=None):
+    """Marks the user's awards as seen, lower levels and hidden ones included. With last_award_id only those up to it,
+    so a medal given after the page was opened still shows."""
+    awards = Award.objects.filter(participant__user=user, seen_at=None)
+    if last_award_id is not None:
+        awards = awards.filter(pk__lte=last_award_id)
+    awards.update(seen_at=timezone.now())
+
+
+def _best_by_participant(awards):
     participant_id_2_medal_key_2_award = collections.defaultdict(dict)
-    for award in awards:
+    for award in awards.select_related('participant__challenge').order_by('level'):
         if award.is_shown:
             participant_id_2_medal_key_2_award[award.participant_id][award.medal_key] = award
     return {

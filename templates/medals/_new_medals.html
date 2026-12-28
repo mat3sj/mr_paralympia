@@ -1,0 +1,24 @@
+{% load i18n static %}
+{# Medals the player hasn't seen yet. app.js opens the window and tells the server when it closes. #}
+<dialog id="new-medals" class="{% if new_medals.awards|length == 1 %}single{% endif %}" aria-labelledby="new-medals-heading" data-seen-url="{% url 'medals_seen' %}">
+  <h2 id="new-medals-heading">{% blocktrans count count=new_medals.awards|length %}You have a new medal!{% plural %}You have {{ count }} new medals!{% endblocktrans %}</h2>
+  <ul class="medals">
+    {% for award in new_medals.awards %}
+      <li>
+        <img src="{% static award.icon %}" alt="" width="72" height="72">
+        <div>
+          <h3>{{ award.medal.name }}</h3>
+          <p class="hint">{{ award.level_name }}</p>
+          <p>{{ award.reason }}.</p>
+          <p class="joke">{{ award.joke }}</p>
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+  <form method="dialog">
+    {% csrf_token %}
+    <input type="hidden" name="last_award_id" value="{{ new_medals.last_award_id }}">
+    <a class="btn" href="{% url 'player' user.pk %}">{% trans "My medals" %}</a>
+    <button class="btn primary" autofocus>{% trans "I'll take it" %}</button>
+  </form>
+</dialog>

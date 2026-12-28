@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 18:08+0100\n"
+"POT-Creation-Date: 2026-12-28 23:32+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -317,48 +317,48 @@ msgstr[1] "%(count)s dny"
 msgstr[2] "%(count)s dne"
 msgstr[3] "%(count)s dní"
 
-#: challenges/views.py:201
+#: challenges/views.py:203
 msgid ""
 "You joined. Pay the entry fee; you can log exercise once an admin confirms "
 "it."
 msgstr ""
 "Jsi přihlášený. Zaplať startovné, zapisovat můžeš, jakmile ho admin potvrdí."
 
-#: challenges/views.py:255
+#: challenges/views.py:257
 msgid "All time"
 msgstr "Celá doba"
 
-#: challenges/views.py:256
+#: challenges/views.py:258
 msgid "This month"
 msgstr "Tento měsíc"
 
-#: challenges/views.py:257
+#: challenges/views.py:259
 msgid "Last month"
 msgstr "Minulý měsíc"
 
-#: challenges/views.py:258
+#: challenges/views.py:260
 msgid "This year"
 msgstr "Letos"
 
-#: challenges/views.py:259
+#: challenges/views.py:261
 msgid "Last year"
 msgstr "Loni"
 
-#: challenges/views.py:314
+#: challenges/views.py:316
 #, python-format
 msgid "%(user)s approved."
 msgstr "%(user)s schválen."
 
-#: challenges/views.py:318
+#: challenges/views.py:320
 #, python-format
 msgid "Registration %(email)s deleted."
 msgstr "Registrace %(email)s smazána."
 
-#: config/settings.py:109
+#: config/settings.py:110
 msgid "Czech"
 msgstr "Čeština"
 
-#: config/settings.py:110
+#: config/settings.py:111
 msgid "English"
 msgstr "Angličtina"
 
@@ -385,23 +385,27 @@ msgstr[1] "a %(count)s další"
 msgstr[2] "a %(count)s další"
 msgstr[3] "a %(count)s dalších"
 
-#: medals/models.py:17
+#: medals/models.py:18
 msgid "medal"
 msgstr "medaile"
 
-#: medals/models.py:18
+#: medals/models.py:19
 msgid "level"
 msgstr "stupeň"
 
-#: medals/models.py:19
+#: medals/models.py:20
 msgid "awarded on"
 msgstr "uděleno dne"
 
-#: medals/models.py:20
+#: medals/models.py:21
 msgid "emailed at"
 msgstr "e-mail odeslán"
 
-#: medals/models.py:22
+#: medals/models.py:23
+msgid "seen at"
+msgstr "viděno"
+
+#: medals/models.py:29
 msgid "taken away"
 msgstr "odebraná"
 
@@ -1019,13 +1023,13 @@ msgstr "Co chodí e-mailem"
 msgid ""
 "Points, days, the best day and every exercise of the past month, quarter or "
 "year, on the first day of the next. Nothing comes for a period with nothing "
-"logged. A medal comes the morning after you earn it, a low level only on "
-"your profile."
+"logged. A medal comes the morning after you earn it, a low level only pops "
+"up here on the site."
 msgstr ""
 "Statistiky: body, dny, nejlepší den a všechny cviky za uplynulý měsíc, "
 "čtvrtletí nebo rok, vždy první den toho dalšího. Za období bez jediného "
 "záznamu nepřijde nic. Medaile: ráno po tom, co na ni dosáhneš. Nižší stupně "
-"se jen objeví v profilu."
+"jen vyskočí tady na webu."
 
 #: templates/accounts/profile.html:58
 msgid "Save profile"
@@ -1813,6 +1817,24 @@ msgstr "Já"
 msgid "medals"
 msgstr "medaile"
 
+#: templates/medals/_new_medals.html:4
+#, python-format
+msgid "You have a new medal!"
+msgid_plural "You have %(count)s new medals!"
+msgstr[0] "Máš novou medaili!"
+msgstr[1] "Máš %(count)s nové medaile!"
+msgstr[2] "Máš %(count)s nové medaile!"
+msgstr[3] "Máš %(count)s nových medailí!"
+
+#: templates/medals/_new_medals.html:21 templates/medals/email.html:20
+#: templates/medals/email.txt:11
+msgid "My medals"
+msgstr "Moje medaile"
+
+#: templates/medals/_new_medals.html:22
+msgid "I'll take it"
+msgstr "Beru"
+
 #: templates/medals/email.html:8 templates/medals/email.txt:6
 msgid ""
 "The others can see it on the board by now. Appeals are accepted in a squat "
@@ -1824,10 +1846,6 @@ msgstr ""
 #: templates/medals/email.html:8 templates/medals/email.txt:8
 msgid "Is there a higher level? You will find out by getting it."
 msgstr "Jestli existuje i vyšší stupeň, se dozvíš, až ho dostaneš."
-
-#: templates/medals/email.html:20 templates/medals/email.txt:11
-msgid "My medals"
-msgstr "Moje medaile"
 
 #: templates/medals/email.html:21 templates/medals/email.txt:12
 msgid "Medals are given in the morning."

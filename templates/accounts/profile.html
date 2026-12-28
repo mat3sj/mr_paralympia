@@ -53,7 +53,7 @@
   <fieldset class="field checks">
     <legend>{% trans "What comes by email" %}</legend>
     {% for field in form %}{% if field.name|slice:":4" == "gets" %}<label>{{ field }} {{ field.label }}</label>{% endif %}{% endfor %}
-    <span class="hint">{% trans "Points, days, the best day and every exercise of the past month, quarter or year, on the first day of the next. Nothing comes for a period with nothing logged. A medal comes the morning after you earn it, a low level only on your profile." %}</span>
+    <span class="hint">{% trans "Points, days, the best day and every exercise of the past month, quarter or year, on the first day of the next. Nothing comes for a period with nothing logged. A medal comes the morning after you earn it, a low level only pops up here on the site." %}</span>
   </fieldset>
   <div><button class="btn primary" type="submit">{% trans "Save profile" %}</button></div>
 </form>

@@ -27,6 +27,18 @@ document.addEventListener('click', async (event) => {
   }
 });
 
+// New medals pop up on whichever page the player opens. Closing the window tells the server they were seen; until then
+// it opens again.
+(() => {
+  const dialog = document.getElementById('new-medals');
+  if (!dialog) return;
+  dialog.addEventListener('close', () => {
+    const body = new FormData(dialog.querySelector('form'));
+    fetch(dialog.dataset.seenUrl, { method: 'POST', body, keepalive: true }).catch(() => {});  // next time, then
+  });
+  dialog.showModal();
+})();
+
 // The stats page's filters apply as soon as one changes.
 document.addEventListener('change', (event) => {
   const form = event.target.closest('form[data-autosubmit]');

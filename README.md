@@ -68,8 +68,10 @@ na `/medals/`, hráč se o medaili dozví, až ji dostane. Medaile hráče ukazu
 - Počítají se jen dny výzvy, bez rozcvičky, a vyřazenému hráči jen dny do vyřazení. Kov se dává druhý den ráno,
   brambory a vyřazení až po zamčení dne, protože do té doby jde strike ještě spravit.
 - Udělené medaile se na rozdíl od striků ukládají (`Award`), takže pozdější úprava záznamů žádnou nevezme.
-- E-mail chodí od třetího stupně výš, za razítka, za konec výzvy a za úplně první medaili. Nižší stupně se jen
-  objeví v profilu a zmíní je příští e-mail. Hráč si e-maily vypne v profilu nebo odkazem v e-mailu.
+- Každá nová medaile hráči vyskočí v okně, jakmile otevře web. Dokud okno nezavře (nebo si neotevře vlastní
+  `/players/<id>/`), ukáže se znovu; pak se uloží `Award.seen_at` a už se neobjeví na žádném zařízení.
+- E-mail chodí od třetího stupně výš, za razítka, za konec výzvy a za úplně první medaili. Nižší stupně jen vyskočí
+  na webu a zmíní je příští e-mail. Hráč si e-maily vypne v profilu nebo odkazem v e-mailu.
 - V Django adminu jde medaili odebrat (`is_revoked` u `Award`; smazaná by se druhý den vrátila) a hráče ušetřit
   brambor, třeba když je nemocný (`gets_potato_medals` u `Participant`).
 - Obrázky v `static/medals` kreslí z `art.py` příkaz `python manage.py draw_medals`. Spouští se na vlastním počítači

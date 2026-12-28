@@ -15,7 +15,7 @@ from medals.art import KEY_2_MARK
 from medals.awarding import award_medals
 from medals.catalog import KEY_2_MEDAL, MEDALS, METAL, easter_monday
 from medals.emails import send_award_emails
-from medals.models import Award, best_awards
+from medals.models import Award, best_awards, mark_seen, unseen_awards
 from medals.rules import KEY_2_RULE, levels_of
 from newsletters.emails import MEDALS as MEDAL_EMAILS
 from newsletters.emails import unsubscribe_token
@@ -354,3 +354,63 @@ class PageTests(MedalTestCase):
         response = self.client.get(reverse('medal_list'))
         self.assertContains(response, '36 medailí')
         self.assertContains(response, 'Anna Nová')
+
+
+class NewMedalsTests(MedalTestCase):
+    def setUp(self):
+        super().setUp()
+        self.give(self.anna, 'attendance', 1)
+        self.client.force_login(self.anna.user)
+
+    def give(self, participant, medal_key, level):
+        return Award.objects.create(
+            participant=participant, medal_key=medal_key, level=level, awarded_on=self.day(level + 1),
+        )
+
+    def close(self, last_award_id):
+        return self.client.post(reverse('medals_seen'), {'last_award_id': last_award_id})
+
+    def test_shows_on_every_page_until_closed(self):
+        for name in ['board', 'exercises', 'profile']:
+            response = self.client.get(reverse(name))
+            self.assertContains(response, 'Máš novou medaili!')
+            self.assertContains(response, 'Docházka')
+        response = self.close(response.context['new_medals']['last_award_id'])
+        self.assertEqual(response.status_code, 204)
+        self.assertNotContains(self.client.get(reverse('board')), 'id="new-medals"')
+
+    def test_only_the_highest_new_level(self):
+        self.give(self.anna, 'attendance', 2)
+        self.give(self.anna, 'pusher', 1)
+        response = self.client.get(reverse('board'))
+        self.assertContains(response, 'Máš 2 nové medaile!')
+        self.close(response.context['new_medals']['last_award_id'])
+        self.assertEqual(unseen_awards(self.anna.user), [])
+
+    def test_a_medal_given_meanwhile_still_shows(self):
+        last_award_id = self.client.get(reverse('board')).context['new_medals']['last_award_id']
+        later = self.give(self.anna, 'pusher', 1)
+        self.close(last_award_id)
+        self.assertEqual(unseen_awards(self.anna.user), [later])
+
+    def test_own_page_counts_as_seen_and_others_do_not(self):
+        award = self.give(self.boris, 'pusher', 1)
+        self.assertContains(self.client.get(reverse('player', args=[self.boris.user.pk])), 'id="new-medals"')
+        self.assertNotContains(self.client.get(reverse('player', args=[self.anna.user.pk])), 'id="new-medals"')
+        self.assertEqual(unseen_awards(self.anna.user), [])
+        self.close(award.pk)
+        self.assertEqual(unseen_awards(self.boris.user), [award])
+
+    def test_hidden_medals_do_not_show(self):
+        mark_seen(self.anna.user)
+        self.give(self.anna, 'chicken_leg', 1)
+        Participant.objects.filter(pk=self.anna.pk).update(gets_potato_medals=False)
+        award = self.give(self.anna, 'pusher', 1)
+        Award.objects.filter(pk=award.pk).update(is_revoked=True)
+        self.assertNotContains(self.client.get(reverse('board')), 'id="new-medals"')
+
+    def test_closing_needs_a_post_with_an_award(self):
+        self.assertEqual(self.client.get(reverse('medals_seen')).status_code, 405)
+        self.assertEqual(self.close('x').status_code, 400)
+        self.client.logout()
+        self.assertEqual(self.close(1).status_code, 302)
