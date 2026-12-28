@@ -1,9 +1,12 @@
 from django.contrib.admin.views.decorators import staff_member_required
+from django.contrib.auth.decorators import login_required
+from django.http import HttpResponse, HttpResponseBadRequest
 from django.shortcuts import redirect, render
+from django.views.decorators.http import require_POST
 
 from challenges.models import Challenge
 from medals.catalog import FINAL, MEDALS, METAL, POTATO, STAMP
-from medals.models import best_awards
+from medals.models import best_awards, mark_seen
 
 
 @staff_member_required
@@ -48,3 +51,14 @@ def medal_list(request):
             for line in [METAL, POTATO, STAMP, FINAL]
         ],
     })
+
+
+@login_required
+@require_POST
+def medals_seen(request):
+    """The window with new medals was closed."""
+    last_award_id = request.POST.get('last_award_id', '')
+    if not last_award_id.isdecimal():
+        return HttpResponseBadRequest()
+    mark_seen(request.user, int(last_award_id))
+    return HttpResponse(status=204)

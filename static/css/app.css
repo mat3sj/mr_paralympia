@@ -238,6 +238,24 @@ table.board { border-collapse: separate; border-spacing: 0; font-size: 13px; wid
 .medal-rules li { display: grid; grid-template-columns: 40px 108px minmax(0, 1fr) minmax(0, 200px); gap: 12px; align-items: center; padding: 5px 0; }
 .medal-rules li span:not(.holders) { grid-column: 3; }
 .medal-rules .holders { grid-column: 4; font-size: 13px; }
+
+/* New medals */
+#new-medals { width: min(440px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); padding: 0; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--fg); box-shadow: var(--shadow); }
+#new-medals[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+#new-medals::backdrop { background: rgba(29, 28, 29, .55); }
+#new-medals h2 { padding: 20px 20px 12px; font-size: 20px; font-weight: 900; text-align: center; }
+#new-medals .medals { display: block; overflow-y: auto; border-top: 1px solid var(--border); }
+#new-medals li { padding: 14px 20px; }
+#new-medals li + li { border-top: 1px solid var(--border); }
+#new-medals form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px 20px; border-top: 1px solid var(--border); }
+#new-medals.single .medals, #new-medals.single form { border-top: 0; }
+#new-medals.single li { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; padding-top: 0; font-size: 15px; }
+#new-medals.single img { width: 132px; height: 132px; }
+#new-medals.single h3 { font-size: 18px; }
+@media (prefers-reduced-motion: no-preference) {
+  #new-medals[open] { animation: pop-up .25s ease-out; }
+  @keyframes pop-up { from { opacity: 0; transform: translateY(12px) scale(.96); } }
+}
 @media (max-width: 760px) {
   .player { grid-template-columns: auto minmax(0, 1fr); }
   .player-links { grid-column: 1 / -1; }

@@ -17,7 +17,7 @@ from challenges.models import Challenge, Participant
 from challenges.payments import payment_message, payment_qr_svg
 from challenges.standings import build_scoreboard, date_range
 from challenges.stats import MONTH, YEAR, Filters, Stats, period_bounds, previous_bounds, ranking
-from medals.models import best_awards
+from medals.models import best_awards, mark_seen
 
 
 @login_required
@@ -162,6 +162,8 @@ def player(request, user_id):
         .order_by('-challenge__start_date')
     if not participants and user != request.user:
         raise Http404
+    if user == request.user:
+        mark_seen(user)  # all the medals are here, so the window with the new ones doesn't open over them
     today = timezone.localdate()
     awards = best_awards(participants)
     context = {
