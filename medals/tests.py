@@ -362,6 +362,25 @@ class PageTests(MedalTestCase):
         self.assertContains(response, '36 medailí')
         self.assertContains(response, 'Anna Nová')
 
+    def test_admins_see_how_many_have_which_medal(self):
+        get_user_model().objects.filter(pk=self.boris.user.pk).update(is_staff=True)
+        for participant, level in [(self.anna, 1), (self.anna, 3), (self.boris, 3)]:
+            Award.objects.create(
+                participant=participant, medal_key='attendance', level=level, awarded_on=self.day(level + 1),
+            )
+        response = self.client.get(reverse('medal_list'))
+        self.assertContains(response, 'aria-label="Docházka, zlatá medaile: 2"')
+        self.assertNotContains(response, 'aria-label="Docházka, bronzová medaile')  # Anna counts at her gold
+        self.assertContains(response, 'aria-label="Chicken leg, bramborová kaše: 1"')
+        self.assertEqual(response.context['given_count'], 3)
+        self.assertEqual(response.context['given_medal_count'], 2)
+        self.assertEqual(response.context['holder_count'], 2)
+
+        Award.objects.all().delete()
+        response = self.client.get(reverse('medal_list'))
+        self.assertContains(response, 'Zatím bez medaile.')
+        self.assertNotContains(response, 'medal-counts')
+
 
 class NewMedalsTests(MedalTestCase):
     def setUp(self):

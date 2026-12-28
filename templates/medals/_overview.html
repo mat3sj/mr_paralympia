@@ -1,0 +1,51 @@
+{% load i18n static %}
+{# How many players have which medal, by level. A number shows who they are. #}
+<div class="tiles compact-tiles">
+  <div class="card tile">
+    <span class="label">{% trans "Medals given" %}</span>
+    <b class="value">{{ given_count }}</b>
+    <span class="note">{% trans "everyone's highest levels" %}</span>
+  </div>
+  <div class="card tile">
+    <span class="label">{% trans "Players with a medal" %}</span>
+    <b class="value">{{ holder_count }}</b>
+    <span class="note">{% blocktrans count players=player_count %}of {{ players }} player{% plural %}of {{ players }} players{% endblocktrans %}</span>
+  </div>
+  <div class="card tile">
+    <span class="label">{% trans "Different medals" %}</span>
+    <b class="value">{{ given_medal_count }}</b>
+    <span class="note">{% blocktrans %}of {{ medal_count }}{% endblocktrans %}</span>
+  </div>
+</div>
+<p class="hint">{% trans "Point at a number to see who has the medal (on a phone, tap). Everyone counts only at their highest level. A name leads to the medal's levels below." %}</p>
+{% for line in lines %}
+  <section class="card medal-counts {% if not line.level_names.1 %}one-level{% endif %}">
+    <div class="medal-counts-row head">
+      <h2>{% include "medals/_line_name.html" %}</h2>
+      {% if line.level_names.1 %}{% for name in line.level_names %}<span class="level" style="--level: {{ forloop.counter }}">{{ name }}</span>{% endfor %}<span class="total">{% trans "Total" %}</span>{% endif %}
+    </div>
+    {% for medal in line.medals %}
+      <div class="medal-counts-row {% if not medal.holder_count %}nobody{% endif %}">
+        <a href="#medal-{{ medal.key }}">{{ medal.name }}</a>
+        {% for level in medal.levels %}
+          {% if level.holders %}
+            <button type="button" class="level" style="--level: {{ level.number }}" data-tip aria-label="{{ medal.name }}, {{ level.name }}: {{ level.holders|length }}">
+              <img src="{% static level.icon %}" alt="" width="28" height="28">{{ level.holders|length }}
+              <template class="tip-content">
+                <h4>{{ medal.name }}, {{ level.name }}</h4>
+                <p class="hint">{{ level.reason }}.</p>
+                <ul class="tip-holders {% if level.holders|length > 10 %}many{% endif %}">
+                  {% for holder in level.holders %}<li><b>{{ holder.user.display_name }}</b> <span class="hint">{{ holder.awarded_on|date:"j. n." }}</span></li>{% endfor %}
+                </ul>
+              </template>
+            </button>
+          {% else %}
+            <span class="level nobody" style="--level: {{ level.number }}">·</span>
+          {% endif %}
+        {% endfor %}
+        {% if medal.has_levels %}<b class="total">{{ medal.holder_count }}</b>{% endif %}
+      </div>
+    {% endfor %}
+  </section>
+{% endfor %}
+<h2 class="medals-heading">{% trans "Levels and jokes" %}</h2>
