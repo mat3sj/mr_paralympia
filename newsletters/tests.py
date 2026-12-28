@@ -197,7 +197,7 @@ class ProfileTests(TestCase):
             contact_method='email',
         )
         self.client.force_login(anna)
-        self.assertContains(self.client.get(reverse('profile')), 'Moje statistiky e-mailem')
+        self.assertContains(self.client.get(reverse('profile')), 'Co chodí e-mailem')
 
         self.client.post(reverse('profile'), {
             'first_name': 'Anna', 'last_name': 'Nová', 'birth_year': 1990, 'contact_method': 'email',

@@ -1,0 +1,31 @@
+{% extends "layouts/app.html" %}
+{% load i18n static %}
+{% block title %}{% trans "Medals" %}{% endblock %}
+{% block heading %}⚙ {% trans "medals" %}{% endblock %}
+{% block subheading %}{% blocktrans count count=medal_count %}{{ count }} medal, only admins see the list{% plural %}{{ count }} medals, only admins see the list{% endblocktrans %}{% endblock %}
+{% block main %}
+<div class="stack">
+  <p class="hint">{% trans "Players find out what there is by getting it: every morning after 7:00, for the challenge days only. To take a medal away or spare a player the potatoes, use the Django admin." %}</p>
+  {% for line in lines %}
+    <section class="stack">
+      <h2 class="medals-heading">{% if line.line == 'metal' %}{% trans "Metal" %}{% elif line.line == 'potato' %}{% trans "Potato" %}{% elif line.line == 'stamp' %}{% trans "Stamps" %}{% else %}{% trans "The finish" %}{% endif %}</h2>
+      {% for medal in line.medals %}
+        <article class="card medal-rules">
+          <h3>{{ medal.name }}</h3>
+          <p>{{ medal.condition }}</p>
+          <ol>
+            {% for level in medal.levels %}
+              <li>
+                <img src="{% static level.icon %}" alt="{{ level.name }}" title="{{ level.name }}" width="40" height="40" loading="lazy">
+                {% if medal.has_levels %}<b>{{ level.amount }}</b>{% endif %}
+                <span>{{ level.joke }}</span>
+                {% if level.users %}<span class="holders">{% for user in level.users %}<a href="{% url 'player' user.pk %}">{{ user.display_name }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</span>{% endif %}
+              </li>
+            {% endfor %}
+          </ol>
+        </article>
+      {% endfor %}
+    </section>
+  {% endfor %}
+</div>
+{% endblock %}

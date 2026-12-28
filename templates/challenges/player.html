@@ -1,0 +1,71 @@
+{% extends "layouts/app.html" %}
+{% load i18n static %}
+{% block title %}{{ player.display_name }}{% endblock %}
+{% block heading %}@ {{ player.display_name }}{% endblock %}
+{% block subheading %}{% if player == user %}{% trans "This is how the others see you" %}{% endif %}{% endblock %}
+{% block main %}
+<div class="stack">
+  <section class="card player">
+    {% with user=player %}{% include "partials/avatar.html" with large=True %}{% endwith %}
+    <div>
+      <h2>{{ player }}{% if player.nickname %} „{{ player.nickname }}“{% endif %}</h2>
+      <p class="hint">{% blocktrans with year=player.birth_year %}born {{ year }}{% endblocktrans %}</p>
+      <dl>
+        <dt>{% trans "From" %}</dt><dd>{{ player.hometown|default:"–" }}</dd>
+        <dt>{% trans "Job" %}</dt><dd>{{ player.job|default:"–" }}</dd>
+        <dt>{% trans "Hobbies" %}</dt><dd>{{ player.hobbies|default:"–" }}</dd>
+      </dl>
+    </div>
+    <div class="player-links">
+      <a class="btn" href="{% url 'stats' %}?player={{ player.pk }}">{% trans "Stats" %}</a>
+      <a class="btn" href="{% url 'board' %}">{% trans "Board" %}</a>
+      {% if player == user %}<a class="btn" href="{% url 'profile' %}">{% trans "Edit profile" %}</a>{% endif %}
+    </div>
+  </section>
+
+  {% if standing %}
+    <div class="tiles player-tiles">
+      <div class="card tile">
+        <span class="label">{% trans "On the board" %}</span>
+        <b class="value">{{ position }}.</b>
+        <span class="note">{% blocktrans count players=player_count %}of {{ players }} player{% plural %}of {{ players }} players{% endblocktrans %}</span>
+      </div>
+      <div class="card tile">
+        <span class="label">{% trans "Points" %}</span>
+        <b class="value">{{ standing.total_points|floatformat:"0g" }}</b>
+        <span class="note">{% if is_warmup %}{% trans "all in warm-ups" %}{% else %}{% trans "without the warm-up" %}{% endif %}</span>
+      </div>
+      <div class="card tile">
+        <span class="label">{% trans "Strikes" %}</span>
+        <b class="value">{{ standing.strikes }} <span class="strikes" aria-hidden="true">{% for is_on in standing.strike_dots %}<i class="{% if is_on %}on{% endif %}"></i>{% endfor %}</span></b>
+        <span class="note">{% include "challenges/_status.html" %}</span>
+      </div>
+    </div>
+  {% endif %}
+
+  {% for medals in medals_by_challenge %}
+    <section class="stack">
+      <h2 class="medals-heading">{% trans "Medals" %}{% if medals_by_challenge|length > 1 %} · {{ medals.challenge }}{% endif %}</h2>
+      {% if medals.awards %}
+        <ul class="medals">
+          {% for award in medals.awards %}
+            <li class="card">
+              <img src="{% static award.icon %}" alt="" width="72" height="72" loading="lazy">
+              <div>
+                <h3>{{ award.medal.name }}</h3>
+                <p class="hint">{{ award.level_name }} · {{ award.awarded_on|date:"j. n. Y" }}</p>
+                <p>{{ award.reason }}.</p>
+                <p class="joke">{{ award.joke }}</p>
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      {% elif medals.is_warmup %}
+        <div class="card banner"><b>{% trans "No medals yet." %}</b><span class="hint">{% blocktrans with date=medals.challenge.start_date|date:"j. n. Y" %}They are given from the start of the challenge, {{ date }}. The warm-up doesn't count.{% endblocktrans %}</span></div>
+      {% else %}
+        <div class="card banner"><b>{% trans "No medals yet." %}</b></div>
+      {% endif %}
+    </section>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 07:48+0100\n"
+"POT-Creation-Date: 2026-12-28 18:08+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -22,15 +22,15 @@ msgstr ""
 msgid "The anti-bot check failed. Reload the page and try again."
 msgstr ""
 
-#: accounts/forms.py:84
+#: accounts/forms.py:85
 msgid "Enter a real year of birth."
 msgstr ""
 
-#: accounts/forms.py:91
+#: accounts/forms.py:92
 msgid "Enter a phone number, e.g. +420 777 123 456."
 msgstr ""
 
-#: accounts/forms.py:98
+#: accounts/forms.py:99
 msgid "WhatsApp and SMS need a phone number."
 msgstr ""
 
@@ -90,21 +90,25 @@ msgstr ""
 msgid "yearly stats"
 msgstr ""
 
-#: accounts/views.py:29
+#: accounts/models.py:74
+msgid "new medals"
+msgstr ""
+
+#: accounts/views.py:30
 msgid "Profile saved."
 msgstr ""
 
-#: accounts/views.py:81
+#: accounts/views.py:87
 #, python-format
 msgid "Account %(email)s deleted."
 msgstr ""
 
-#: accounts/views.py:119
+#: accounts/views.py:125
 msgid "Django admin is for admins only."
 msgstr ""
 
 #: challenges/forms.py:71 templates/challenges/board.html:34
-#: templates/challenges/manage_participants.html:41
+#: templates/challenges/manage_participants.html:42
 #: templates/challenges/stats.html:161
 msgid "Player"
 msgstr ""
@@ -291,74 +295,117 @@ msgstr ""
 msgid "paid at"
 msgstr ""
 
-#: challenges/models.py:230
+#: challenges/models.py:216
+msgid "gets potato medals"
+msgstr ""
+
+#: challenges/models.py:235
 msgid "date"
 msgstr ""
 
-#: challenges/models.py:231
+#: challenges/models.py:236
 msgid "amount"
 msgstr ""
 
-#: challenges/views.py:162
+#: challenges/stats.py:72
+#, python-format
+msgid "%(count)s day"
+msgid_plural "%(count)s days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: challenges/views.py:201
 msgid ""
 "You joined. Pay the entry fee; you can log exercise once an admin confirms "
 "it."
 msgstr ""
 
-#: challenges/views.py:216
+#: challenges/views.py:255
 msgid "All time"
 msgstr ""
 
-#: challenges/views.py:217
+#: challenges/views.py:256
 msgid "This month"
 msgstr ""
 
-#: challenges/views.py:218
+#: challenges/views.py:257
 msgid "Last month"
 msgstr ""
 
-#: challenges/views.py:219
+#: challenges/views.py:258
 msgid "This year"
 msgstr ""
 
-#: challenges/views.py:220
+#: challenges/views.py:259
 msgid "Last year"
 msgstr ""
 
-#: challenges/views.py:275
+#: challenges/views.py:314
 #, python-format
 msgid "%(user)s approved."
 msgstr ""
 
-#: challenges/views.py:279
+#: challenges/views.py:318
 #, python-format
 msgid "Registration %(email)s deleted."
 msgstr ""
 
-#: config/settings.py:108
+#: config/settings.py:109
 msgid "Czech"
 msgstr ""
 
-#: config/settings.py:109
+#: config/settings.py:110
 msgid "English"
 msgstr ""
 
-#: newsletters/emails.py:96
+#: medals/catalog.py:95
+#, python-format
+msgid "%(count)s exercise"
+msgid_plural "%(count)s exercises"
+msgstr[0] ""
+msgstr[1] ""
+
+#: medals/emails.py:31
+#, python-format
+msgid "The challenge awards you %(potato)s"
+msgstr ""
+
+#: medals/emails.py:36
+#, python-format
+msgid "and %(count)s more"
+msgid_plural "and %(count)s more"
+msgstr[0] ""
+msgstr[1] ""
+
+#: medals/models.py:17
+msgid "medal"
+msgstr ""
+
+#: medals/models.py:18
+msgid "level"
+msgstr ""
+
+#: medals/models.py:19
+msgid "awarded on"
+msgstr ""
+
+#: medals/models.py:20
+msgid "emailed at"
+msgstr ""
+
+#: medals/models.py:22
+msgid "taken away"
+msgstr ""
+
+#: newsletters/emails.py:100
 #, python-format
 msgid "Q%(number)s %(year)s"
 msgstr ""
 
-#: newsletters/emails.py:103
+#: newsletters/emails.py:107
 #, python-format
 msgid "%(count)s point"
 msgid_plural "%(count)s points"
-msgstr[0] ""
-msgstr[1] ""
-
-#: newsletters/emails.py:107
-#, python-format
-msgid "%(count)s day"
-msgid_plural "%(count)s days"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -420,7 +467,7 @@ msgstr ""
 msgid "you won!"
 msgstr ""
 
-#: newsletters/emails.py:183 templates/challenges/board.html:103
+#: newsletters/emails.py:183 templates/challenges/_status.html:2
 #: templates/challenges/stats.html:142
 #, python-format
 msgid "out on day %(number)s"
@@ -835,7 +882,7 @@ msgstr ""
 msgid "Nobody here."
 msgstr ""
 
-#: templates/accounts/profile.html:3 templates/layouts/app.html:46
+#: templates/accounts/profile.html:3 templates/layouts/app.html:47
 msgid "Profile"
 msgstr ""
 
@@ -857,88 +904,95 @@ msgid ""
 "when someone hovers over your name."
 msgstr ""
 
-#: templates/accounts/profile.html:17
+#: templates/accounts/profile.html:13
+msgid "My profile and medals as the others see them"
+msgstr ""
+
+#: templates/accounts/profile.html:23
 msgid "Photo"
 msgstr ""
 
-#: templates/accounts/profile.html:19
+#: templates/accounts/profile.html:25
 msgid "Any size. We store it cropped to 400 × 400 px, your biceps will fit."
 msgstr ""
 
-#: templates/accounts/profile.html:24
+#: templates/accounts/profile.html:30
 msgid "First name"
 msgstr ""
 
-#: templates/accounts/profile.html:25
+#: templates/accounts/profile.html:31
 msgid "Last name"
 msgstr ""
 
-#: templates/accounts/profile.html:28
+#: templates/accounts/profile.html:34
 msgid "Nickname"
 msgstr ""
 
-#: templates/accounts/profile.html:29
+#: templates/accounts/profile.html:35
 msgid ""
 "Shows in the board instead of your name. Arnold had the Austrian Oak; what's "
 "yours?"
 msgstr ""
 
-#: templates/accounts/profile.html:33
+#: templates/accounts/profile.html:39
 msgid "Year of birth"
 msgstr ""
 
-#: templates/accounts/profile.html:34
+#: templates/accounts/profile.html:40
 msgid "Where I am from"
 msgstr ""
 
-#: templates/accounts/profile.html:36 templates/challenges/board.html:58
+#: templates/accounts/profile.html:42 templates/challenges/board.html:58
+#: templates/challenges/player.html:15
 msgid "Job"
 msgstr ""
 
-#: templates/accounts/profile.html:37 templates/challenges/board.html:59
+#: templates/accounts/profile.html:43 templates/challenges/board.html:59
+#: templates/challenges/player.html:16
 msgid "Hobbies"
 msgstr ""
 
-#: templates/accounts/profile.html:39
+#: templates/accounts/profile.html:45
 msgid "Way of contact"
 msgstr ""
 
-#: templates/accounts/profile.html:40
+#: templates/accounts/profile.html:46
 msgid "Phone number"
 msgstr ""
 
-#: templates/accounts/profile.html:42
+#: templates/accounts/profile.html:48
 msgid ""
 "Only admins see these, to let you know what's going on in the challenge. "
 "WhatsApp and SMS need a phone number, email goes to the address you sign in "
 "with."
 msgstr ""
 
-#: templates/accounts/profile.html:44
+#: templates/accounts/profile.html:50
 msgid "Language"
 msgstr ""
 
-#: templates/accounts/profile.html:45
+#: templates/accounts/profile.html:51
 msgid "Saved to your account. Browser and system settings are ignored."
 msgstr ""
 
-#: templates/accounts/profile.html:48
-msgid "My stats by email"
+#: templates/accounts/profile.html:54
+msgid "What comes by email"
 msgstr ""
 
-#: templates/accounts/profile.html:50
+#: templates/accounts/profile.html:56
 msgid ""
 "Points, days, the best day and every exercise of the past month, quarter or "
 "year, on the first day of the next. Nothing comes for a period with nothing "
-"logged."
+"logged. A medal comes the morning after you earn it, a low level only on "
+"your profile."
 msgstr ""
 
-#: templates/accounts/profile.html:52
+#: templates/accounts/profile.html:58
 msgid "Save profile"
 msgstr ""
 
 #: templates/accounts/waiting_for_approval.html:3
-#: templates/challenges/manage_participants.html:15
+#: templates/challenges/manage_participants.html:16
 msgid "Waiting for approval"
 msgstr ""
 
@@ -953,10 +1007,11 @@ msgid ""
 msgstr ""
 
 #: templates/accounts/waiting_for_approval.html:7
+#: templates/challenges/player.html:22
 msgid "Edit profile"
 msgstr ""
 
-#: templates/accounts/waiting_for_approval.html:8 templates/layouts/app.html:27
+#: templates/accounts/waiting_for_approval.html:8 templates/layouts/app.html:28
 msgid "Sign out"
 msgstr ""
 
@@ -1074,6 +1129,7 @@ msgid "Not saved yet, trying again…"
 msgstr ""
 
 #: templates/challenges/_day_panel.html:106 templates/challenges/board.html:35
+#: templates/challenges/player.html:39
 msgid "Strikes"
 msgstr ""
 
@@ -1153,7 +1209,24 @@ msgstr ""
 msgid "%(points)s pts per rep"
 msgstr ""
 
-#: templates/challenges/board.html:3 templates/layouts/app.html:42
+#: templates/challenges/_status.html:1 templates/challenges/stats.html:141
+msgid "winner"
+msgstr ""
+
+#: templates/challenges/_status.html:3
+msgid "being eliminated"
+msgstr ""
+
+#: templates/challenges/_status.html:4
+msgid "at risk"
+msgstr ""
+
+#: templates/challenges/_status.html:5 templates/challenges/stats.html:144
+msgid "playing"
+msgstr ""
+
+#: templates/challenges/board.html:3 templates/challenges/player.html:21
+#: templates/layouts/app.html:43
 msgid "Board"
 msgstr ""
 
@@ -1212,7 +1285,7 @@ msgstr ""
 msgid "today (still running)"
 msgstr ""
 
-#: templates/challenges/board.html:37 templates/challenges/board.html:73
+#: templates/challenges/board.html:37 templates/challenges/board.html:79
 #: templates/challenges/stats.html:60 templates/challenges/stats.html:78
 #: templates/challenges/stats.html:143 templates/newsletters/newsletter.html:31
 msgid "warm-up"
@@ -1223,82 +1296,70 @@ msgstr ""
 msgid "Total"
 msgstr ""
 
-#: templates/challenges/board.html:54
+#: templates/challenges/board.html:54 templates/challenges/player.html:12
 #, python-format
 msgid "born %(year)s"
 msgstr ""
 
-#: templates/challenges/board.html:57
+#: templates/challenges/board.html:57 templates/challenges/player.html:14
 msgid "From"
 msgstr ""
 
-#: templates/challenges/board.html:73
-#, python-format
-msgid "day %(number)s"
+#: templates/challenges/board.html:65
+msgid "Point at a medal to see what it is for."
 msgstr ""
 
 #: templates/challenges/board.html:79
 #, python-format
+msgid "day %(number)s"
+msgstr ""
+
+#: templates/challenges/board.html:85
+#, python-format
 msgid "Total (minimum %(minimum)s)"
 msgstr ""
 
-#: templates/challenges/board.html:82 templates/challenges/stats.html:82
+#: templates/challenges/board.html:88 templates/challenges/stats.html:82
 msgid "Nothing logged."
 msgstr ""
 
-#: templates/challenges/board.html:85
+#: templates/challenges/board.html:91
 msgid "Strike, the day is locked."
 msgstr ""
 
-#: templates/challenges/board.html:85
+#: templates/challenges/board.html:91
 #, python-format
 msgid "Strike, can still be fixed until %(date)s."
 msgstr ""
 
-#: templates/challenges/board.html:87
+#: templates/challenges/board.html:93
 #, python-format
 msgid "Strike, healed on %(date)s."
 msgstr ""
 
-#: templates/challenges/board.html:89
+#: templates/challenges/board.html:95
 msgid "Warm-up before the start, no strike."
 msgstr ""
 
-#: templates/challenges/board.html:91
+#: templates/challenges/board.html:97
 msgid "Adaptation period, no strike."
 msgstr ""
 
-#: templates/challenges/board.html:93
+#: templates/challenges/board.html:99
 msgid "The day is still running."
 msgstr ""
 
-#: templates/challenges/board.html:102 templates/challenges/stats.html:141
-msgid "winner"
-msgstr ""
-
-#: templates/challenges/board.html:104
-msgid "being eliminated"
-msgstr ""
-
-#: templates/challenges/board.html:105
-msgid "at risk"
-msgstr ""
-
-#: templates/challenges/board.html:106 templates/challenges/stats.html:144
-msgid "playing"
-msgstr ""
-
-#: templates/challenges/board.html:114
+#: templates/challenges/board.html:116
 msgid ""
 "Each column is a day with its minimum. Hover over a number for the breakdown "
-"and over a name for the profile (on a phone, tap)."
+"(on a phone, tap). A name opens the player's profile with their medals."
 msgstr ""
 
-#: templates/challenges/board.html:114
+#: templates/challenges/board.html:116
 msgid "The total counts the challenge days only, not the warm-up."
 msgstr ""
 
-#: templates/challenges/day.html:3 templates/layouts/app.html:41
+#: templates/challenges/day.html:3 templates/layouts/app.html:42
 msgid "My day"
 msgstr ""
 
@@ -1307,7 +1368,7 @@ msgid "my-day"
 msgstr ""
 
 #: templates/challenges/exercises.html:3 templates/challenges/exercises.html:13
-#: templates/challenges/stats.html:107 templates/layouts/app.html:44
+#: templates/challenges/stats.html:107 templates/layouts/app.html:45
 #: templates/newsletters/newsletter.txt:9
 msgid "Exercises"
 msgstr ""
@@ -1353,7 +1414,7 @@ msgid ""
 "No guide for this one yet. Do it the way your PE teacher would approve of."
 msgstr ""
 
-#: templates/challenges/join.html:3 templates/layouts/app.html:43
+#: templates/challenges/join.html:3 templates/layouts/app.html:44
 msgid "Rules"
 msgstr ""
 
@@ -1452,7 +1513,7 @@ msgid "Send the challenge to someone who should finally get moving too."
 msgstr ""
 
 #: templates/challenges/manage_participants.html:3
-#: templates/challenges/manage_participants.html:37
+#: templates/challenges/manage_participants.html:38
 msgid "Participants"
 msgstr ""
 
@@ -1473,56 +1534,102 @@ msgstr ""
 msgid "All users"
 msgstr ""
 
-#: templates/challenges/manage_participants.html:15
+#: templates/challenges/manage_participants.html:12
+#: templates/challenges/player.html:48 templates/medals/medal_list.html:3
+msgid "Medals"
+msgstr ""
+
+#: templates/challenges/manage_participants.html:16
 msgid "verified email only"
 msgstr ""
 
-#: templates/challenges/manage_participants.html:26
+#: templates/challenges/manage_participants.html:27
 msgid "Approve"
 msgstr ""
 
-#: templates/challenges/manage_participants.html:27
+#: templates/challenges/manage_participants.html:28
 msgid "Delete this registration?"
 msgstr ""
 
-#: templates/challenges/manage_participants.html:27
+#: templates/challenges/manage_participants.html:28
 msgid "Reject"
 msgstr ""
 
-#: templates/challenges/manage_participants.html:31
+#: templates/challenges/manage_participants.html:32
 msgid "Nobody is waiting."
 msgstr ""
 
-#: templates/challenges/manage_participants.html:37
+#: templates/challenges/manage_participants.html:38
 #, python-format
 msgid "paid %(count)s of %(total)s · %(collected)s CZK"
 msgstr ""
 
-#: templates/challenges/manage_participants.html:38
+#: templates/challenges/manage_participants.html:39
 msgid ""
 "Without a confirmed entry fee a player cannot log exercise. Variable symbol "
 "= user number."
 msgstr ""
 
-#: templates/challenges/manage_participants.html:41
+#: templates/challenges/manage_participants.html:42
 msgid "VS"
 msgstr ""
 
-#: templates/challenges/manage_participants.html:41
+#: templates/challenges/manage_participants.html:42
 msgid "Joined"
 msgstr ""
 
-#: templates/challenges/manage_participants.html:41
-#: templates/challenges/manage_participants.html:51
+#: templates/challenges/manage_participants.html:42
+#: templates/challenges/manage_participants.html:52
 msgid "Paid"
 msgstr ""
 
-#: templates/challenges/manage_participants.html:56
+#: templates/challenges/manage_participants.html:57
 msgid "Nobody has joined yet."
 msgstr ""
 
-#: templates/challenges/stats.html:3 templates/layouts/app.html:45
+#: templates/challenges/player.html:5
+msgid "This is how the others see you"
+msgstr ""
+
+#: templates/challenges/player.html:20 templates/challenges/stats.html:3
+#: templates/layouts/app.html:46
 msgid "Stats"
+msgstr ""
+
+#: templates/challenges/player.html:29
+msgid "On the board"
+msgstr ""
+
+#: templates/challenges/player.html:31
+#, python-format
+msgid "of %(players)s player"
+msgid_plural "of %(players)s players"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/challenges/player.html:34 templates/challenges/stats.html:26
+#: templates/challenges/stats.html:110 templates/challenges/stats.html:161
+#: templates/newsletters/newsletter.html:54
+msgid "Points"
+msgstr ""
+
+#: templates/challenges/player.html:36 templates/challenges/stats.html:31
+msgid "all in warm-ups"
+msgstr ""
+
+#: templates/challenges/player.html:36
+msgid "without the warm-up"
+msgstr ""
+
+#: templates/challenges/player.html:64 templates/challenges/player.html:66
+msgid "No medals yet."
+msgstr ""
+
+#: templates/challenges/player.html:64
+#, python-format
+msgid ""
+"They are given from the start of the challenge, %(date)s. The warm-up "
+"doesn't count."
 msgstr ""
 
 #: templates/challenges/stats.html:4 templates/layouts/app.html:14
@@ -1554,18 +1661,9 @@ msgstr ""
 msgid "Try another period or another exercise."
 msgstr ""
 
-#: templates/challenges/stats.html:26 templates/challenges/stats.html:110
-#: templates/challenges/stats.html:161 templates/newsletters/newsletter.html:54
-msgid "Points"
-msgstr ""
-
 #: templates/challenges/stats.html:29
 #, python-format
 msgid "%(challenge)s in challenges, %(warmup)s in warm-ups"
-msgstr ""
-
-#: templates/challenges/stats.html:31
-msgid "all in warm-ups"
 msgstr ""
 
 #: templates/challenges/stats.html:35
@@ -1645,6 +1743,70 @@ msgstr ""
 msgid "Me"
 msgstr ""
 
+#: templates/layouts/app.html:21 templates/medals/medal_list.html:4
+msgid "medals"
+msgstr ""
+
+#: templates/medals/email.html:8 templates/medals/email.txt:6
+msgid ""
+"The others can see it on the board by now. Appeals are accepted in a squat "
+"only."
+msgstr ""
+
+#: templates/medals/email.html:8 templates/medals/email.txt:8
+msgid "Is there a higher level? You will find out by getting it."
+msgstr ""
+
+#: templates/medals/email.html:20 templates/medals/email.txt:11
+msgid "My medals"
+msgstr ""
+
+#: templates/medals/email.html:21 templates/medals/email.txt:12
+msgid "Medals are given in the morning."
+msgstr ""
+
+#: templates/medals/email.html:21 templates/medals/email.txt:13
+#: templates/newsletters/newsletter.html:70
+#: templates/newsletters/newsletter.txt:15
+msgid "Change it in your profile"
+msgstr ""
+
+#: templates/medals/email.html:21 templates/medals/email.txt:14
+#: templates/newsletters/newsletter.html:70
+#: templates/newsletters/newsletter.txt:16
+msgid "Stop these emails"
+msgstr ""
+
+#: templates/medals/medal_list.html:5
+#, python-format
+msgid "%(count)s medal, only admins see the list"
+msgid_plural "%(count)s medals, only admins see the list"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/medals/medal_list.html:8
+msgid ""
+"Players find out what there is by getting it: every morning after 7:00, for "
+"the challenge days only. To take a medal away or spare a player the "
+"potatoes, use the Django admin."
+msgstr ""
+
+#: templates/medals/medal_list.html:11
+msgid "Metal"
+msgstr ""
+
+#: templates/medals/medal_list.html:11
+msgid "Potato"
+msgstr ""
+
+#: templates/medals/medal_list.html:11
+msgid "Stamps"
+msgstr ""
+
+#: templates/medals/medal_list.html:11
+msgid "The finish"
+msgstr ""
+
 #: templates/newsletters/newsletter.html:31
 #, python-format
 msgid "top %(top)s"
@@ -1655,18 +1817,12 @@ msgstr ""
 msgid "All my stats"
 msgstr ""
 
-#: templates/newsletters/newsletter.html:70
-#: templates/newsletters/newsletter.txt:15
-msgid "Change it in your profile"
-msgstr ""
-
-#: templates/newsletters/newsletter.html:70
-#: templates/newsletters/newsletter.txt:16
-msgid "Stop these emails"
-msgstr ""
-
 #: templates/newsletters/unsubscribe.html:3
-msgid "Stats by email"
+msgid "Emails"
+msgstr ""
+
+#: templates/newsletters/unsubscribe.html:6
+msgid "No more emails about medals"
 msgstr ""
 
 #: templates/newsletters/unsubscribe.html:6
@@ -1688,6 +1844,10 @@ msgstr ""
 
 #: templates/newsletters/unsubscribe.html:8
 msgid "Open the profile"
+msgstr ""
+
+#: templates/newsletters/unsubscribe.html:10
+msgid "Stop the emails about medals?"
 msgstr ""
 
 #: templates/newsletters/unsubscribe.html:10

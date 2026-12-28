@@ -20,7 +20,9 @@ from django.utils.translation import gettext as _
 from django.utils.translation import ngettext
 
 from challenges.models import Entry
-from challenges.stats import MONTH, QUARTER, YEAR, Filters, Stats, number, period_bounds, previous_bounds
+from challenges.stats import (
+    MONTH, QUARTER, YEAR, Filters, Stats, days_text, number, period_bounds, previous_bounds,
+)
 from newsletters.models import SentNewsletter
 
 logger = logging.getLogger(__name__)
@@ -29,10 +31,12 @@ logger = logging.getLogger(__name__)
 KINDS = [YEAR, QUARTER, MONTH]
 SEND_HOUR = 7
 CATCH_UP_DAYS = 7
+MEDALS = 'medals'  # not a newsletter, but its emails (the medals app) stop the same way
 KIND_2_FIELD = {
     MONTH: 'gets_monthly_newsletter',
     QUARTER: 'gets_quarterly_newsletter',
     YEAR: 'gets_yearly_newsletter',
+    MEDALS: 'gets_medal_emails',
 }
 UNSUBSCRIBE_SALT = 'newsletters.unsubscribe'
 # The chart's series, as on the stats page (light mode: email clients keep the colours of a bar).
@@ -101,10 +105,6 @@ def period_label(newsletter):
 
 def points_text(points):
     return ngettext('%(count)s point', '%(count)s points', int(points)) % {'count': number(points)}
-
-
-def days_text(count):
-    return ngettext('%(count)s day', '%(count)s days', count) % {'count': number(count)}
 
 
 def subject(newsletter, period):

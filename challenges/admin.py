@@ -57,7 +57,7 @@ class ChallengeAdmin(admin.ModelAdmin):
 
 @admin.register(Participant)
 class ParticipantAdmin(admin.ModelAdmin):
-    list_display = ['user', 'challenge', 'has_paid', 'paid_at', 'created_at']
+    list_display = ['user', 'challenge', 'has_paid', 'paid_at', 'gets_potato_medals', 'created_at']
     list_filter = ['challenge', 'has_paid']
     list_select_related = ['user', 'challenge']
     actions = ['mark_paid']

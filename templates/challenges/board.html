@@ -1,5 +1,5 @@
 {% extends "layouts/app.html" %}
-{% load i18n %}
+{% load i18n static %}
 {% block title %}{% trans "Board" %}{% endblock %}
 {% block heading %}# {% trans "board" %}{% endblock %}
 {% block subheading %}{{ challenge.name }}{% if columns %}{% with column=columns|last %} · {% if column.is_warmup %}{% blocktrans with minimum=column.minimum %}warm-up, minimum {{ minimum }} pts{% endblocktrans %}{% else %}{% blocktrans with number=column.day_number minimum=column.minimum %}day {{ number }}, minimum {{ minimum }} pts{% endblocktrans %}{% endif %}{% endwith %}{% endif %}{% endblock %}
@@ -45,7 +45,7 @@
             {% with standing=row.standing user=row.standing.participant.user %}
             <tr class="{% if standing.status == 'out' %}out{% endif %}">
               <td class="who">
-                <button type="button" data-tip>
+                <a href="{% url 'player' user.pk %}" data-tip>
                   {% include "partials/avatar.html" %}
                   <span><b>{{ user.display_name }}</b><small>{{ user.hometown }}</small></span>
                   <template class="tip-content">
@@ -58,8 +58,14 @@
                       <dt>{% trans "Job" %}</dt><dd>{{ user.job|default:"–" }}</dd>
                       <dt>{% trans "Hobbies" %}</dt><dd>{{ user.hobbies|default:"–" }}</dd>
                     </dl>
+                    {% if row.awards %}
+                      <div class="tip-medals">
+                        {% for award in row.awards %}<img src="{% static award.icon %}" alt="{{ award.title }}" width="36" height="36" data-title="{{ award.title }}" data-reason="{{ award.reason }}." data-joke="{{ award.joke }}">{% endfor %}
+                      </div>
+                      <div class="tip-medal"><p class="hint">{% trans "Point at a medal to see what it is for." %}</p></div>
+                    {% endif %}
                   </template>
-                </button>
+                </a>
               </td>
               <td class="st"><span class="strikes" aria-label="{{ standing.strikes }}">{% for is_on in standing.strike_dots %}<i class="{% if is_on %}on{% endif %}"></i>{% endfor %}</span></td>
               {% for cell in row.cells %}
@@ -99,11 +105,7 @@
               {% endfor %}
               <td class="sum">{{ standing.total_points|floatformat:"0g" }}</td>
               <td class="st">
-                {% if standing.status == 'winner' %}<span class="pill ok">{% trans "winner" %}</span>
-                {% elif standing.status == 'out' %}<span class="pill neutral">{% blocktrans with number=standing.third_strike_day_number %}out on day {{ number }}{% endblocktrans %}</span>
-                {% elif standing.status == 'being_eliminated' %}<span class="pill bad">{% trans "being eliminated" %}</span>
-                {% elif standing.status == 'at_risk' %}<span class="pill warn">{% trans "at risk" %}</span>
-                {% else %}<span class="pill ok">{% trans "playing" %}</span>{% endif %}
+                {% include "challenges/_status.html" %}
               </td>
             </tr>
             {% endwith %}
@@ -111,7 +113,7 @@
         </tbody>
       </table>
     </div>
-    <p class="hint">{% trans "Each column is a day with its minimum. Hover over a number for the breakdown and over a name for the profile (on a phone, tap)." %}{% if scoreboard.today >= challenge.start_date %} {% trans "The total counts the challenge days only, not the warm-up." %}{% endif %}</p>
+    <p class="hint">{% trans "Each column is a day with its minimum. Hover over a number for the breakdown (on a phone, tap). A name opens the player's profile with their medals." %}{% if scoreboard.today >= challenge.start_date %} {% trans "The total counts the challenge days only, not the warm-up." %}{% endif %}</p>
   {% endif %}
 </div>
 {% endblock %}

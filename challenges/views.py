@@ -17,6 +17,7 @@ from challenges.models import Challenge, Participant
 from challenges.payments import payment_message, payment_qr_svg
 from challenges.standings import build_scoreboard, date_range
 from challenges.stats import MONTH, YEAR, Filters, Stats, period_bounds, previous_bounds, ranking
+from medals.models import best_awards
 
 
 @login_required
@@ -125,9 +126,11 @@ def board(request):
         }
         for date in date_range(scoreboard.first_date, scoreboard.last_date)
     ]
+    awards = best_awards([standing.participant for standing in scoreboard.standings])
     rows = [
         {
             'standing': standing,
+            'awards': awards.get(standing.participant.id, []),
             'cells': [
                 {
                     'column': column,
@@ -147,6 +150,42 @@ def board(request):
         'columns': columns,
         'rows': rows,
     })
+
+
+@login_required
+def player(request, user_id):
+    """A player's profile as the others see it: who they are, how they stand and their medals."""
+    user = get_object_or_404(get_user_model(), pk=user_id)
+    participants = user.participants \
+        .filter(has_paid=True) \
+        .select_related('challenge') \
+        .order_by('-challenge__start_date')
+    if not participants and user != request.user:
+        raise Http404
+    today = timezone.localdate()
+    awards = best_awards(participants)
+    context = {
+        'player': user,
+        'medals_by_challenge': [
+            {
+                'challenge': participant.challenge,
+                'is_warmup': participant.challenge.is_warmup(today),
+                'awards': awards.get(participant.id, []),
+            }
+            for participant in participants
+        ],
+    }
+    challenge = Challenge.current()
+    if participants and participants[0].challenge == challenge:
+        scoreboard = build_scoreboard(challenge, today)
+        standing = scoreboard.standing_of(participants[0])
+        context.update({
+            'standing': standing,
+            'position': scoreboard.standings.index(standing) + 1,
+            'player_count': len(scoreboard.standings),
+            'is_warmup': challenge.is_warmup(today),
+        })
+    return render(request, 'challenges/player.html', context)
 
 
 @login_required

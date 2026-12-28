@@ -56,6 +56,32 @@ Na zkoušku pošle jeden e-mail komukoli, bez ohledu na nastavení hráče a na 
 `docker compose exec web python manage.py send_newsletters --user hrac@example.cz --kind month --to ja@example.cz`
 (`--kind` je `month`, `quarter` nebo `year`, `--date` libovolný den v období, výchozí je to poslední).
 
+## Medaile
+
+Hráči dostávají medaile (`medals/`): kovové za poctivou práci, bramborové za vychytralost, razítka za jednu
+konkrétní událost a dvě za konec výzvy. Kovové a bramborové mají až osm stupňů. Seznam všech vidí jen admini
+na `/medals/`, hráč se o medaili dozví, až ji dostane. Medaile hráče ukazuje jeho profil `/players/<id>/`
+(klik na jméno v tabulce) a kartička, která se v tabulce objeví po najetí na jméno.
+
+- `catalog.py` má názvy, prahy a vtipy v obou jazycích (vtipy nejsou v `locale/`, protože angličtina má vlastní),
+  `rules.py` má pro každou medaili jednu funkci, která ji ze záznamů spočítá.
+- Počítají se jen dny výzvy, bez rozcvičky, a vyřazenému hráči jen dny do vyřazení. Kov se dává druhý den ráno,
+  brambory a vyřazení až po zamčení dne, protože do té doby jde strike ještě spravit.
+- Udělené medaile se na rozdíl od striků ukládají (`Award`), takže pozdější úprava záznamů žádnou nevezme.
+- E-mail chodí od třetího stupně výš, za razítka, za konec výzvy a za úplně první medaili. Nižší stupně se jen
+  objeví v profilu a zmíní je příští e-mail. Hráč si e-maily vypne v profilu nebo odkazem v e-mailu.
+- V Django adminu jde medaili odebrat (`is_revoked` u `Award`; smazaná by se druhý den vrátila) a hráče ušetřit
+  brambor, třeba když je nemocný (`gets_potato_medals` u `Participant`).
+- Obrázky v `static/medals` kreslí z `art.py` příkaz `python manage.py draw_medals`. Spouští se na vlastním počítači
+  s Chromem po každé změně kresby nebo stupňů; PNG jsou v gitu, protože SVG e-mailové programy neukážou.
+
+Rozdává je příkaz `award_medals`, který na dropletu spouští cron každou hodinu (`crontab -e`). Před 7:00 nedělá nic
+a každý hráč dostane nové medaile nejvýš jednou denně. Vynechaná hodina nebo den se doženou:
+
+```
+10 * * * * cd /srv/mr_paralympia && docker compose exec -T web python manage.py award_medals >> /var/log/mr-paralympia-medals.log 2>&1
+```
+
 ## API pro Čárky
 
 Čárky (aplikace na sledování návyků) si přes `/api/sync/` (`challenges/api.py`) každou minutu vyměňují

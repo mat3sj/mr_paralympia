@@ -14,6 +14,7 @@ from django.views.decorators.http import require_POST
 
 from accounts.forms import ProfileForm
 from challenges.models import Challenge, Participant
+from medals.models import best_awards
 
 # The filters of the users page, in its order; an account has exactly one of these statuses.
 ACCOUNT_STATUSES = ['approved', 'waiting', 'unverified', 'inactive', 'admin']
@@ -30,7 +31,12 @@ def profile(request):
         response = redirect('home' if user.has_app_access else 'waiting_for_approval')
         response.set_cookie(settings.LANGUAGE_COOKIE_NAME, user.language, max_age=365 * 24 * 3600)
         return response
-    return render(request, 'accounts/profile.html', {'form': form})
+    challenge = Challenge.current()
+    participant = challenge.paid_participant_for(user) if challenge else None
+    return render(request, 'accounts/profile.html', {
+        'form': form,
+        'awards': best_awards([participant]).get(participant.id) if participant else None,
+    })
 
 
 @login_required

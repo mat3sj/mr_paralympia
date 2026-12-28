@@ -1,0 +1,14 @@
+{% extends "emails/layout.txt" %}
+{% load i18n %}
+{% block heading %}{{ best.title }}{% endblock %}
+{% block content %}{{ best.reason }}. {{ best.joke }}
+{% if is_potato %}
+{% trans "The others can see it on the board by now. Appeals are accepted in a squat only." %}
+{% elif may_have_higher_level %}
+{% trans "Is there a higher level? You will find out by getting it." %}
+{% endif %}{% for other in others %}
+- {{ other.award.title }}: {{ other.award.reason }}. {{ other.award.joke }}{% endfor %}{% endblock %}
+{% block action %}{% trans "My medals" %}: {{ player_url }}{% endblock %}
+{% block note %}{% trans "Medals are given in the morning." %}
+{% trans "Change it in your profile" %}: {{ profile_url }}
+{% trans "Stop these emails" %}: {{ unsubscribe_url }}{% endblock %}

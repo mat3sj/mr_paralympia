@@ -8,7 +8,7 @@
       <nav>
         <div class="group">{% trans "Challenge" %}</div>
         <a class="nav-link {% if url_name == 'day' %}on{% endif %}" href="{% url 'day' %}"><span class="hash">#</span>{% trans "my-day" %}</a>
-        <a class="nav-link {% if url_name == 'board' %}on{% endif %}" href="{% url 'board' %}"><span class="hash">#</span>{% trans "board" %}</a>
+        <a class="nav-link {% if url_name == 'board' or url_name == 'player' %}on{% endif %}" href="{% url 'board' %}"><span class="hash">#</span>{% trans "board" %}</a>
         <a class="nav-link {% if url_name == 'join' %}on{% endif %}" href="{% url 'join' %}"><span class="hash">#</span>{% trans "rules" %}</a>
         <a class="nav-link {% if url_name == 'exercises' %}on{% endif %}" href="{% url 'exercises' %}"><span class="hash">#</span>{% trans "exercises" %}</a>
         <a class="nav-link {% if url_name == 'stats' %}on{% endif %}" href="{% url 'stats' %}"><span class="hash">#</span>{% trans "stats" %}</a>
@@ -18,6 +18,7 @@
           <div class="group">{% trans "Admin only" %}</div>
           <a class="nav-link {% if url_name == 'manage_participants' %}on{% endif %}" href="{% url 'manage_participants' %}"><span class="hash">⚙</span>{% trans "participants" %}{% if waiting_for_approval_count %}<span class="badge">{{ waiting_for_approval_count }}</span>{% endif %}</a>
           <a class="nav-link {% if url_name == 'manage_users' %}on{% endif %}" href="{% url 'manage_users' %}"><span class="hash">⚙</span>{% trans "users" %}</a>
+          <a class="nav-link {% if url_name == 'medal_list' %}on{% endif %}" href="{% url 'medal_list' %}"><span class="hash">⚙</span>{% trans "medals" %}</a>
           <a class="nav-link" href="{% url 'admin:index' %}"><span class="hash">⚙</span>django admin</a>
         {% endif %}
       </nav>
@@ -39,7 +40,7 @@
       </main>
       <nav class="tabbar">
         <a class="{% if url_name == 'day' %}on{% endif %}" href="{% url 'day' %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h3l2-6 4 12 2-6h5"/></svg>{% trans "My day" %}</a>
-        <a class="{% if url_name == 'board' %}on{% endif %}" href="{% url 'board' %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>{% trans "Board" %}</a>
+        <a class="{% if url_name == 'board' or url_name == 'player' %}on{% endif %}" href="{% url 'board' %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>{% trans "Board" %}</a>
         <a class="{% if url_name == 'join' %}on{% endif %}" href="{% url 'join' %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg>{% trans "Rules" %}</a>
         <a class="{% if url_name == 'exercises' %}on{% endif %}" href="{% url 'exercises' %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>{% trans "Exercises" %}</a>
         <a class="{% if url_name == 'stats' %}on{% endif %}" href="{% url 'stats' %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>{% trans "Stats" %}</a>
