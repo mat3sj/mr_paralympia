@@ -1,0 +1,21 @@
+{% extends "emails/layout.txt" %}
+{% load i18n %}
+{% block heading %}{% blocktrans with number=standing.third_strike_day_number %}Day {{ number }} was the last one{% endblocktrans %}{% endblock %}
+{% block content %}{% trans "The strikes that decided it:" %} {% for date in standing.unhealed_strike_dates %}{{ date|date:"j. n." }}{% if not forloop.last %}, {% endif %}{% endfor %} {% trans "The last one can't be repaired any more, so the challenge is over for you." %}
+
+{% if is_empty %}{% trans "There isn't a single record of yours in it. The entry fee arrived safely, though, thank you." %}{% else %}{% trans "Schwarzenegger lost his first Mr. Olympia too. Then he won seven." %} {% trans "This is what stays yours:" %}
+
+{% for tile in tiles %}{{ tile.value }} – {{ tile.label }}
+{% endfor %}
+{% trans "Exercises" %}:
+{% for row in exercises %}- {{ row.name }}: {{ row.amount }}, {{ row.points }} {% trans "pts" %}
+{% endfor %}{% endif %}{% if awards %}
+{% trans "Medals" %}:
+{% for row in awards %}- {{ row.award.title }}: {{ row.award.reason }}.{% if row.is_new %} {{ row.award.joke }}{% endif %}
+{% endfor %}{% endif %}
+{% include "newsletters/_elimination_position.txt" %}
+
+{% trans "You can keep logging. It won't change the result, but ghosts get in for free." %}{% endblock %}
+{% block action %}{% trans "All my stats" %}: {{ stats_url }}
+{% trans "My profile with the medals" %}: {{ player_url }}{% endblock %}
+{% block note %}{% trans "This email comes only once, after dropping out." %}{% endblock %}

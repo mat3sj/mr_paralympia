@@ -56,6 +56,16 @@ Na zkoušku pošle jeden e-mail komukoli, bez ohledu na nastavení hráče a na 
 `docker compose exec web python manage.py send_newsletters --user hrac@example.cz --kind month --to ja@example.cz`
 (`--kind` je `month`, `quarter` nebo `year`, `--date` libovolný den v období, výchozí je to poslední).
 
+### Po vyřazení
+
+Kdo vypadne, dostane jednou e-mail s tím, čeho ve výzvě dosáhl (`newsletters/elimination.py`): body, dny se splněným
+minimem, nejlepší den, nejdelší sérii, graf, cviky, medaile a místo v tabulce. Odchází od 7:00 ráno poté, co se zamkne
+den posledního striku, protože do té doby jde ještě opravit, a zkouší se týden (`Participant.elimination_emailed_at`).
+Odhlásit nejde, je to výsledek výzvy.
+
+Posílá ho příkaz `award_medals` hned po rozdání medailí (viz níž). Medaile za vyřazení jsou tak už v něm a samostatný
+e-mail o nich ten den nepřijde.
+
 ## Medaile
 
 Hráči dostávají medaile (`medals/`): kovové za poctivou práci, bramborové za vychytralost, razítka za jednu konkrétní

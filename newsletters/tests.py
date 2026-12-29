@@ -1,6 +1,7 @@
 import datetime
 import io
 from decimal import Decimal
+from unittest import mock
 
 from django.contrib.auth import get_user_model
 from django.core import mail
@@ -10,6 +11,8 @@ from django.urls import reverse
 from django.utils import timezone
 
 from challenges.models import Challenge, Entry, Exercise, Participant
+from medals.models import Award
+from newsletters.elimination import send_elimination_emails
 from newsletters.emails import send_due_newsletters, unsubscribe_token
 from newsletters.models import SentNewsletter
 
@@ -209,3 +212,98 @@ class ProfileTests(TestCase):
             (anna.gets_monthly_newsletter, anna.gets_quarterly_newsletter, anna.gets_yearly_newsletter),
             (False, True, False),
         )
+
+
+class EliminationTests(TestCase):
+    """A player who dropped out gets what they reached by email, once their last strike can't be repaired."""
+
+    def setUp(self):
+        Challenge.objects.all().delete()
+        # Strikes from day 11, 11 March; a day locks after 5 more, so the one of the 13th on the 19th.
+        self.challenge = Challenge.objects.create(
+            name='Test', start_date=datetime.date(2026, 3, 1), minimum_increment=0, entry_fee=50,
+            bank_account='670100-2210457032/6210', rules_cs='-', rules_en='-',
+        )
+        self.pushups = Exercise.objects.create(
+            challenge=self.challenge, name_cs='Kliky', name_en='Push-ups', key='pushups', points_per_unit=1,
+        )
+        self.anna = self.join('Anna', last_day=10)
+        self.boris = self.join('Boris', last_day=60)
+        self.cyril = self.join('Cyril', last_day=60)
+
+    def join(self, name, last_day):
+        user = get_user_model().objects.create_user(
+            f'{name.lower()}@example.cz', is_approved=True, first_name=name, last_name='Nový', birth_year=1990,
+        )
+        participant = Participant.objects.create(
+            challenge=self.challenge, user=user, has_paid=True, paid_at=at(2026, 2, 20, 12),
+        )
+        Entry.objects.bulk_create([
+            Entry(participant=participant, exercise=self.pushups, date=self.challenge.date_of_day(day), amount=10 + day)
+            for day in range(1, last_day + 1)
+        ])
+        return participant
+
+    def test_goes_once_on_the_morning_the_last_strike_locks(self):
+        self.assertEqual(send_elimination_emails(at(2026, 3, 18, 12)), [])
+        self.assertEqual(send_elimination_emails(at(2026, 3, 19, 6)), [])
+        self.assertEqual(send_elimination_emails(at(2026, 3, 19, 7)), ['anna@example.cz'])
+        self.assertEqual(send_elimination_emails(at(2026, 3, 19, 8)), [])
+        self.assertEqual(len(mail.outbox), 1)
+
+    def test_what_is_in_it(self):
+        Award.objects.create(
+            participant=self.anna, medal_key='attendance', level=1, awarded_on=datetime.date(2026, 3, 2),
+        )
+        send_elimination_emails(at(2026, 3, 19, 7))
+        email = mail.outbox[0]
+        self.assertEqual(email.to, ['anna@example.cz'])
+        self.assertEqual(email.subject, 'Vypadáváš z výzvy: 155 bodů, 1 medaile')
+        self.assertIn('13. den byl poslední', email.body)
+        self.assertIn('Rozhodly striky: 11. 3., 12. 3., 13. 3. Ten poslední už nejde opravit', email.body)
+        self.assertIn('155 – bodů ve výzvě', email.body)
+        self.assertIn('10 – dní se splněným minimem z 13', email.body)
+        self.assertIn('20 – nejlepší den, úterý 10. 3.', email.body)
+        self.assertIn('- Kliky: 155×, 155 b.', email.body)
+        self.assertIn('- Docházka, bronzová medaile: 1 den se záznamem.', email.body)
+        self.assertIn('V tabulce máš 3. místo z 3. Ve hře zůstávají 2 hráči.', email.body)
+        html = email.alternatives[0][0]
+        self.assertIn('Body po dnech', html)
+        self.assertIn('/static/medals/attendance-1.png', html)
+
+    def test_todays_medals_are_in_it_instead_of_an_email_of_their_own(self):
+        output = io.StringIO()
+        with mock.patch('django.utils.timezone.now', return_value=at(2026, 3, 19, 7)):
+            call_command('award_medals', stdout=output)
+        self.assertIn('sent the elimination email to anna@example.cz', output.getvalue())
+        to_anna = [email for email in mail.outbox if email.to == ['anna@example.cz']]
+        self.assertEqual(len(to_anna), 1)
+        self.assertIn('První na baru', to_anna[0].body)
+        self.assertFalse(self.anna.awards.filter(emailed_at=None).exists())
+
+    def test_without_a_record(self):
+        Entry.objects.filter(participant=self.anna).delete()
+        send_elimination_emails(at(2026, 3, 19, 7))
+        self.assertEqual(mail.outbox[0].subject, 'Vypadáváš z výzvy')
+        self.assertIn('Startovné ale dorazilo v pořádku', mail.outbox[0].body)
+        self.assertNotIn('Kliky', mail.outbox[0].body)
+
+    def test_the_last_one_out_learns_who_won(self):
+        Participant.objects.filter(pk=self.cyril.pk).delete()
+        self.assertEqual(send_elimination_emails(at(2026, 3, 19, 7)), ['anna@example.cz'])
+        self.assertIn('Výzva tím skončila, vyhrává: Boris Nový.', mail.outbox[0].body)
+
+    def test_an_old_elimination_stays_quiet(self):
+        self.assertEqual(send_elimination_emails(at(2026, 3, 26, 7)), [])
+
+    def test_in_english(self):
+        get_user_model().objects.filter(pk=self.anna.user.pk).update(language='en')
+        send_elimination_emails(at(2026, 3, 19, 7))
+        self.assertEqual(mail.outbox[0].subject, 'You are out of the challenge: 155 points')
+        self.assertIn('Then he won seven.', mail.outbox[0].body)
+
+    def test_a_failed_one_goes_an_hour_later(self):
+        with mock.patch('newsletters.elimination.EmailMultiAlternatives.send', side_effect=OSError), \
+                self.assertLogs('newsletters.elimination', 'ERROR'):
+            self.assertEqual(send_elimination_emails(at(2026, 3, 19, 7)), [])
+        self.assertEqual(send_elimination_emails(at(2026, 3, 19, 8)), ['anna@example.cz'])
