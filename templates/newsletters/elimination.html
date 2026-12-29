@@ -1,0 +1,29 @@
+{% extends "emails/layout.html" %}
+{% load i18n %}
+{# What a player who dropped out reached in the challenge (newsletters/elimination.py). #}
+{% block preheader %}{% if is_empty %}{% trans "The entry fee arrived safely, though." %}{% else %}{% trans "Schwarzenegger lost his first Mr. Olympia too." %}{% endif %}{% endblock %}
+{% block heading %}{% blocktrans with number=standing.third_strike_day_number %}Day {{ number }} was the last one{% endblocktrans %}{% endblock %}
+{% block content %}
+  <p class="text" style="{{ p }}{{ font }}">{% trans "The strikes that decided it:" %} {% for date in standing.unhealed_strike_dates %}{{ date|date:"j. n." }}{% if not forloop.last %}, {% endif %}{% endfor %} {% trans "The last one can't be repaired any more, so the challenge is over for you." %}</p>
+  <p class="text" style="{{ p }}{{ font }}">{% if is_empty %}{% trans "There isn't a single record of yours in it. The entry fee arrived safely, though, thank you." %}{% else %}{% trans "Schwarzenegger lost his first Mr. Olympia too. Then he won seven." %} <b>{% trans "This is what stays yours:" %}</b>{% endif %}</p>
+  {% if not is_empty %}
+    {% include "newsletters/_tiles.html" %}
+    {% include "newsletters/_chart.html" %}
+    {% include "newsletters/_exercises.html" %}
+  {% endif %}
+  {% if awards %}
+    <p class="text" style="margin:0 0 8px;font-size:15px;font-weight:900;color:#1d1c1d;{{ font }}">{% blocktrans count count=awards|length %}{{ count }} medal{% plural %}{{ count }} medals{% endblocktrans %}</p>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 18px;">
+      {% for row in awards %}
+        <tr>
+          <td width="40" valign="top" class="line" style="padding:10px 12px 10px 0;border-top:1px solid #e2dee4;"><img src="{{ row.icon_url }}" alt="" width="40" height="40" style="display:block;border:0;"></td>
+          <td class="text line" style="padding:10px 0;border-top:1px solid #e2dee4;font-size:14px;line-height:1.45;color:#1d1c1d;{{ font }}"><b>{{ row.award.title }}</b>{% if row.is_new %} <span class="muted" style="color:#616061;">· {% trans "today" %}</span>{% endif %}<br>{{ row.award.reason }}.{% if row.is_new %} {{ row.award.joke }}{% endif %}</td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% endif %}
+  <p class="text" style="{{ p }}{{ font }}">{% include "newsletters/_elimination_position.txt" %}</p>
+  <p class="text" style="{{ p }}{{ font }}">{% trans "You can keep logging. It won't change the result, but ghosts get in for free." %} <a class="link" href="{{ player_url }}" style="{{ link }}">{% trans "My profile with the medals" %}</a></p>
+{% endblock %}
+{% block action %}{% trans "All my stats" as label %}{% include "emails/_button.html" with url=stats_url %}{% endblock %}
+{% block note %}<p class="muted line" style="{{ note }}{{ font }}">{% trans "This email comes only once, after dropping out." %}</p>{% endblock %}

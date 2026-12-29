@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 23:48+0100\n"
+"POT-Creation-Date: 2026-12-29 07:57+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -141,7 +141,7 @@ msgid "Days"
 msgstr ""
 
 #: challenges/forms.py:81 templates/challenges/stats.html:110
-#: templates/newsletters/newsletter.html:52
+#: templates/newsletters/_exercises.html:4
 msgid "Exercise"
 msgstr ""
 
@@ -299,11 +299,15 @@ msgstr ""
 msgid "gets potato medals"
 msgstr ""
 
-#: challenges/models.py:235
+#: challenges/models.py:221
+msgid "elimination emailed at"
+msgstr ""
+
+#: challenges/models.py:241
 msgid "date"
 msgstr ""
 
-#: challenges/models.py:236
+#: challenges/models.py:242
 msgid "amount"
 msgstr ""
 
@@ -358,7 +362,7 @@ msgstr ""
 msgid "English"
 msgstr ""
 
-#: medals/catalog.py:95
+#: medals/catalog.py:96
 #, python-format
 msgid "%(count)s exercise"
 msgid_plural "%(count)s exercises"
@@ -399,6 +403,39 @@ msgstr ""
 
 #: medals/models.py:29
 msgid "taken away"
+msgstr ""
+
+#: newsletters/elimination.py:45
+msgid "point in the challenge"
+msgid_plural "points in the challenge"
+msgstr[0] ""
+msgstr[1] ""
+
+#: newsletters/elimination.py:50
+#, python-format
+msgid "day with the minimum done, of %(total)s"
+msgid_plural "days with the minimum done, of %(total)s"
+msgstr[0] ""
+msgstr[1] ""
+
+#: newsletters/elimination.py:55 newsletters/emails.py:142
+#, python-format
+msgid "best day, %(date)s"
+msgstr ""
+
+#: newsletters/elimination.py:57 newsletters/emails.py:145
+msgid "longest streak"
+msgstr ""
+
+#: newsletters/elimination.py:64 templates/newsletters/elimination.html:15
+#, python-format
+msgid "%(count)s medal"
+msgid_plural "%(count)s medals"
+msgstr[0] ""
+msgstr[1] ""
+
+#: newsletters/elimination.py:65
+msgid "You are out of the challenge"
 msgstr ""
 
 #: newsletters/emails.py:100
@@ -453,15 +490,6 @@ msgid "day with a record of %(total)s"
 msgid_plural "days with a record of %(total)s"
 msgstr[0] ""
 msgstr[1] ""
-
-#: newsletters/emails.py:142
-#, python-format
-msgid "best day, %(date)s"
-msgstr ""
-
-#: newsletters/emails.py:145
-msgid "longest streak"
-msgstr ""
 
 #: newsletters/emails.py:146 templates/challenges/stats.html:49
 msgid "points a day with a record"
@@ -1048,6 +1076,7 @@ msgid ""
 msgstr ""
 
 #: templates/challenges/_day_panel.html:24
+#: templates/newsletters/elimination.html:20
 msgid "today"
 msgstr ""
 
@@ -1094,6 +1123,7 @@ msgid "Day %(number)s"
 msgstr ""
 
 #: templates/challenges/_day_panel.html:51
+#: templates/newsletters/elimination.txt:11
 #: templates/newsletters/newsletter.txt:10
 msgid "pts"
 msgstr ""
@@ -1291,7 +1321,7 @@ msgstr ""
 
 #: templates/challenges/board.html:37 templates/challenges/board.html:79
 #: templates/challenges/stats.html:60 templates/challenges/stats.html:78
-#: templates/challenges/stats.html:143 templates/newsletters/newsletter.html:31
+#: templates/challenges/stats.html:143 templates/newsletters/_chart.html:7
 msgid "warm-up"
 msgstr ""
 
@@ -1373,6 +1403,7 @@ msgstr ""
 
 #: templates/challenges/exercises.html:3 templates/challenges/exercises.html:13
 #: templates/challenges/stats.html:107 templates/layouts/app.html:45
+#: templates/newsletters/elimination.txt:10
 #: templates/newsletters/newsletter.txt:9
 msgid "Exercises"
 msgstr ""
@@ -1540,6 +1571,7 @@ msgstr ""
 
 #: templates/challenges/manage_participants.html:12
 #: templates/challenges/player.html:48 templates/medals/medal_list.html:3
+#: templates/newsletters/elimination.txt:13
 msgid "Medals"
 msgstr ""
 
@@ -1613,7 +1645,7 @@ msgstr[1] ""
 
 #: templates/challenges/player.html:34 templates/challenges/stats.html:26
 #: templates/challenges/stats.html:110 templates/challenges/stats.html:161
-#: templates/newsletters/newsletter.html:54
+#: templates/newsletters/_exercises.html:6
 msgid "Points"
 msgstr ""
 
@@ -1690,20 +1722,20 @@ msgstr ""
 msgid "Average day"
 msgstr ""
 
-#: templates/challenges/stats.html:56 templates/newsletters/newsletter.html:29
+#: templates/challenges/stats.html:56 templates/newsletters/_chart.html:5
 msgid "Points by day"
 msgstr ""
 
-#: templates/challenges/stats.html:56 templates/newsletters/newsletter.html:29
+#: templates/challenges/stats.html:56 templates/newsletters/_chart.html:5
 msgid "Points by week"
 msgstr ""
 
-#: templates/challenges/stats.html:56 templates/newsletters/newsletter.html:29
+#: templates/challenges/stats.html:56 templates/newsletters/_chart.html:5
 msgid "Points by month"
 msgstr ""
 
 #: templates/challenges/stats.html:59 templates/challenges/stats.html:77
-#: templates/newsletters/newsletter.html:31
+#: templates/newsletters/_chart.html:7
 msgid "challenge"
 msgstr ""
 
@@ -1711,7 +1743,7 @@ msgstr ""
 msgid "As a table"
 msgstr ""
 
-#: templates/challenges/stats.html:110 templates/newsletters/newsletter.html:53
+#: templates/challenges/stats.html:110 templates/newsletters/_exercises.html:5
 msgid "Altogether"
 msgstr ""
 
@@ -1830,13 +1862,13 @@ msgid "Medals are given in the morning."
 msgstr ""
 
 #: templates/medals/email.html:21 templates/medals/email.txt:13
-#: templates/newsletters/newsletter.html:70
+#: templates/newsletters/newsletter.html:21
 #: templates/newsletters/newsletter.txt:15
 msgid "Change it in your profile"
 msgstr ""
 
 #: templates/medals/email.html:21 templates/medals/email.txt:14
-#: templates/newsletters/newsletter.html:70
+#: templates/newsletters/newsletter.html:21
 #: templates/newsletters/newsletter.txt:16
 msgid "Stop these emails"
 msgstr ""
@@ -1855,14 +1887,91 @@ msgid ""
 "potatoes, use the Django admin."
 msgstr ""
 
-#: templates/newsletters/newsletter.html:31
+#: templates/newsletters/_chart.html:7
 #, python-format
 msgid "top %(top)s"
 msgstr ""
 
-#: templates/newsletters/newsletter.html:69
+#: templates/newsletters/_elimination_position.txt:1
+#, python-format
+msgid "You are %(position)s. of %(player_count)s on the board."
+msgstr ""
+
+#: templates/newsletters/_elimination_position.txt:1
+#, python-format
+msgid "The challenge is over, the winner: %(names)s."
+msgstr ""
+
+#: templates/newsletters/_elimination_position.txt:1
+#, python-format
+msgid "%(count)s player is still in."
+msgid_plural "%(count)s players are still in."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/newsletters/elimination.html:4
+msgid "The entry fee arrived safely, though."
+msgstr ""
+
+#: templates/newsletters/elimination.html:4
+msgid "Schwarzenegger lost his first Mr. Olympia too."
+msgstr ""
+
+#: templates/newsletters/elimination.html:5
+#: templates/newsletters/elimination.txt:3
+#, python-format
+msgid "Day %(number)s was the last one"
+msgstr ""
+
+#: templates/newsletters/elimination.html:7
+#: templates/newsletters/elimination.txt:4
+msgid "The strikes that decided it:"
+msgstr ""
+
+#: templates/newsletters/elimination.html:7
+#: templates/newsletters/elimination.txt:4
+msgid ""
+"The last one can't be repaired any more, so the challenge is over for you."
+msgstr ""
+
+#: templates/newsletters/elimination.html:8
+#: templates/newsletters/elimination.txt:6
+msgid ""
+"There isn't a single record of yours in it. The entry fee arrived safely, "
+"though, thank you."
+msgstr ""
+
+#: templates/newsletters/elimination.html:8
+#: templates/newsletters/elimination.txt:6
+msgid "Schwarzenegger lost his first Mr. Olympia too. Then he won seven."
+msgstr ""
+
+#: templates/newsletters/elimination.html:8
+#: templates/newsletters/elimination.txt:6
+msgid "This is what stays yours:"
+msgstr ""
+
+#: templates/newsletters/elimination.html:26
+#: templates/newsletters/elimination.txt:18
+msgid ""
+"You can keep logging. It won't change the result, but ghosts get in for free."
+msgstr ""
+
+#: templates/newsletters/elimination.html:26
+#: templates/newsletters/elimination.txt:20
+msgid "My profile with the medals"
+msgstr ""
+
+#: templates/newsletters/elimination.html:28
+#: templates/newsletters/elimination.txt:19
+#: templates/newsletters/newsletter.html:20
 #: templates/newsletters/newsletter.txt:13
 msgid "All my stats"
+msgstr ""
+
+#: templates/newsletters/elimination.html:29
+#: templates/newsletters/elimination.txt:21
+msgid "This email comes only once, after dropping out."
 msgstr ""
 
 #: templates/newsletters/unsubscribe.html:3

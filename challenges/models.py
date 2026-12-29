@@ -217,6 +217,12 @@ class Participant(models.Model):
         default=True,
         help_text='Switch off for a player who is ill or injured: no ironic medals, and those given are hidden.',
     )
+    elimination_emailed_at = models.DateTimeField(
+        _('elimination emailed at'),
+        null=True,
+        blank=True,
+        help_text='When the email about dropping out went, with the stats and medals. Each player gets it once.',
+    )
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

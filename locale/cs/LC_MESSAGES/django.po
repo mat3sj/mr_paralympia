@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 23:48+0100\n"
+"POT-Creation-Date: 2026-12-29 07:57+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -142,7 +142,7 @@ msgid "Days"
 msgstr "Dny"
 
 #: challenges/forms.py:81 templates/challenges/stats.html:110
-#: templates/newsletters/newsletter.html:52
+#: templates/newsletters/_exercises.html:4
 msgid "Exercise"
 msgstr "Cvik"
 
@@ -300,11 +300,15 @@ msgstr "zaplaceno dne"
 msgid "gets potato medals"
 msgstr "dostává bramborové medaile"
 
-#: challenges/models.py:235
+#: challenges/models.py:221
+msgid "elimination emailed at"
+msgstr "e-mail o vyřazení odeslán"
+
+#: challenges/models.py:241
 msgid "date"
 msgstr "datum"
 
-#: challenges/models.py:236
+#: challenges/models.py:242
 msgid "amount"
 msgstr "množství"
 
@@ -362,7 +366,7 @@ msgstr "Čeština"
 msgid "English"
 msgstr "Angličtina"
 
-#: medals/catalog.py:95
+#: medals/catalog.py:96
 #, python-format
 msgid "%(count)s exercise"
 msgid_plural "%(count)s exercises"
@@ -408,6 +412,45 @@ msgstr "viděno"
 #: medals/models.py:29
 msgid "taken away"
 msgstr "odebraná"
+
+#: newsletters/elimination.py:45
+msgid "point in the challenge"
+msgid_plural "points in the challenge"
+msgstr[0] "bod ve výzvě"
+msgstr[1] "body ve výzvě"
+msgstr[2] "bodu ve výzvě"
+msgstr[3] "bodů ve výzvě"
+
+#: newsletters/elimination.py:50
+#, python-format
+msgid "day with the minimum done, of %(total)s"
+msgid_plural "days with the minimum done, of %(total)s"
+msgstr[0] "den se splněným minimem z %(total)s"
+msgstr[1] "dny se splněným minimem z %(total)s"
+msgstr[2] "dne se splněným minimem z %(total)s"
+msgstr[3] "dní se splněným minimem z %(total)s"
+
+#: newsletters/elimination.py:55 newsletters/emails.py:142
+#, python-format
+msgid "best day, %(date)s"
+msgstr "nejlepší den, %(date)s"
+
+#: newsletters/elimination.py:57 newsletters/emails.py:145
+msgid "longest streak"
+msgstr "nejdelší série"
+
+#: newsletters/elimination.py:64 templates/newsletters/elimination.html:15
+#, python-format
+msgid "%(count)s medal"
+msgid_plural "%(count)s medals"
+msgstr[0] "%(count)s medaile"
+msgstr[1] "%(count)s medaile"
+msgstr[2] "%(count)s medaile"
+msgstr[3] "%(count)s medailí"
+
+#: newsletters/elimination.py:65
+msgid "You are out of the challenge"
+msgstr "Vypadáváš z výzvy"
 
 #: newsletters/emails.py:100
 #, python-format
@@ -465,15 +508,6 @@ msgstr[0] "den se záznamem z %(total)s"
 msgstr[1] "dny se záznamem z %(total)s"
 msgstr[2] "dne se záznamem z %(total)s"
 msgstr[3] "dní se záznamem z %(total)s"
-
-#: newsletters/emails.py:142
-#, python-format
-msgid "best day, %(date)s"
-msgstr "nejlepší den, %(date)s"
-
-#: newsletters/emails.py:145
-msgid "longest streak"
-msgstr "nejdelší série"
 
 #: newsletters/emails.py:146 templates/challenges/stats.html:49
 msgid "points a day with a record"
@@ -1091,6 +1125,7 @@ msgstr ""
 "Do té doby zůstává minimum na %(minimum)s bodech a striky se nepočítají."
 
 #: templates/challenges/_day_panel.html:24
+#: templates/newsletters/elimination.html:20
 msgid "today"
 msgstr "dnes"
 
@@ -1137,6 +1172,7 @@ msgid "Day %(number)s"
 msgstr "%(number)s. den"
 
 #: templates/challenges/_day_panel.html:51
+#: templates/newsletters/elimination.txt:11
 #: templates/newsletters/newsletter.txt:10
 msgid "pts"
 msgstr "b."
@@ -1338,7 +1374,7 @@ msgstr "dnes (ještě běží)"
 
 #: templates/challenges/board.html:37 templates/challenges/board.html:79
 #: templates/challenges/stats.html:60 templates/challenges/stats.html:78
-#: templates/challenges/stats.html:143 templates/newsletters/newsletter.html:31
+#: templates/challenges/stats.html:143 templates/newsletters/_chart.html:7
 msgid "warm-up"
 msgstr "rozcvička"
 
@@ -1422,6 +1458,7 @@ msgstr "můj-den"
 
 #: templates/challenges/exercises.html:3 templates/challenges/exercises.html:13
 #: templates/challenges/stats.html:107 templates/layouts/app.html:45
+#: templates/newsletters/elimination.txt:10
 #: templates/newsletters/newsletter.txt:9
 msgid "Exercises"
 msgstr "Cviky"
@@ -1600,6 +1637,7 @@ msgstr "Všichni uživatelé"
 
 #: templates/challenges/manage_participants.html:12
 #: templates/challenges/player.html:48 templates/medals/medal_list.html:3
+#: templates/newsletters/elimination.txt:13
 msgid "Medals"
 msgstr "Medaile"
 
@@ -1677,7 +1715,7 @@ msgstr[3] "z %(players)s hráčů"
 
 #: templates/challenges/player.html:34 templates/challenges/stats.html:26
 #: templates/challenges/stats.html:110 templates/challenges/stats.html:161
-#: templates/newsletters/newsletter.html:54
+#: templates/newsletters/_exercises.html:6
 msgid "Points"
 msgstr "Body"
 
@@ -1756,20 +1794,20 @@ msgstr "Nejlepší den"
 msgid "Average day"
 msgstr "Průměrný den"
 
-#: templates/challenges/stats.html:56 templates/newsletters/newsletter.html:29
+#: templates/challenges/stats.html:56 templates/newsletters/_chart.html:5
 msgid "Points by day"
 msgstr "Body po dnech"
 
-#: templates/challenges/stats.html:56 templates/newsletters/newsletter.html:29
+#: templates/challenges/stats.html:56 templates/newsletters/_chart.html:5
 msgid "Points by week"
 msgstr "Body po týdnech"
 
-#: templates/challenges/stats.html:56 templates/newsletters/newsletter.html:29
+#: templates/challenges/stats.html:56 templates/newsletters/_chart.html:5
 msgid "Points by month"
 msgstr "Body po měsících"
 
 #: templates/challenges/stats.html:59 templates/challenges/stats.html:77
-#: templates/newsletters/newsletter.html:31
+#: templates/newsletters/_chart.html:7
 msgid "challenge"
 msgstr "výzva"
 
@@ -1777,7 +1815,7 @@ msgstr "výzva"
 msgid "As a table"
 msgstr "Jako tabulka"
 
-#: templates/challenges/stats.html:110 templates/newsletters/newsletter.html:53
+#: templates/challenges/stats.html:110 templates/newsletters/_exercises.html:5
 msgid "Altogether"
 msgstr "Celkem"
 
@@ -1902,13 +1940,13 @@ msgid "Medals are given in the morning."
 msgstr "Medaile se rozdávají ráno."
 
 #: templates/medals/email.html:21 templates/medals/email.txt:13
-#: templates/newsletters/newsletter.html:70
+#: templates/newsletters/newsletter.html:21
 #: templates/newsletters/newsletter.txt:15
 msgid "Change it in your profile"
 msgstr "Změnit v profilu"
 
 #: templates/medals/email.html:21 templates/medals/email.txt:14
-#: templates/newsletters/newsletter.html:70
+#: templates/newsletters/newsletter.html:21
 #: templates/newsletters/newsletter.txt:16
 msgid "Stop these emails"
 msgstr "Už neposílat"
@@ -1931,15 +1969,98 @@ msgstr ""
 "Hráči se o medaili dozvědí, až ji dostanou: každé ráno po 7:00 a jen za dny "
 "výzvy. Odebrat medaili nebo ušetřit hráče brambor jde v Django adminu."
 
-#: templates/newsletters/newsletter.html:31
+#: templates/newsletters/_chart.html:7
 #, python-format
 msgid "top %(top)s"
 msgstr "max. %(top)s"
 
-#: templates/newsletters/newsletter.html:69
+#: templates/newsletters/_elimination_position.txt:1
+#, python-format
+msgid "You are %(position)s. of %(player_count)s on the board."
+msgstr "V tabulce máš %(position)s. místo z %(player_count)s."
+
+#: templates/newsletters/_elimination_position.txt:1
+#, python-format
+msgid "The challenge is over, the winner: %(names)s."
+msgstr "Výzva tím skončila, vyhrává: %(names)s."
+
+#: templates/newsletters/_elimination_position.txt:1
+#, python-format
+msgid "%(count)s player is still in."
+msgid_plural "%(count)s players are still in."
+msgstr[0] "Ve hře zůstává %(count)s hráč."
+msgstr[1] "Ve hře zůstávají %(count)s hráči."
+msgstr[2] "Ve hře zůstává %(count)s hráče."
+msgstr[3] "Ve hře zůstává %(count)s hráčů."
+
+#: templates/newsletters/elimination.html:4
+msgid "The entry fee arrived safely, though."
+msgstr "Startovné ale dorazilo v pořádku."
+
+#: templates/newsletters/elimination.html:4
+msgid "Schwarzenegger lost his first Mr. Olympia too."
+msgstr "Schwarzenegger svou první Mr. Olympii taky prohrál."
+
+#: templates/newsletters/elimination.html:5
+#: templates/newsletters/elimination.txt:3
+#, python-format
+msgid "Day %(number)s was the last one"
+msgstr "%(number)s. den byl poslední"
+
+#: templates/newsletters/elimination.html:7
+#: templates/newsletters/elimination.txt:4
+msgid "The strikes that decided it:"
+msgstr "Rozhodly striky:"
+
+#: templates/newsletters/elimination.html:7
+#: templates/newsletters/elimination.txt:4
+msgid ""
+"The last one can't be repaired any more, so the challenge is over for you."
+msgstr "Ten poslední už nejde opravit, takže výzva pro tebe končí."
+
+#: templates/newsletters/elimination.html:8
+#: templates/newsletters/elimination.txt:6
+msgid ""
+"There isn't a single record of yours in it. The entry fee arrived safely, "
+"though, thank you."
+msgstr ""
+"Není v ní ani jeden tvůj záznam. Startovné ale dorazilo v pořádku, děkujeme."
+
+#: templates/newsletters/elimination.html:8
+#: templates/newsletters/elimination.txt:6
+msgid "Schwarzenegger lost his first Mr. Olympia too. Then he won seven."
+msgstr ""
+"Schwarzenegger svou první Mr. Olympii taky prohrál. Potom jich vyhrál sedm."
+
+#: templates/newsletters/elimination.html:8
+#: templates/newsletters/elimination.txt:6
+msgid "This is what stays yours:"
+msgstr "Tohle už ti nikdo nevezme:"
+
+#: templates/newsletters/elimination.html:26
+#: templates/newsletters/elimination.txt:18
+msgid ""
+"You can keep logging. It won't change the result, but ghosts get in for free."
+msgstr ""
+"Zapisovat můžeš dál. Na výsledku už to nic nezmění, ale duchové tu mají "
+"vstup volný."
+
+#: templates/newsletters/elimination.html:26
+#: templates/newsletters/elimination.txt:20
+msgid "My profile with the medals"
+msgstr "Můj profil s medailemi"
+
+#: templates/newsletters/elimination.html:28
+#: templates/newsletters/elimination.txt:19
+#: templates/newsletters/newsletter.html:20
 #: templates/newsletters/newsletter.txt:13
 msgid "All my stats"
 msgstr "Všechny moje statistiky"
+
+#: templates/newsletters/elimination.html:29
+#: templates/newsletters/elimination.txt:21
+msgid "This email comes only once, after dropping out."
+msgstr "Tenhle e-mail chodí jen jednou, po vyřazení."
 
 #: templates/newsletters/unsubscribe.html:3
 msgid "Emails"
