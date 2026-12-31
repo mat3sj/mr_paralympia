@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 08:52+0100\n"
+"POT-Creation-Date: 2026-12-31 09:14+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -103,7 +103,7 @@ msgstr ""
 msgid "Account %(email)s deleted."
 msgstr ""
 
-#: accounts/views.py:125
+#: accounts/views.py:133
 msgid "Django admin is for admins only."
 msgstr ""
 
@@ -117,8 +117,9 @@ msgstr ""
 msgid "All challenges"
 msgstr ""
 
-#: challenges/forms.py:74 templates/challenges/stats.html:95
-#: templates/challenges/stats.html:130 templates/layouts/app.html:9
+#: challenges/forms.py:74 templates/accounts/manage_users.html:20
+#: templates/challenges/stats.html:95 templates/challenges/stats.html:130
+#: templates/layouts/app.html:9
 msgid "Challenge"
 msgstr ""
 
@@ -831,7 +832,7 @@ msgid "deactivated"
 msgstr ""
 
 #: templates/accounts/manage_users.html:3
-#: templates/accounts/manage_users.html:22
+#: templates/accounts/manage_users.html:25
 msgid "Users"
 msgstr ""
 
@@ -850,7 +851,7 @@ msgid "Participants and approval"
 msgstr ""
 
 #: templates/accounts/manage_users.html:12
-#: templates/accounts/manage_users.html:26 templates/challenges/board.html:40
+#: templates/accounts/manage_users.html:29 templates/challenges/board.html:40
 msgid "Status"
 msgstr ""
 
@@ -858,59 +859,63 @@ msgstr ""
 msgid "All"
 msgstr ""
 
-#: templates/accounts/manage_users.html:22
+#: templates/accounts/manage_users.html:21
+msgid "Not in any challenge"
+msgstr ""
+
+#: templates/accounts/manage_users.html:25
 #, python-format
 msgid "current challenge: %(name)s"
 msgstr ""
 
-#: templates/accounts/manage_users.html:22
+#: templates/accounts/manage_users.html:25
 msgid "no challenge"
 msgstr ""
 
-#: templates/accounts/manage_users.html:23
+#: templates/accounts/manage_users.html:26
 msgid ""
 "An account whose email was never confirmed can't sign in; most of them are "
 "spam bots. Deleting an account deletes everything it logged."
 msgstr ""
 
-#: templates/accounts/manage_users.html:26
+#: templates/accounts/manage_users.html:29
 msgid "User"
 msgstr ""
 
-#: templates/accounts/manage_users.html:26
+#: templates/accounts/manage_users.html:29
 msgid "Contact"
 msgstr ""
 
-#: templates/accounts/manage_users.html:26
+#: templates/accounts/manage_users.html:29
 msgid "Current challenge"
 msgstr ""
 
-#: templates/accounts/manage_users.html:26
+#: templates/accounts/manage_users.html:29
 msgid "Registered"
 msgstr ""
 
-#: templates/accounts/manage_users.html:26
+#: templates/accounts/manage_users.html:29
 msgid "Last sign-in"
 msgstr ""
 
-#: templates/accounts/manage_users.html:38
+#: templates/accounts/manage_users.html:41
 msgid "plays, paid"
 msgstr ""
 
-#: templates/accounts/manage_users.html:39
+#: templates/accounts/manage_users.html:42
 msgid "joined, not paid"
 msgstr ""
 
-#: templates/accounts/manage_users.html:49
+#: templates/accounts/manage_users.html:52
 #, python-format
 msgid "Delete %(email)s and everything they logged?"
 msgstr ""
 
-#: templates/accounts/manage_users.html:49
+#: templates/accounts/manage_users.html:52
 msgid "Delete"
 msgstr ""
 
-#: templates/accounts/manage_users.html:55
+#: templates/accounts/manage_users.html:58
 msgid "Nobody here."
 msgstr ""
 

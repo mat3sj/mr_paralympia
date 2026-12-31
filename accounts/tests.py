@@ -63,6 +63,25 @@ class ManageUsersTests(TestCase):
         self.assertEqual([user.email for user in users], ['spam@example.cz'])
         self.assertEqual(len(self.get(status='nonsense').context['users']), 6)
 
+    def test_filters_users_without_any_challenge(self):
+        old_challenge = Challenge.objects.exclude(id=self.challenge.id).first()
+        Participant.objects.create(challenge=old_challenge, user=self.cyril)
+        dana = self.create_user('dana@example.cz', is_approved=True)
+
+        response = self.get(challenge='none')
+        self.assertEqual(
+            {user.email for user in response.context['users']},
+            {'admin@example.cz', 'dana@example.cz', 'spam@example.cz', 'gone@example.cz'},
+        )
+        self.assertEqual(response.context['user_count'], 4)
+        self.assertEqual(dict(response.context['status_counts'])['approved'], 1)
+
+        response = self.get(challenge='none', status='approved')
+        self.assertEqual(response.context['users'], [dana])
+        self.assertContains(response, 'href="?status=approved"')  # another click turns the filter off
+        self.assertContains(response, 'href="?status=waiting&amp;challenge=none"', count=0)  # nobody left there
+        self.assertContains(self.get(status='approved'), 'href="?status=approved&amp;challenge=none"')
+
     def test_deletes_an_account_with_everything_it_logged(self):
         participant = Participant.objects.get(user=self.anna)
         exercise = self.challenge.exercises.create(name_cs='Kliky', name_en='Push-ups', points_per_unit=1)
