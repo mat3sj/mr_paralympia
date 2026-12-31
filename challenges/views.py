@@ -202,17 +202,21 @@ def join(request):
         if is_created:
             messages.success(request, _('You joined. Pay the entry fee; you can log exercise once an admin confirms it.'))
         return redirect('join')
-    return render(request, 'challenges/join.html', {
+    needs_payment = participant is not None and not participant.has_paid
+    context = {
         'challenge': challenge,
         'participant': participant,
         'can_join': can_join,
+        'needs_payment': needs_payment,
         'is_closed': participant is None and not can_join,
         'can_invite': timezone.localdate() <= challenge.last_join_date,
         'is_warmup': challenge.is_warmup(timezone.localdate()),
         'exercises': challenge.exercises.all(),
-        'qr_svg': payment_qr_svg(challenge, request.user),
-        'payment_message': payment_message(challenge, request.user),
-    })
+    }
+    if needs_payment:  # people who saw the QR code before joining paid and never joined
+        context['qr_svg'] = payment_qr_svg(challenge, request.user)
+        context['payment_message'] = payment_message(challenge, request.user)
+    return render(request, 'challenges/join.html', context)
 
 
 def figure_template(exercise):

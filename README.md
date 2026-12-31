@@ -13,6 +13,7 @@ Kdo zůstane poslední, je Mr. Paralympia.
   přepisují jeho šablony pod stejnými jmény, vlastní posílá `accounts/emails.py`. Každý má i textovou verzi
   a odkazy v nich staví `SITE_URL` (bez něj `https://` a první z `DJANGO_ALLOWED_HOSTS`).
 - Hráč se přihlásí do výzvy, zaplatí startovné přes QR Platbu a zapisovat může, až admin platbu potvrdí.
+  Platební údaje se ukážou až po přihlášení do výzvy, aby nikdo neplatil bez něj.
 - Denní minimum = `base_points + daily_increment × (den − 1)`. Během adaptace se nesplnění netrestá,
   potom je každý den pod minimem (i prázdný) strike. Den jde upravovat ještě `edit_days` dní,
   třetí strike vyřadí hráče, až se jeho den zamkne. Dny, které se zamkly dřív, než admin potvrdil platbu,

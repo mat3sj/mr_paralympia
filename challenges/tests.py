@@ -474,6 +474,51 @@ class InviteTests(TestCase):
         self.assertNotContains(self.client.get(reverse('day')), 'data-share')
 
 
+class JoinTests(TestCase):
+    """Payment details show up only after joining, so that nobody pays without being in the challenge."""
+
+    def setUp(self):
+        Challenge.objects.all().delete()
+        self.challenge = Challenge.objects.create(
+            name='Test',
+            start_date=days_ago(2),
+            first_day_minimum=10,
+            minimum_increment=0,
+            adaptation_days=10,
+            edit_days=5,
+            entry_fee=50,
+            bank_account='670100-2210457032/6210',
+            rules_cs='-',
+            rules_en='-',
+        )
+        self.anna = get_user_model().objects.create_user(
+            'anna@example.cz', is_approved=True, first_name='Anna', last_name='Nová', birth_year=1990,
+            contact_method='email',
+        )
+        self.client.force_login(self.anna)
+
+    def test_payment_details_wait_for_joining(self):
+        response = self.client.get(reverse('join'))
+        self.assertContains(response, 'join-button')
+        self.assertNotContains(response, 'class="qr"')
+        self.assertNotContains(response, self.challenge.bank_account)
+
+        response = self.client.post(reverse('join'), follow=True)
+
+        self.assertTrue(Participant.objects.filter(challenge=self.challenge, user=self.anna).exists())
+        self.assertNotContains(response, 'join-button')
+        self.assertContains(response, 'class="qr"')
+        self.assertContains(response, self.challenge.bank_account)
+
+    def test_payment_details_disappear_once_paid(self):
+        Participant.objects.create(challenge=self.challenge, user=self.anna, has_paid=True, paid_at=timezone.now())
+
+        response = self.client.get(reverse('join'))
+
+        self.assertNotContains(response, 'class="qr"')
+        self.assertNotContains(response, 'join-button')
+
+
 class ExerciseGuideTests(TestCase):
     """The exercises page shows how to do each exercise of the current challenge, in the player's language."""
 

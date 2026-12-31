@@ -25,7 +25,7 @@
     </table>
   </section>
 
-  <section class="card pay">
+  <section class="card pay{% if can_join or needs_payment %} first-on-phone{% endif %}">
     {% if participant.has_paid %}
       <span class="pill ok">{% trans "You are in" %}</span>
       <p>{% trans "Payment confirmed. Good luck, and may the soreness be mild!" %}</p>
@@ -33,25 +33,25 @@
     {% elif is_closed %}
       <span class="pill neutral">{% trans "Joining closed" %}</span>
       <p>{% blocktrans with date=challenge.last_join_date|date:"j. n. Y" %}Joining was possible until {{ date }}. See you at the next challenge; until then, train off the record.{% endblocktrans %}</p>
+    {% elif can_join %}
+      <span class="pill warn">{% trans "You are not in the challenge yet" %}</span>
+      <p>{% blocktrans with fee=challenge.entry_fee %}Having an account is not enough, you still have to join the challenge. The payment details for the entry fee of {{ fee }} Kč will show up right after.{% endblocktrans %}</p>
+      <form method="post" class="stack" style="width:100%">
+        {% csrf_token %}
+        <button class="btn primary wide join-button" type="submit">{% trans "Join the challenge" %}</button>
+      </form>
     {% else %}
+      <span class="pill warn">{% trans "Waiting for payment confirmation" %}</span>
       <b>{% trans "Entry fee" %}</b>
       <div class="qr">{{ qr_svg|safe }}</div>
+      <p class="hint">{% trans "Scan the QR code in your banking app. Every Czech bank reads it." %}</p>
       <dl>
         <dt>{% trans "Amount" %}</dt><dd class="num">{{ challenge.entry_fee }} Kč</dd>
         <dt>{% trans "Account" %}</dt><dd class="num">{{ challenge.bank_account }}</dd>
         <dt>{% trans "Variable symbol" %}</dt><dd class="num">{{ user.id }}</dd>
         <dt>{% trans "Message" %}</dt><dd>{{ payment_message }}</dd>
       </dl>
-      {% if participant %}
-        <span class="pill warn">{% trans "Waiting for payment confirmation" %}</span>
-        <p class="hint">{% trans "An admin checks payments by hand, like in the good old days. You can log exercise once it is confirmed." %}</p>
-      {% else %}
-        <form method="post" class="stack" style="width:100%">
-          {% csrf_token %}
-          <button class="btn primary wide" type="submit">{% trans "Join the challenge" %}</button>
-        </form>
-        <p class="hint">{% trans "Scan the QR code in your banking app. Every Czech bank reads it." %}</p>
-      {% endif %}
+      <p class="hint">{% trans "An admin checks payments by hand, like in the good old days. You can log exercise once it is confirmed." %}</p>
     {% endif %}
     {% if can_invite %}
       <div class="invite">

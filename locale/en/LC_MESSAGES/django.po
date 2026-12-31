@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 07:57+0100\n"
+"POT-Creation-Date: 2026-12-31 08:52+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -324,32 +324,32 @@ msgid ""
 "it."
 msgstr ""
 
-#: challenges/views.py:257
+#: challenges/views.py:261
 msgid "All time"
 msgstr ""
 
-#: challenges/views.py:258
+#: challenges/views.py:262
 msgid "This month"
 msgstr ""
 
-#: challenges/views.py:259
+#: challenges/views.py:263
 msgid "Last month"
 msgstr ""
 
-#: challenges/views.py:260
+#: challenges/views.py:264
 msgid "This year"
 msgstr ""
 
-#: challenges/views.py:261
+#: challenges/views.py:265
 msgid "Last year"
 msgstr ""
 
-#: challenges/views.py:316
+#: challenges/views.py:320
 #, python-format
 msgid "%(user)s approved."
 msgstr ""
 
-#: challenges/views.py:320
+#: challenges/views.py:324
 #, python-format
 msgid "Registration %(email)s deleted."
 msgstr ""
@@ -405,36 +405,36 @@ msgstr ""
 msgid "taken away"
 msgstr ""
 
-#: newsletters/elimination.py:45
+#: newsletters/elimination.py:46
 msgid "point in the challenge"
 msgid_plural "points in the challenge"
 msgstr[0] ""
 msgstr[1] ""
 
-#: newsletters/elimination.py:50
+#: newsletters/elimination.py:51
 #, python-format
 msgid "day with the minimum done, of %(total)s"
 msgid_plural "days with the minimum done, of %(total)s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: newsletters/elimination.py:55 newsletters/emails.py:142
+#: newsletters/elimination.py:57 newsletters/emails.py:142
 #, python-format
 msgid "best day, %(date)s"
 msgstr ""
 
-#: newsletters/elimination.py:57 newsletters/emails.py:145
+#: newsletters/elimination.py:59 newsletters/emails.py:145
 msgid "longest streak"
 msgstr ""
 
-#: newsletters/elimination.py:64 templates/newsletters/elimination.html:15
+#: newsletters/elimination.py:66 templates/newsletters/elimination.html:15
 #, python-format
 msgid "%(count)s medal"
 msgid_plural "%(count)s medals"
 msgstr[0] ""
 msgstr[1] ""
 
-#: newsletters/elimination.py:65
+#: newsletters/elimination.py:67
 msgid "You are out of the challenge"
 msgstr ""
 
@@ -1502,41 +1502,52 @@ msgid ""
 msgstr ""
 
 #: templates/challenges/join.html:37
-msgid "Entry fee"
+msgid "You are not in the challenge yet"
 msgstr ""
 
-#: templates/challenges/join.html:40
-msgid "Amount"
+#: templates/challenges/join.html:38
+#, python-format
+msgid ""
+"Having an account is not enough, you still have to join the challenge. The "
+"payment details for the entry fee of %(fee)s Kč will show up right after."
 msgstr ""
 
 #: templates/challenges/join.html:41
-msgid "Account"
-msgstr ""
-
-#: templates/challenges/join.html:42
-msgid "Variable symbol"
-msgstr ""
-
-#: templates/challenges/join.html:43
-msgid "Message"
-msgstr ""
-
-#: templates/challenges/join.html:46
-msgid "Waiting for payment confirmation"
-msgstr ""
-
-#: templates/challenges/join.html:47
-msgid ""
-"An admin checks payments by hand, like in the good old days. You can log "
-"exercise once it is confirmed."
-msgstr ""
-
-#: templates/challenges/join.html:51
 msgid "Join the challenge"
 msgstr ""
 
-#: templates/challenges/join.html:53
+#: templates/challenges/join.html:44
+msgid "Waiting for payment confirmation"
+msgstr ""
+
+#: templates/challenges/join.html:45
+msgid "Entry fee"
+msgstr ""
+
+#: templates/challenges/join.html:47
 msgid "Scan the QR code in your banking app. Every Czech bank reads it."
+msgstr ""
+
+#: templates/challenges/join.html:49
+msgid "Amount"
+msgstr ""
+
+#: templates/challenges/join.html:50
+msgid "Account"
+msgstr ""
+
+#: templates/challenges/join.html:51
+msgid "Variable symbol"
+msgstr ""
+
+#: templates/challenges/join.html:52
+msgid "Message"
+msgstr ""
+
+#: templates/challenges/join.html:54
+msgid ""
+"An admin checks payments by hand, like in the good old days. You can log "
+"exercise once it is confirmed."
 msgstr ""
 
 #: templates/challenges/join.html:58
