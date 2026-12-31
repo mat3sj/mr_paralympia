@@ -1,0 +1,48 @@
+{% extends "layouts/app.html" %}
+{% load i18n %}
+{% block title %}{% trans "Write an email" %}{% endblock %}
+{% block heading %}⚙ {% trans "email to users" %}{% endblock %}
+{% block subheading %}{% trans "Admin only" %}{% endblock %}
+{% block main %}
+{% blocktrans asvar confirm_text count count=users|length %}Send the email to {{ count }} user?{% plural %}Send the email to {{ count }} users?{% endblocktrans %}
+<form method="post" action="{% url 'email_users' %}" class="card compose" data-confirm="{{ confirm_text }}">
+  {% csrf_token %}
+  <div class="field">
+    <b>{% trans "Recipients" %} <span class="num">({{ users|length }})</span></b>
+    <div class="recipients">
+      {% for recipient in users %}
+        <span class="pill neutral" title="{{ recipient.email }}">{{ recipient }}</span>
+        <input type="hidden" name="user" value="{{ recipient.id }}">
+      {% endfor %}
+    </div>
+    <span class="hint">{% blocktrans with email=user.email %}Everyone gets their own email and doesn't see the others. Replies go to {{ email }}.{% endblocktrans %}</span>
+  </div>
+  <div class="field">
+    <label for="{{ form.subject.id_for_label }}">{{ form.subject.label }}</label>
+    {{ form.subject }}
+    {{ form.subject.errors }}
+  </div>
+  <div class="field">
+    <label id="editor-label">{{ form.body.label }}</label>
+    <div class="editor" data-editor data-link-prompt="{% trans 'Address of the link:' %}">
+      <div class="editor-tools">
+        <button type="button" data-command="bold" title="{% trans 'Bold' %}"><b>B</b></button>
+        <button type="button" data-command="italic" title="{% trans 'Italic' %}"><i>I</i></button>
+        <button type="button" data-command="underline" title="{% trans 'Underline' %}"><u>U</u></button>
+        <button type="button" data-command="formatBlock">{% trans "Heading" %}</button>
+        <button type="button" data-command="insertUnorderedList">• {% trans "List" %}</button>
+        <button type="button" data-command="insertOrderedList">1. {% trans "List" %}</button>
+        <button type="button" data-command="createLink">{% trans "Link" %}</button>
+      </div>
+      <div class="editor-text" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="editor-label">{% if body %}{{ body|safe }}{% else %}<p><br></p>{% endif %}</div>
+    </div>
+    <input type="hidden" name="body">
+    {{ form.body.errors }}
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn primary" type="submit">{% trans "Send" %}</button>
+    <button class="btn" type="submit" name="test" value="1">{% trans "Send a test to me" %}</button>
+    <a class="btn" href="{% url 'manage_users' %}">{% trans "Back" %}</a>
+  </div>
+</form>
+{% endblock %}

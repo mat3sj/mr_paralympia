@@ -10,25 +10,44 @@
   </div>
 
   <nav class="filters" aria-label="{% trans 'Status' %}">
-    <a class="{% if not status %}on{% endif %}" href="?{% if is_without_challenge %}challenge=none{% endif %}">{% trans "All" %} <span class="num">{{ user_count }}</span></a>
-    {% for account_status, count in status_counts %}
-      {% if count or status == account_status %}
-        <a class="{% if status == account_status %}on{% endif %}" href="?status={{ account_status }}{% if is_without_challenge %}&amp;challenge=none{% endif %}">{% include "accounts/_account_status.html" with status=account_status %} <span class="num">{{ count }}</span></a>
+    <a class="{% if all_statuses.is_on %}on{% endif %}" href="{{ all_statuses.url }}">{% trans "All" %} <span class="num">{{ all_statuses.count }}</span></a>
+    {% for option in status_options %}
+      {% if option.count or option.is_on %}
+        <a class="{% if option.is_on %}on{% endif %}" href="{{ option.url }}">{% include "accounts/_account_status.html" with status=option.value %} <span class="num">{{ option.count }}</span></a>
       {% endif %}
     {% endfor %}
   </nav>
+  {# These two turn off with another click. #}
   <nav class="filters" aria-label="{% trans 'Challenge' %}">
-    <a class="{% if is_without_challenge %}on{% endif %}" {% if is_without_challenge %}aria-current="true"{% endif %} href="?{% if status %}status={{ status }}{% endif %}{% if not is_without_challenge %}{% if status %}&amp;{% endif %}challenge=none{% endif %}">{% trans "Not in any challenge" %} <span class="num">{{ without_challenge_count }}</span></a>
+    <span class="hint">{% trans "Challenge" %}:</span>
+    {% for option in challenge_options %}
+      <a class="{% if option.is_on %}on{% endif %}" {% if option.is_on %}aria-current="true"{% endif %} href="{% if option.is_on %}{{ challenge_off_url }}{% else %}{{ option.url }}{% endif %}">{% trans "Not in any challenge" %} <span class="num">{{ option.count }}</span></a>
+    {% endfor %}
   </nav>
+  <nav class="filters" aria-label="{% trans 'Preferred contact' %}">
+    <span class="hint">{% trans "Preferred contact" %}:</span>
+    {% for option in contact_options %}
+      {% if option.count or option.is_on %}
+        <a class="{% if option.is_on %}on{% endif %}" {% if option.is_on %}aria-current="true"{% endif %} href="{% if option.is_on %}{{ contact_off_url }}{% else %}{{ option.url }}{% endif %}">{{ option.label }} <span class="num">{{ option.count }}</span></a>
+      {% endif %}
+    {% endfor %}
+  </nav>
+
+  {# The checkboxes are in the table, whose rows have forms of their own, so they join this one by its id. #}
+  <form id="email-users" class="email-users" action="{% url 'email_users' %}">
+    <button class="btn primary" type="submit">{% trans "Write an email" %} <span class="num" data-picked-count></span></button>
+    <span class="hint">{% trans "Pick the users in the table. Inactive accounts and those without a confirmed email can't be picked." %}</span>
+  </form>
 
   <section class="card admin-card">
     <h2>{% trans "Users" %}<span class="hint">{% if challenge %}{% blocktrans with name=challenge.name %}current challenge: {{ name }}{% endblocktrans %}{% else %}{% trans "no challenge" %}{% endif %}</span></h2>
     <p class="hint" style="padding:10px 14px 0">{% trans "An account whose email was never confirmed can't sign in; most of them are spam bots. Deleting an account deletes everything it logged." %}</p>
     <div style="overflow-x:auto">
       <table class="participants users">
-        <tr><th>{% trans "User" %}</th><th>{% trans "Contact" %}</th><th>{% trans "Status" %}</th><th>{% trans "Current challenge" %}</th><th>{% trans "Registered" %}</th><th>{% trans "Last sign-in" %}</th><th></th></tr>
+        <tr><th><input type="checkbox" data-pick-all aria-label="{% trans 'Pick everyone shown' %}"></th><th>{% trans "User" %}</th><th>{% trans "Contact" %}</th><th>{% trans "Status" %}</th><th>{% trans "Current challenge" %}</th><th>{% trans "Registered" %}</th><th>{% trans "Last sign-in" %}</th><th></th></tr>
         {% for listed_user in users %}
           <tr>
+            <td>{% if listed_user.can_be_emailed %}<input type="checkbox" form="email-users" name="user" value="{{ listed_user.id }}" aria-label="{{ listed_user }}">{% endif %}</td>
             <td>
               <div class="who">
                 {% include "partials/avatar.html" with user=listed_user %}
@@ -55,7 +74,7 @@
             </td>
           </tr>
         {% empty %}
-          <tr><td colspan="7" class="hint">{% trans "Nobody here." %}</td></tr>
+          <tr><td colspan="8" class="hint">{% trans "Nobody here." %}</td></tr>
         {% endfor %}
       </table>
     </div>

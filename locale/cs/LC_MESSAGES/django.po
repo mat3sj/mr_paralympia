@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 09:14+0100\n"
+"POT-Creation-Date: 2026-12-31 10:35+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,20 +18,32 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=(n == 1 && n % 1 == 0) ? 0 : (n >= 2 && n "
 "<= 4 && n % 1 == 0) ? 1: (n % 1 != 0 ) ? 2 : 3;\n"
 
-#: accounts/forms.py:47
+#: accounts/forms.py:48
 msgid "The anti-bot check failed. Reload the page and try again."
 msgstr ""
 "Ověření proti botům se nepovedlo. Načti stránku znovu a zkus to ještě jednou."
 
-#: accounts/forms.py:85
+#: accounts/forms.py:53
+msgid "Subject"
+msgstr "Předmět"
+
+#: accounts/forms.py:54
+msgid "Text"
+msgstr "Text"
+
+#: accounts/forms.py:62
+msgid "Write the text of the email."
+msgstr "Napiš text e-mailu."
+
+#: accounts/forms.py:100
 msgid "Enter a real year of birth."
 msgstr "Zadej skutečný rok narození."
 
-#: accounts/forms.py:92
+#: accounts/forms.py:107
 msgid "Enter a phone number, e.g. +420 777 123 456."
 msgstr "Zadej telefonní číslo, třeba +420 777 123 456."
 
-#: accounts/forms.py:99
+#: accounts/forms.py:114
 msgid "WhatsApp and SMS need a phone number."
 msgstr "Na WhatsApp a SMS potřebujeme telefonní číslo."
 
@@ -95,16 +107,43 @@ msgstr "roční statistiky"
 msgid "new medals"
 msgstr "nové medaile"
 
-#: accounts/views.py:30
+#: accounts/views.py:35
 msgid "Profile saved."
 msgstr "Profil uložen."
 
-#: accounts/views.py:87
+#: accounts/views.py:120
 #, python-format
 msgid "Account %(email)s deleted."
 msgstr "Účet %(email)s je smazaný."
 
-#: accounts/views.py:133
+#: accounts/views.py:146
+msgid "not filled in"
+msgstr "nevyplněno"
+
+#: accounts/views.py:169
+msgid "Pick at least one user first."
+msgstr "Nejdřív vyber aspoň jednoho uživatele."
+
+#: accounts/views.py:181
+#, python-format
+msgid "A test went to %(email)s."
+msgstr "Zkušební e-mail odešel na %(email)s."
+
+#: accounts/views.py:184
+#, python-format
+msgid "Email sent to %(count)s user."
+msgid_plural "Email sent to %(count)s users."
+msgstr[0] "E-mail odešel %(count)s uživateli."
+msgstr[1] "E-mail odešel %(count)s uživatelům."
+msgstr[2] "E-mail odešel %(count)s uživatele."
+msgstr[3] "E-mail odešel %(count)s uživatelům."
+
+#: accounts/views.py:187
+#, python-format
+msgid "The email could not be sent to: %(emails)s. Try it again later."
+msgstr "E-mail se nepodařilo poslat na: %(emails)s. Zkus to později znovu."
+
+#: accounts/views.py:211
 msgid "Django admin is for admins only."
 msgstr "Django admin je jen pro adminy."
 
@@ -118,9 +157,9 @@ msgstr "Hráč"
 msgid "All challenges"
 msgstr "Všechny výzvy"
 
-#: challenges/forms.py:74 templates/accounts/manage_users.html:20
-#: templates/challenges/stats.html:95 templates/challenges/stats.html:130
-#: templates/layouts/app.html:9
+#: challenges/forms.py:74 templates/accounts/manage_users.html:21
+#: templates/accounts/manage_users.html:22 templates/challenges/stats.html:95
+#: templates/challenges/stats.html:130 templates/layouts/app.html:9
 msgid "Challenge"
 msgstr "Výzva"
 
@@ -209,107 +248,111 @@ msgstr "pravidla česky"
 msgid "rules in English"
 msgstr "pravidla anglicky"
 
-#: challenges/models.py:115
+#: challenges/models.py:39
+msgid "link to the WhatsApp group"
+msgstr "odkaz na WhatsApp skupinu"
+
+#: challenges/models.py:120
 msgid "repetitions"
 msgstr "opakování"
 
-#: challenges/models.py:116
+#: challenges/models.py:121
 msgid "kilometres"
 msgstr "kilometry"
 
-#: challenges/models.py:117
+#: challenges/models.py:122
 msgid "metres"
 msgstr "metry"
 
-#: challenges/models.py:118
+#: challenges/models.py:123
 msgid "seconds"
 msgstr "sekundy"
 
-#: challenges/models.py:119
+#: challenges/models.py:124
 msgid "minutes"
 msgstr "minuty"
 
-#: challenges/models.py:127
+#: challenges/models.py:132
 msgid "name in Czech"
 msgstr "název česky"
 
-#: challenges/models.py:128
+#: challenges/models.py:133
 msgid "name in English"
 msgstr "název anglicky"
 
-#: challenges/models.py:129
+#: challenges/models.py:134
 msgid "key"
 msgstr "klíč"
 
-#: challenges/models.py:130
+#: challenges/models.py:135
 msgid "points per unit"
 msgstr "body za jednotku"
 
-#: challenges/models.py:131
+#: challenges/models.py:136
 msgid "unit"
 msgstr "jednotka"
 
-#: challenges/models.py:133
+#: challenges/models.py:138
 msgid "whole points only"
 msgstr "jen celé body"
 
-#: challenges/models.py:137
+#: challenges/models.py:142
 msgid "order"
 msgstr "pořadí"
 
-#: challenges/models.py:139
+#: challenges/models.py:144
 msgid "technique in Czech"
 msgstr "technika česky"
 
-#: challenges/models.py:140
+#: challenges/models.py:145
 msgid "technique in English"
 msgstr "technika anglicky"
 
-#: challenges/models.py:141
+#: challenges/models.py:146
 msgid "beginner tips in Czech"
 msgstr "tipy pro začátečníky česky"
 
-#: challenges/models.py:142
+#: challenges/models.py:147
 msgid "beginner tips in English"
 msgstr "tipy pro začátečníky anglicky"
 
-#: challenges/models.py:144
+#: challenges/models.py:149
 msgid "easier variants in Czech"
 msgstr "lehčí varianty česky"
 
-#: challenges/models.py:149
+#: challenges/models.py:154
 msgid "easier variants in English"
 msgstr "lehčí varianty anglicky"
 
-#: challenges/models.py:154
+#: challenges/models.py:159
 msgid "stretches afterwards in Czech"
 msgstr "protažení po cviku česky"
 
-#: challenges/models.py:157
+#: challenges/models.py:162
 msgid "stretches afterwards in English"
 msgstr "protažení po cviku anglicky"
 
-#: challenges/models.py:213
+#: challenges/models.py:218
 msgid "paid"
 msgstr "zaplaceno"
 
-#: challenges/models.py:214
+#: challenges/models.py:219
 msgid "paid at"
 msgstr "zaplaceno dne"
 
-#: challenges/models.py:216
+#: challenges/models.py:221
 msgid "gets potato medals"
 msgstr "dostává bramborové medaile"
 
-#: challenges/models.py:221
+#: challenges/models.py:226
 msgid "elimination emailed at"
 msgstr "e-mail o vyřazení odeslán"
 
-#: challenges/models.py:241
+#: challenges/models.py:246
 msgid "date"
 msgstr "datum"
 
-#: challenges/models.py:242
+#: challenges/models.py:247
 msgid "amount"
 msgstr "množství"
 
@@ -866,8 +909,84 @@ msgstr "nepotvrzený e-mail"
 msgid "deactivated"
 msgstr "deaktivovaný"
 
+#: templates/accounts/email_users.html:3
+#: templates/accounts/manage_users.html:38
+msgid "Write an email"
+msgstr "Napsat e-mail"
+
+#: templates/accounts/email_users.html:4
+msgid "email to users"
+msgstr "e-mail uživatelům"
+
+#: templates/accounts/email_users.html:5 templates/accounts/manage_users.html:5
+#: templates/challenges/manage_participants.html:5
+#: templates/layouts/app.html:18
+msgid "Admin only"
+msgstr "Jen pro admina"
+
+#: templates/accounts/email_users.html:7
+#, python-format
+msgid "Send the email to %(count)s user?"
+msgid_plural "Send the email to %(count)s users?"
+msgstr[0] "Poslat e-mail %(count)s uživateli?"
+msgstr[1] "Poslat e-mail %(count)s uživatelům?"
+msgstr[2] "Poslat e-mail %(count)s uživatele?"
+msgstr[3] "Poslat e-mail %(count)s uživatelům?"
+
+#: templates/accounts/email_users.html:11
+msgid "Recipients"
+msgstr "Příjemci"
+
+#: templates/accounts/email_users.html:18
+#, python-format
+msgid ""
+"Everyone gets their own email and doesn't see the others. Replies go to "
+"%(email)s."
+msgstr "Každému přijde vlastní e-mail a ostatní příjemce neuvidí. Odpovědi přijdou na %(email)s."
+
+#: templates/accounts/email_users.html:27
+msgid "Address of the link:"
+msgstr "Adresa odkazu:"
+
+#: templates/accounts/email_users.html:29
+msgid "Bold"
+msgstr "Tučně"
+
+#: templates/accounts/email_users.html:30
+msgid "Italic"
+msgstr "Kurzíva"
+
+#: templates/accounts/email_users.html:31
+msgid "Underline"
+msgstr "Podtržení"
+
+#: templates/accounts/email_users.html:32
+msgid "Heading"
+msgstr "Nadpis"
+
+#: templates/accounts/email_users.html:33
+#: templates/accounts/email_users.html:34
+msgid "List"
+msgstr "Seznam"
+
+#: templates/accounts/email_users.html:35
+msgid "Link"
+msgstr "Odkaz"
+
+#: templates/accounts/email_users.html:43
+msgid "Send"
+msgstr "Odeslat"
+
+#: templates/accounts/email_users.html:44
+msgid "Send a test to me"
+msgstr "Poslat zkušební mně"
+
+#: templates/accounts/email_users.html:45
+msgid "Back"
+msgstr "Zpět"
+
 #: templates/accounts/manage_users.html:3
-#: templates/accounts/manage_users.html:25
+#: templates/accounts/manage_users.html:43
 msgid "Users"
 msgstr "Uživatelé"
 
@@ -875,18 +994,12 @@ msgstr "Uživatelé"
 msgid "users"
 msgstr "uživatelé"
 
-#: templates/accounts/manage_users.html:5
-#: templates/challenges/manage_participants.html:5
-#: templates/layouts/app.html:18
-msgid "Admin only"
-msgstr "Jen pro admina"
-
 #: templates/accounts/manage_users.html:9
 msgid "Participants and approval"
 msgstr "Účastníci a schvalování"
 
 #: templates/accounts/manage_users.html:12
-#: templates/accounts/manage_users.html:29 templates/challenges/board.html:40
+#: templates/accounts/manage_users.html:47 templates/challenges/board.html:40
 msgid "Status"
 msgstr "Stav"
 
@@ -894,20 +1007,31 @@ msgstr "Stav"
 msgid "All"
 msgstr "Všichni"
 
-#: templates/accounts/manage_users.html:21
+#: templates/accounts/manage_users.html:24
 msgid "Not in any challenge"
 msgstr "V žádné výzvě"
 
-#: templates/accounts/manage_users.html:25
+#: templates/accounts/manage_users.html:27
+#: templates/accounts/manage_users.html:28
+msgid "Preferred contact"
+msgstr "Preferovaný kontakt"
+
+#: templates/accounts/manage_users.html:39
+msgid ""
+"Pick the users in the table. Inactive accounts and those without a confirmed "
+"email can't be picked."
+msgstr "Uživatele zaškrtni v tabulce. Účty bez potvrzeného e-mailu a neaktivní vybrat nejde."
+
+#: templates/accounts/manage_users.html:43
 #, python-format
 msgid "current challenge: %(name)s"
 msgstr "aktuální výzva: %(name)s"
 
-#: templates/accounts/manage_users.html:25
+#: templates/accounts/manage_users.html:43
 msgid "no challenge"
 msgstr "žádná výzva"
 
-#: templates/accounts/manage_users.html:26
+#: templates/accounts/manage_users.html:44
 msgid ""
 "An account whose email was never confirmed can't sign in; most of them are "
 "spam bots. Deleting an account deletes everything it logged."
@@ -915,44 +1039,48 @@ msgstr ""
 "Účet s nikdy nepotvrzeným e-mailem se nemůže přihlásit, většinou je to "
 "spamový bot. Smazáním účtu zmizí i všechno, co zapsal."
 
-#: templates/accounts/manage_users.html:29
+#: templates/accounts/manage_users.html:47
+msgid "Pick everyone shown"
+msgstr "Vybrat všechny zobrazené"
+
+#: templates/accounts/manage_users.html:47
 msgid "User"
 msgstr "Uživatel"
 
-#: templates/accounts/manage_users.html:29
+#: templates/accounts/manage_users.html:47
 msgid "Contact"
 msgstr "Kontakt"
 
-#: templates/accounts/manage_users.html:29
+#: templates/accounts/manage_users.html:47
 msgid "Current challenge"
 msgstr "Aktuální výzva"
 
-#: templates/accounts/manage_users.html:29
+#: templates/accounts/manage_users.html:47
 msgid "Registered"
 msgstr "Registrace"
 
-#: templates/accounts/manage_users.html:29
+#: templates/accounts/manage_users.html:47
 msgid "Last sign-in"
 msgstr "Poslední přihlášení"
 
-#: templates/accounts/manage_users.html:41
+#: templates/accounts/manage_users.html:60
 msgid "plays, paid"
 msgstr "hraje, zaplaceno"
 
-#: templates/accounts/manage_users.html:42
+#: templates/accounts/manage_users.html:61
 msgid "joined, not paid"
 msgstr "přihlášen, nezaplaceno"
 
-#: templates/accounts/manage_users.html:52
+#: templates/accounts/manage_users.html:71
 #, python-format
 msgid "Delete %(email)s and everything they logged?"
 msgstr "Smazat %(email)s a všechno, co zapsal?"
 
-#: templates/accounts/manage_users.html:52
+#: templates/accounts/manage_users.html:71
 msgid "Delete"
 msgstr "Smazat"
 
-#: templates/accounts/manage_users.html:58
+#: templates/accounts/manage_users.html:77
 msgid "Nobody here."
 msgstr "Nikdo tu není."
 
@@ -1624,10 +1752,24 @@ msgstr ""
 "jakmile platbu potvrdí."
 
 #: templates/challenges/join.html:58
+msgid "WhatsApp group"
+msgstr "WhatsApp skupina"
+
+#: templates/challenges/join.html:59
+msgid ""
+"Players of the challenge talk here. The others in the group will see your "
+"number."
+msgstr "Tady si píšou hráči výzvy. Ostatní ve skupině uvidí tvoje číslo."
+
+#: templates/challenges/join.html:60
+msgid "Join the WhatsApp group"
+msgstr "Přidat se do WhatsApp skupiny"
+
+#: templates/challenges/join.html:65
 msgid "Better with friends"
 msgstr "S kámoši to líp bolí"
 
-#: templates/challenges/join.html:59
+#: templates/challenges/join.html:66
 msgid "Send the challenge to someone who should finally get moving too."
 msgstr "Pošli výzvu někomu, kdo by se taky konečně měl hýbat."
 

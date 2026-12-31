@@ -25,7 +25,7 @@
     </table>
   </section>
 
-  <section class="card pay{% if can_join or needs_payment %} first-on-phone{% endif %}">
+  <section class="card pay{% if can_join or needs_payment or participant and challenge.whatsapp_group_url %} first-on-phone{% endif %}">
     {% if participant.has_paid %}
       <span class="pill ok">{% trans "You are in" %}</span>
       <p>{% trans "Payment confirmed. Good luck, and may the soreness be mild!" %}</p>
@@ -52,6 +52,13 @@
         <dt>{% trans "Message" %}</dt><dd>{{ payment_message }}</dd>
       </dl>
       <p class="hint">{% trans "An admin checks payments by hand, like in the good old days. You can log exercise once it is confirmed." %}</p>
+    {% endif %}
+    {% if participant and challenge.whatsapp_group_url %}
+      <div class="invite">
+        <b>{% trans "WhatsApp group" %}</b>
+        <p class="hint">{% trans "Players of the challenge talk here. The others in the group will see your number." %}</p>
+        <a class="btn wide" href="{{ challenge.whatsapp_group_url }}" target="_blank" rel="noopener">{% trans "Join the WhatsApp group" %}</a>
+      </div>
     {% endif %}
     {% if can_invite %}
       <div class="invite">

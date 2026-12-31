@@ -8,16 +8,21 @@ from django.contrib.auth.views import redirect_to_login
 from django.db.models import Exists, OuterRef
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
-from django.utils.http import url_has_allowed_host_and_scheme
+from django.utils.http import url_has_allowed_host_and_scheme, urlencode
 from django.utils.translation import gettext as _
+from django.utils.translation import ngettext
 from django.views.decorators.http import require_POST
 
-from accounts.forms import ProfileForm
+from accounts.emails import send_admin_email
+from accounts.forms import EmailUsersForm, ProfileForm
+from accounts.rich_text import clean_html
 from challenges.models import Challenge, Participant
 from medals.models import best_awards
 
 # The filters of the users page, in its order; an account has exactly one of these statuses.
 ACCOUNT_STATUSES = ['approved', 'waiting', 'unverified', 'inactive', 'admin']
+# Unverified addresses are mostly made up by bots, and emails that bounce hurt the delivery of all the others.
+EMAILED_STATUSES = ['approved', 'waiting', 'admin']
 
 
 @login_required
@@ -74,13 +79,41 @@ def account_status(user):
     return 'waiting' if user.has_verified_email else 'unverified'
 
 
+def users_with_status(challenge):
+    """Every account, newest first, with its status and whether it plays the challenge."""
+    participants = Participant.objects.filter(challenge=challenge, user=OuterRef('pk'))
+    users = list(
+        get_user_model().objects
+        .annotate(
+            has_verified_email=Exists(EmailAddress.objects.filter(user=OuterRef('pk'), verified=True)),
+            has_joined=Exists(participants),
+            has_paid=Exists(participants.filter(has_paid=True)),
+            has_any_challenge=Exists(Participant.objects.filter(user=OuterRef('pk'))),
+        )
+        .order_by('-date_joined')
+    )
+    for user in users:
+        user.status = account_status(user)
+        user.can_be_emailed = user.status in EMAILED_STATUSES
+    return users
+
+
+def user_filters():
+    """The filters of the users page, which combine: the values each can have and which of them a user has."""
+    contact_methods = [method for method, _label in get_user_model().CONTACT_METHOD_CHOICES]
+    return {
+        'status': (ACCOUNT_STATUSES, lambda user: user.status),
+        'challenge': (['none'], lambda user: None if user.has_any_challenge else 'none'),
+        'contact': (contact_methods + ['none'], lambda user: user.contact_method or 'none'),
+    }
+
+
 @staff_member_required
 def manage_users(request):
-    """Every account, newest first, whether it plays the current challenge, and deleting spam."""
-    User = get_user_model()
+    """Every account, newest first, whether it plays the current challenge, picking whom to email, and deleting spam."""
     if request.method == 'POST':
         # Admins are kept, so nobody deletes themselves or the last way in.
-        user = get_object_or_404(User.objects.filter(is_staff=False), id=request.POST['user'])
+        user = get_object_or_404(get_user_model().objects.filter(is_staff=False), id=request.POST['user'])
         if user.photo:
             user.photo.delete(save=False)
         user.delete()
@@ -88,36 +121,81 @@ def manage_users(request):
         return redirect(request.get_full_path())
 
     challenge = Challenge.current()
-    participants = Participant.objects.filter(challenge=challenge, user=OuterRef('pk'))
-    users = User.objects \
-        .annotate(
-            has_verified_email=Exists(EmailAddress.objects.filter(user=OuterRef('pk'), verified=True)),
-            has_joined=Exists(participants),
-            has_paid=Exists(participants.filter(has_paid=True)),
-            has_any_challenge=Exists(Participant.objects.filter(user=OuterRef('pk'))),
-        ) \
-        .order_by('-date_joined')
-    for user in users:
-        user.status = account_status(user)
-    status = request.GET.get('status')
-    if status not in ACCOUNT_STATUSES:
-        status = None
-    # Combines with the status, so approved people who forgot to join any challenge are easy to find.
-    is_without_challenge = request.GET.get('challenge') == 'none'
-    with_status = [user for user in users if status in (None, user.status)]
-    without_challenge = [user for user in with_status if not user.has_any_challenge]
-    counted_users = [user for user in users if not (is_without_challenge and user.has_any_challenge)]
+    users = users_with_status(challenge)
+    filters = user_filters()
+    active = {name: request.GET[name] for name, (values, _value_of) in filters.items() if request.GET.get(name) in values}
+
+    def filtered(wanted):
+        return [user for user in users if all(filters[name][1](user) == value for name, value in wanted.items())]
+
+    def options(name):
+        """The values of a filter with how many users each would show next to the other filters."""
+        return [
+            {
+                'value': value,
+                'count': len(filtered(active | {name: value})),
+                'is_on': active.get(name) == value,
+                'url': '?' + urlencode(active | {name: value}),
+            }
+            for value in filters[name][0]
+        ]
+
+    def without(name):
+        return {other: value for other, value in active.items() if other != name}
+
+    contact_labels = dict(get_user_model().CONTACT_METHOD_CHOICES) | {'none': _('not filled in')}
     return render(request, 'accounts/manage_users.html', {
         'challenge': challenge,
-        'users': without_challenge if is_without_challenge else with_status,
-        'status': status,
-        'status_counts': [
-            (account_status, sum(user.status == account_status for user in counted_users))
-            for account_status in ACCOUNT_STATUSES
-        ],
-        'user_count': len(counted_users),
-        'is_without_challenge': is_without_challenge,
-        'without_challenge_count': len(without_challenge),
+        'users': filtered(active),
+        'status_options': options('status'),
+        'all_statuses': {
+            'count': len(filtered(without('status'))),
+            'is_on': 'status' not in active,
+            'url': '?' + urlencode(without('status')),
+        },
+        'challenge_options': options('challenge'),
+        'challenge_off_url': '?' + urlencode(without('challenge')),
+        'contact_options': [option | {'label': contact_labels[option['value']]} for option in options('contact')],
+        'contact_off_url': '?' + urlencode(without('contact')),
+    })
+
+
+@staff_member_required
+def email_users(request):
+    """Writing an email to the users picked on the users page. Who it could not be sent to stays picked."""
+    picked_ids = (request.POST if request.method == 'POST' else request.GET).getlist('user')
+    users = [user for user in users_with_status(None) if str(user.pk) in picked_ids and user.can_be_emailed]
+    if not users:
+        messages.error(request, _('Pick at least one user first.'))
+        return redirect('manage_users')
+
+    form = EmailUsersForm(request.POST or None)
+    if request.method == 'POST' and form.is_valid():
+        is_test = 'test' in request.POST
+        recipients = [request.user] if is_test else users
+        failed_users = send_admin_email(
+            recipients, form.cleaned_data['subject'], form.cleaned_data['body'], reply_to=request.user.email,
+        )
+        sent_count = len(recipients) - len(failed_users)
+        if sent_count and is_test:
+            messages.success(request, _('A test went to %(email)s.') % {'email': request.user.email})
+        elif sent_count:
+            messages.success(request, ngettext(
+                'Email sent to %(count)s user.', 'Email sent to %(count)s users.', sent_count,
+            ) % {'count': sent_count})
+        if failed_users:
+            messages.error(request, _('The email could not be sent to: %(emails)s. Try it again later.') % {
+                'emails': ', '.join(user.email for user in failed_users),
+            })
+        if not is_test:
+            if not failed_users:
+                return redirect('manage_users')
+            users = failed_users
+    return render(request, 'accounts/email_users.html', {
+        'form': form,
+        'users': users,
+        # Only cleaned HTML goes back into the editor.
+        'body': clean_html(form['body'].value() or ''),
     })
 
 
