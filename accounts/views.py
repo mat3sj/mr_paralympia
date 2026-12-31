@@ -94,6 +94,7 @@ def manage_users(request):
             has_verified_email=Exists(EmailAddress.objects.filter(user=OuterRef('pk'), verified=True)),
             has_joined=Exists(participants),
             has_paid=Exists(participants.filter(has_paid=True)),
+            has_any_challenge=Exists(Participant.objects.filter(user=OuterRef('pk'))),
         ) \
         .order_by('-date_joined')
     for user in users:
@@ -101,15 +102,22 @@ def manage_users(request):
     status = request.GET.get('status')
     if status not in ACCOUNT_STATUSES:
         status = None
+    # Combines with the status, so approved people who forgot to join any challenge are easy to find.
+    is_without_challenge = request.GET.get('challenge') == 'none'
+    with_status = [user for user in users if status in (None, user.status)]
+    without_challenge = [user for user in with_status if not user.has_any_challenge]
+    counted_users = [user for user in users if not (is_without_challenge and user.has_any_challenge)]
     return render(request, 'accounts/manage_users.html', {
         'challenge': challenge,
-        'users': [user for user in users if status in (None, user.status)],
+        'users': without_challenge if is_without_challenge else with_status,
         'status': status,
         'status_counts': [
-            (account_status, sum(user.status == account_status for user in users))
+            (account_status, sum(user.status == account_status for user in counted_users))
             for account_status in ACCOUNT_STATUSES
         ],
-        'user_count': len(users),
+        'user_count': len(counted_users),
+        'is_without_challenge': is_without_challenge,
+        'without_challenge_count': len(without_challenge),
     })
 
 
