@@ -1,0 +1,5 @@
+{% extends "emails/layout.html" %}
+{% load emails %}
+{% block preheader %}{{ text|truncatechars:120 }}{% endblock %}
+{% block heading %}{{ subject }}{% endblock %}
+{% block content %}{% styled_body body p=p link=link font=font %}{% endblock %}

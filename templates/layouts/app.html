@@ -17,7 +17,7 @@
         {% if user.is_staff %}
           <div class="group">{% trans "Admin only" %}</div>
           <a class="nav-link {% if url_name == 'manage_participants' %}on{% endif %}" href="{% url 'manage_participants' %}"><span class="hash">⚙</span>{% trans "participants" %}{% if waiting_for_approval_count %}<span class="badge">{{ waiting_for_approval_count }}</span>{% endif %}</a>
-          <a class="nav-link {% if url_name == 'manage_users' %}on{% endif %}" href="{% url 'manage_users' %}"><span class="hash">⚙</span>{% trans "users" %}</a>
+          <a class="nav-link {% if url_name == 'manage_users' or url_name == 'email_users' %}on{% endif %}" href="{% url 'manage_users' %}"><span class="hash">⚙</span>{% trans "users" %}</a>
           <a class="nav-link {% if url_name == 'medal_list' %}on{% endif %}" href="{% url 'medal_list' %}"><span class="hash">⚙</span>{% trans "medals" %}</a>
           <a class="nav-link" href="{% url 'admin:index' %}"><span class="hash">⚙</span>django admin</a>
         {% endif %}
@@ -46,7 +46,7 @@
         <a class="{% if url_name == 'stats' %}on{% endif %}" href="{% url 'stats' %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>{% trans "Stats" %}</a>
         <a class="{% if url_name == 'profile' %}on{% endif %}" href="{% url 'profile' %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>{% trans "Profile" %}</a>
         {% if user.is_staff %}
-          <a class="{% if url_name == 'manage_participants' or url_name == 'manage_users' %}on{% endif %}" href="{% url 'manage_participants' %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Admin</a>
+          <a class="{% if url_name == 'manage_participants' or url_name == 'manage_users' or url_name == 'email_users' %}on{% endif %}" href="{% url 'manage_participants' %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Admin</a>
         {% endif %}
       </nav>
     </div>

@@ -45,6 +45,108 @@ document.addEventListener('change', (event) => {
   if (form) form.requestSubmit();
 });
 
+// Picking users to email: the header's checkbox picks everyone shown, the button says how many are picked.
+(() => {
+  const form = document.getElementById('email-users');
+  if (!form) return;
+  const boxes = [...document.querySelectorAll('input[form=email-users]')];
+  const pickAll = document.querySelector('[data-pick-all]');
+  const button = form.querySelector('button');
+  function update() {
+    const count = boxes.filter((box) => box.checked).length;
+    button.disabled = count === 0;
+    form.querySelector('[data-picked-count]').textContent = count ? `(${count})` : '';
+    pickAll.checked = count > 0 && count === boxes.length;
+    pickAll.indeterminate = count > 0 && count < boxes.length;
+  }
+  pickAll.addEventListener('change', () => {
+    for (const box of boxes) box.checked = pickAll.checked;
+    update();
+  });
+  for (const box of boxes) box.addEventListener('change', update);
+  window.addEventListener('pageshow', update);  // going back restores the checkboxes
+  update();
+})();
+
+// The email editor. execCommand is deprecated, but every browser has it and nothing replaces it; whatever HTML it
+// makes, the server keeps only a few plain tags (accounts/rich_text.py).
+(() => {
+  const editor = document.querySelector('[data-editor]');
+  if (!editor) return;
+  const form = editor.closest('form');
+  const text = editor.querySelector('.editor-text');
+  const buttons = [...editor.querySelectorAll('[data-command]')];
+  const isHeading = () => document.queryCommandValue('formatBlock').toLowerCase() === 'h2';
+  document.execCommand('defaultParagraphSeparator', false, 'p');
+  document.execCommand('styleWithCSS', false, false);
+
+  function showState() {
+    for (const button of buttons) {
+      const { command } = button.dataset;
+      if (command === 'createLink') continue;
+      const isOn = command === 'formatBlock' ? isHeading() : document.queryCommandState(command);
+      button.setAttribute('aria-pressed', isOn);
+    }
+  }
+
+  function addLink() {
+    const selection = window.getSelection();
+    const range = selection.rangeCount ? selection.getRangeAt(0).cloneRange() : null;
+    let url = window.prompt(editor.dataset.linkPrompt, 'https://');
+    if (!url || url.trim() === 'https://') return;
+    url = url.trim();
+    if (!/^(https?:\/\/|mailto:)/i.test(url)) url = url.includes('@') && !url.includes('/') ? `mailto:${url}` : `https://${url}`;
+    text.focus();
+    if (range && text.contains(range.commonAncestorContainer)) {
+      selection.removeAllRanges();
+      selection.addRange(range);
+    }
+    if (selection.isCollapsed) {
+      const link = document.createElement('a');
+      link.href = url;
+      link.textContent = url.replace(/^mailto:/i, '');
+      document.execCommand('insertHTML', false, link.outerHTML);
+    } else {
+      document.execCommand('createLink', false, url);
+    }
+  }
+
+  for (const button of buttons) {
+    button.addEventListener('mousedown', (event) => event.preventDefault());  // keeps the selection in the text
+    button.addEventListener('click', () => {
+      const { command } = button.dataset;
+      if (command === 'createLink') {
+        addLink();
+      } else {
+        text.focus();
+        document.execCommand(command, false, command === 'formatBlock' ? (isHeading() ? 'p' : 'h2') : null);
+      }
+      showState();
+    });
+  }
+  // Text from Word or a web page comes without its looks, which the email would not have either.
+  text.addEventListener('paste', (event) => {
+    event.preventDefault();
+    document.execCommand('insertText', false, event.clipboardData.getData('text/plain'));
+  });
+  document.addEventListener('selectionchange', () => { if (document.activeElement === text) showState(); });
+
+  form.addEventListener('submit', (event) => {
+    if (form.dataset.isSending) {  // a second click must not send everything twice
+      event.preventDefault();
+      return;
+    }
+    const isTest = event.submitter?.name === 'test';
+    if (!isTest && !window.confirm(form.dataset.confirm)) {
+      event.preventDefault();
+      return;
+    }
+    form.elements.body.value = text.innerHTML;
+    form.dataset.isSending = '1';
+  });
+  window.addEventListener('pageshow', () => { delete form.dataset.isSending; });
+})();
+
 document.addEventListener('click', (event) => {
   const button = event.target.closest('[data-step]');
   if (!button) return;

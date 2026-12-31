@@ -35,6 +35,11 @@ class Challenge(models.Model):
     )
     rules_cs = models.TextField(_('rules in Czech'))
     rules_en = models.TextField(_('rules in English'))
+    whatsapp_group_url = models.URLField(
+        _('link to the WhatsApp group'),
+        blank=True,
+        help_text='The invite link of the group. Everyone who joined the challenge sees it on the rules page.',
+    )
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

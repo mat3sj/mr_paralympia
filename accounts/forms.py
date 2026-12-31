@@ -16,6 +16,7 @@ from django.utils.translation import gettext_lazy as _
 from PIL import Image, ImageOps
 
 from accounts.models import User
+from accounts.rich_text import clean_html, html_to_text
 
 logger = logging.getLogger(__name__)
 
@@ -46,6 +47,20 @@ class SignupForm(AllauthSignupForm):
             if not token or not is_turnstile_token_valid(token):
                 raise forms.ValidationError(_('The anti-bot check failed. Reload the page and try again.'))
         return cleaned_data
+
+
+class EmailUsersForm(forms.Form):
+    subject = forms.CharField(label=_('Subject'), max_length=150)
+    body = forms.CharField(label=_('Text'), widget=forms.HiddenInput)
+
+    def clean_subject(self):
+        return ' '.join(self.cleaned_data['subject'].split())  # a line break can't be in an email's subject
+
+    def clean_body(self):
+        body = clean_html(self.cleaned_data['body'])
+        if not html_to_text(body):
+            raise forms.ValidationError(_('Write the text of the email.'))
+        return body
 
 
 PHOTO_SIZE = (400, 400)

@@ -510,6 +510,16 @@ class JoinTests(TestCase):
         self.assertContains(response, 'class="qr"')
         self.assertContains(response, self.challenge.bank_account)
 
+    def test_whatsapp_group_shows_after_joining(self):
+        url = 'https://chat.whatsapp.com/abc'
+        Challenge.objects.update(whatsapp_group_url=url)
+        self.assertNotContains(self.client.get(reverse('join')), url)
+
+        self.assertContains(self.client.post(reverse('join'), follow=True), url)
+
+        Challenge.objects.update(whatsapp_group_url='')
+        self.assertNotContains(self.client.get(reverse('join')), 'chat.whatsapp.com')
+
     def test_payment_details_disappear_once_paid(self):
         Participant.objects.create(challenge=self.challenge, user=self.anna, has_paid=True, paid_at=timezone.now())
 

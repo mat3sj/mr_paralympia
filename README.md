@@ -36,6 +36,11 @@ Kdo zůstane poslední, je Mr. Paralympia.
   rozcviček: body, dny se záznamem, nejlepší den, nejdelší sérii, graf bodů po dnech, týdnech nebo měsících (podle
   délky období), cviky, výzvy s výsledkem a pořadí všech hráčů. Filtruje se podle hráče, výzvy, rozcvičky/výzvy,
   cviku a období. Stejný cvik z různých výzev se sčítá podle klíče, cvik bez klíče podle českého jména.
+- WhatsApp skupina: odkaz na pozvánku se vyplní u výzvy v Django adminu (`whatsapp_group_url`) a na stránce pravidel
+  ho uvidí každý, kdo se do výzvy přihlásil.
+- Na `/users/` admin filtruje účty podle stavu, výzvy a preferovaného kontaktu, zaškrtne, komu chce psát, a napíše jim
+  e-mail v jednoduchém editoru. Odejde v šabloně aplikace, každému zvlášť, s odpovědí na adresu admina. Z HTML editoru
+  nechá server jen pár značek (`accounts/rich_text.py`). Posílá se rovnou v požadavku, proto má gunicorn delší timeout.
 - Čeština je výchozí, angličtinu si uživatel přepne ručně. Jazyk prohlížeče se ignoruje.
 
 ## Statistiky e-mailem
